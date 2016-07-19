@@ -47,7 +47,6 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 ### 工程目录结构
 
 - demo: 示例工程，演示本SDK主要接口功能的使用
-- doc: SDK说明文档
 - libs: 集成SDK需要的所有库文件
     - libs/[armeabi-v7a|arm64-v8a|x86]: 各平台的so库
     - libs/ksylive3.0.jar: 推流SDK jar包
