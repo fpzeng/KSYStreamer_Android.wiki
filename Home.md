@@ -146,8 +146,11 @@ KSYStreamerConfig config = builder.build();
 ````
 - 创建推流事件监听，可以收到推流过程中的异步事件。事件监听分三种,后两种是通过第一种进行了拆分,3.3.0.5版本以上支持。
 您可以只使用第一种，或者使用后两种
+
 1:OnStatusListener  可以接收到所有的事件
+
 2:StreamStatusEventHandler.OnStatusInfoListener  可以接收到状态变更事件，这里的事件不会影响推流
+
 3:StreamStatusEventHandler.OnStatusErrorListener 可以接收到状态错误事件，这里的事件收到时，sdk内部会停止推流
 
 **注意：所有回调直接运行在产生事件的各工作线程中，不要在该回调中做任何耗时的操作，或者直接调用推流API。**
@@ -160,24 +163,6 @@ public OnStatusListener mOnStatusListener = new OnStatusListener() {
             // ...
         }
     }
-}
- public StreamStatusEventHandler.OnStatusErrorListener mOnStatusErrorListener = new StreamStatusEventHandler.OnStatusErrorListener() {
-        @Override
-        public void onError(int what, int arg1, int arg2, String msg) {
-            //what is the status flag, msg may be null  
-            switch (what) {
-              // ...
-            }
-        }
-}
-public StreamStatusEventHandler.OnStatusInfoListener mOnStatusInfoListener = new StreamStatusEventHandler.OnStatusInfoListener() {
-        @Override
-        public void onInfo(int what, int arg1, int arg2, String msg) {
-//what is the status flag, msg may be null  
-            switch (what) {
-              // ...
-            }
-        }
 }
 ````
 - 创建KSYStreamer对象
