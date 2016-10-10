@@ -21,8 +21,7 @@
 |com.ksy.recordlib.service.stats.OnLogEventListener|com.ksyun.media.streamer.logstats.StatsLogReport.OnLogEventListener|日志回调接口，返回日志上报的信息，该接口的回调函数onLogEvent参数由StringBuffer修改为StringBuilder，参考Demo中CameraActivity中mOnLogListener成员变量|
 |com.ksy.recordlib.service.stats.StreamStatusEventHandler|N/A|状态和错误回调类，该类被删除，替换为KSYStreamer.OnInfoListener和KSYStreamer.OnErrorListener mOnErrorListener；详细参考[InfoError](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)|
 |com.ksy.recordlib.service.streamer.RecorderConstants|com.ksyun.media.streamer.kit.StreamerConstants|常量定义类，在StreamerConstants中没有的定义，建议不要再使用|
-|com.ksy.recordlib.service.streamer.OnPreviewFrameListener|com.ksyun.media.streamer.kit.OnPreviewFrameListener|该接口用来返回视频的原始数据，该接口还是有效，但是后期不建议您再使用该接口，可以继承ImgTexFilter
-来创建自己Filter，参考[VideoFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Image_Filter)|
+|com.ksy.recordlib.service.streamer.OnPreviewFrameListener|com.ksyun.media.streamer.kit.OnPreviewFrameListener|该接口用来返回视频的原始数据，该接口还是有效，但是后期不建议您再使用该接口，可以继承ImgTexFilter来创建自己Filter，参考[VideoFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Image_Filter)|
 |com.ksy.recordlib.service.streamer.OnStatusListener|N/A|直接删除，不需要了，之前和这关联的代码，您可以替换成KSYStreamer.OnInfoListener和KSYStreamer.OnErrorListener mOnErrorListener，参考[InfoError](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)|
 |com.ksy.recordlib.service.util.audio.OnAudioRawDataListener|com.ksyun.media.streamer.kit.OnAudioRawDataListener|该接口用来返回音频的原始数据，该接口还是有效，但是后期不建议您再使用，可以继承AudioFilterBase来自定义音频滤镜，详细参考[AudioFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_filter)|
 |com.ksy.recordlib.service.util.audio.KSYBgmPlayer|com.ksyun.media.streamer.util.audio.KSYBgmPlayer|对于KSYBgmPlayer的使用有所变更，详细参考[BgmPlayer](https://github.com/ksvc/KSYStreamer_Android/wiki/BgmPlayer)|
