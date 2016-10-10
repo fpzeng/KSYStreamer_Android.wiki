@@ -14,8 +14,8 @@
 
 包名变更对照表  
 
-|    原始包名   |      替换包名     |       备注         |
-|:-----------:|:----------:|:-------------------:|
+|原始包名|替换包名|       备注         |
+|:--:|:--:|:-------------------:|
 |com.ksy.recordlib.service.core.KSYStreamer|com.ksyun.media.streamer.kit.KSYStreamer|该类负责封装各个积木类，集成了推流所有的操作，后续开放各个积木类，您可以不使用该类，自己搭建积木，该类说明详见javadoc|
 |com.ksy.recordlib.service.core.KSYStreamerConfig|com.ksyun.media.streamer.kit.KSYStreamerConfig|推流配置参数类，不建议继续使用该类，可以使用KSYStreamer相应的setXXX接口来替换该类，该类在后期不再维护，如何替换使用参考[StreamerConfig](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)|
 |com.ksy.recordlib.service.stats.OnLogEventListener|com.ksyun.media.streamer.logstats.StatsLogReport.OnLogEventListener|日志回调接口，返回日志上报的信息，该接口的回调函数onLogEvent参数由StringBuffer修改为StringBuilder，参考Demo中CameraActivity中mOnLogListener成员变量|
