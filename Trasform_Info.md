@@ -1,4 +1,5 @@
 # 3.x到4.0详细迁移说明
+阅读详细迁移前，请仔细阅读[总体说明](https://github.com/ksvc/KSYStreamer_Android/wiki/SDK_v3.x_to_v4.x_migration_introduction)
 ## 1. 替换SDK
 从以下地址中下载4.0的最新版本：
   
