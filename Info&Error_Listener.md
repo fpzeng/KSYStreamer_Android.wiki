@@ -1,13 +1,15 @@
-状态错误回调区分3.x和4.x  
+状态错误回调区分v3.x和v4.x  
+* v3.x代表版本号为3.x.x的推流SDK
+* v4.x代表版本号为4.x.x的推流SDK
 ***
-# 1. 4.x 状态错误回调说明  
+# 1. v4.x 状态错误回调说明  
 KSYStreamer中提供以下两种回调接口：
 - OnInfoListener  推流过程中状态变更事件回调，事件触发时不影响推流，状态码为正数
 - OnErrorListener 推理路过程中错误事件回调，事件触发时，sdk内部会停止推流。状态码为负数
 
 注：
-* 和3.x不同，4.x所有的回调都在主线程，不需要再切换回主线程    
-* 4.x不再提供StreamStatusEventHandler类    
+* 和v3.x不同，v4.x所有的回调都在主线程，不需要再切换回主线程    
+* v4.x不再提供StreamStatusEventHandler类    
 * 状态码和错误码的定义在StreamerConstants中，不要使用RecordConstants中的定义
 
 ## 1.1 状态码表  
@@ -156,7 +158,7 @@ KSYStreamer中提供以下两种回调接口：
         }
     };
 ```
-# 2. 3.x 状态错误回调说明  
+# 2. v3.x 状态错误回调说明  
 
 在类KSYStreamer中定义了以下三种状态回调接口，开始着实现并设置给SDK后，可通过调收到相应的状态信息。
 
@@ -164,7 +166,7 @@ KSYStreamer中提供以下两种回调接口：
 - StreamStatusEventHandler.OnStatusInfoListener  可以接收到状态变更事件，事件触发时不会影响推流，状态码为正数。
 - StreamStatusEventHandler.OnStatusErrorListener 可以接收到状态错误事件，事件触发时，sdk内部会停止推流。状态码为负数。
 
-> 注：后两种 在3.3.0.5以上(不包含4.0)版本才支持
+> 注：后两种 在v3.3.0.5以上(不包含v4.x以上)版本才支持
 
 ## 2.1 状态码表
 
@@ -275,9 +277,9 @@ private OnStatusListener mOnErrorListener = new OnStatusListener() {
 
 };
 ```
-# 3. 3.x和4.x对比
+# 3. v3.x和v4.x对比
 ## 3.1 回调对比
-|        3.x    |       4.x     |       说明      | 
+|        v3.x    |       v4.x     |       说明      | 
 |------------------|----------|-------------------|
 |StreamStatusEventHandler|N/A|状态错误回调管理类，4.0中被删除|
 |StreamStatusEventHandler.OnStatusInfoListener|KSYStreamer.OnInfoListener|状态变更事件回调|
@@ -286,7 +288,7 @@ private OnStatusListener mOnErrorListener = new OnStatusListener() {
 
 ## 3.2 状态码对比
 
-|value |        3.x    |       4.x     |   含义    | 
+|value |        v3.x    |       v4.x     |   含义    | 
 |------|------------|----------|-------------------|
 |1000|KSYVIDEO_<br>INIT_DONE|KSY_STREAMER_<br>CAMERA_INIT_DONE|初始化完毕|
 |0|KSYVIDEO_<br>OPEN_STREAM_SUCC|KSY_STREAMER_<br>OPEN_STREAM_SUCCESS|推流成功|
@@ -300,7 +302,7 @@ private OnStatusListener mOnErrorListener = new OnStatusListener() {
 
 ## 3.2 错误码对比
 
-|value |        3.x    |       4.x     |   含义    | 
+|value |        v3.x    |       v4.x     |   含义    | 
 |------|------------|----------|-------------------|
 |-1009|KSYVIDEO_<br>DNS_PARSE_FAILED|KSY_STREAMER_<br>ERROR_DNS_PARSE_FAILED|url域名解析失败|
 |-1006|KSYVIDEO_<br>CONNECT_FAILED|KSY_STREAMER_<br>ERROR_CONNECT_FAILED|网络连接失败，无法建立连接|
