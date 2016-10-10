@@ -89,7 +89,7 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
                     }
 ````
 
-## 3 混淆文件变更说明
+## 3. 混淆文件变更说明
 
 * 混淆文件proguard-project.txt，需要将原有关于class com.ksy.recordlib的所有处理都需要删除，只需要添加以下处理即可，参考Demo的proguard-project.txt  
 ````
@@ -112,7 +112,7 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 }
 ````
 
-## 4 推流开始参数设置
+## 4. 推流开始参数设置
 参考CameraActivity的onCreate函数
 ````
         mStreamer = new KSYStreamer(this);  //创建kit实例
