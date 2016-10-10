@@ -48,8 +48,8 @@
 
 ### 4.1 状态和错误回调
 本节详细介绍如何进行***状态码***和***错误码***设置，如何进行***重连***，并对比3.x详细说明推流过程中所有的状态码和错误码  
-[4.0状态错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)  
-关键字：`3.x和4.0错误码及状态码对比``注册回调``重连说明`
+[4.0状态错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener)  
+关键字：`3.x和4.0错误码及状态码对比``注册回调`
 
 ### 4.2 视频滤镜
 4.0软硬编均支持自定义视频滤镜，本节详细介绍如何使用SDK内部视频滤镜，如何自定义视频滤镜  
