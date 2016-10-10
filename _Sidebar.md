@@ -29,3 +29,4 @@
 
 # [[API接口速查|API接口速查]]
 # [[v4.0迁移指南|https://github.com/ksvc/KSYStreamer_Android/wiki/SDK_v3.x_to_v4.x_migration_introduction]]
+* [[详细迁移说明|https://github.com/ksvc/KSYStreamer_Android/wiki/Trasform_Info]]
