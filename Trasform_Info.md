@@ -78,73 +78,121 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 关于编码方式的设置，Demo中，提供了三种编码方式：  
 * 硬编（同原有硬编，StreamerConstants.ENCODE_METHOD_HARDWARE）    
 * 软编 (支持所有GPU滤镜和自定义滤镜，性能较软编1有明显提升，StreamerConstants.ENCODE_METHOD_SOFTWARE)   
-* 软编1（同原有软编，StreamerConstants.ENCODE_METHOD_SOFTWARE_COMPAT）    
-
-## 推流开始参数设置
-参考DemoActivity的onClick函数
+* 软编1（同原有软编，StreamerConstants.ENCODE_METHOD_SOFTWARE_COMPAT）     
 ````
-    @Override
-    public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.connectBT:
-                int frameRate = 0;  //帧率
-                int videoBitRate = 0; //视频采样率
-                int audioBitRate = 0;  //音频采样率
-                int videoResolution;  // 推流分辨率
-                int encodeMethod; //编码方式
-                boolean landscape;// 横竖屏
-                boolean startAuto; //是否自动开始推流
-                boolean showDebugInfo;//是否显示推流过程中的debug信息
-
-                if (!TextUtils.isEmpty(mUrlEditText.getText())
-					&& mUrlEditText.getText().toString().startsWith("rtmp")) {
-                    if (!TextUtils.isEmpty(mFrameRateEditText.getText().toString())) {
-                        frameRate = Integer.parseInt(mFrameRateEditText.getText()
-                                .toString());
-                    }
-
-                    if (!TextUtils.isEmpty(mVideoBitRateEditText.getText().toString())) {
-                        videoBitRate = Integer.parseInt(mVideoBitRateEditText.getText()
-                                .toString());
-                    }
-
-                    if (!TextUtils.isEmpty(mAudioBitRateEditText.getText().toString())) {
-                        audioBitRate = Integer.parseInt(mAudioBitRateEditText.getText()
-                                .toString());
-                    }
-                    //推流分辨率设置，可以通过KSYStreamer的接口setTargetResolution来设置
-                    if (mRes360Button.isChecked()) {
-                        videoResolution = StreamerConstants.VIDEO_RESOLUTION_360P;
-                    } else if (mRes480Button.isChecked()) {
-                        videoResolution = StreamerConstants.VIDEO_RESOLUTION_480P;
-                    } else if (mRes540Button.isChecked()) {
-                        videoResolution = StreamerConstants.VIDEO_RESOLUTION_540P;
-                    } else {
-                        videoResolution = StreamerConstants.VIDEO_RESOLUTION_720P;
-                    }
-                    //编码方式设置
-                    if (mHWButton.isChecked()) {
+         if (mHWButton.isChecked()) {
                         encodeMethod = StreamerConstants.ENCODE_METHOD_HARDWARE;
                     } else if (mSWButton.isChecked()) {
                         encodeMethod = StreamerConstants.ENCODE_METHOD_SOFTWARE;
                     } else {
                         encodeMethod = StreamerConstants.ENCODE_METHOD_SOFTWARE_COMPAT;
                     }
+````
 
-                    landscape = mLandscapeButton.isChecked();
-                    startAuto = mAutoStartCheckBox.isChecked();
-                    showDebugInfo = mShowDebugInfoCheckBox.isChecked();
+## 混淆文件
 
-                    CameraActivity.startActivity(getApplicationContext(), 0,
-                            mUrlEditText.getText().toString(), frameRate, videoBitRate,
-                            audioBitRate, videoResolution, landscape, encodeMethod,
-                            startAuto, showDebugInfo);
-                }
-                break;
-            default:
-                break;
+* 混淆文件proguard-project.txt，需要将原有关于class com.ksy.recordlib的所有处理都需要删除，只需要添加以下处理即可，参考Demo的proguard-project.txt  
+````
+-dontskipnonpubliclibraryclassmembers
+
+-dontusemixedcaseclassnames
+-dontskipnonpubliclibraryclasses
+-dontpreverify
+-ignorewarnings
+-verbose
+-dontoptimize
+-dontwarn
+
+-keep class com.ksyun.** {
+  *;
+}
+
+-keep class com.ksy.statlibrary.** {
+  *;
+}
+````
+
+## 推流开始参数设置
+参考CameraActivity的onCreate函数
+````
+        mStreamer = new KSYStreamer(this);  //创建kit实例
+        Bundle bundle = getIntent().getExtras();  //获取Demo中DemoActivity的参数
+        if (bundle != null) {
+            String url = bundle.getString(URL);
+            if (!TextUtils.isEmpty(url)) {
+                mUrl = url;
+                mUrlTextView.setText(mUrl);
+                mStreamer.setUrl(url);    //设置推流url
+            }
+
+            int frameRate = bundle.getInt(FRAME_RATE, 0);
+            if (frameRate > 0) {
+                mStreamer.setPreviewFps(frameRate);   //设置预览fps
+                mStreamer.setTargetFps(frameRate);    //设置推流fps
+            }
+
+            int videoBitrate = bundle.getInt(VIDEO_BITRATE, 0);
+            if (videoBitrate > 0) {
+                videoBitrate *= 1000;
+                //设置视频采样率
+                mStreamer.setVideoBitrate(videoBitrate * 3 / 4, videoBitrate, videoBitrate / 4);  
+            }
+
+            int audioBitrate = bundle.getInt(AUDIO_BITRATE, 0);
+            if (audioBitrate > 0) {
+                //设置音频采样率
+                mStreamer.setAudioBitrate(audioBitrate * 1000);
+            }
+
+            int videoResolution = bundle.getInt(VIDEO_RESOLUTION, 0);
+            mStreamer.setPreviewResolution(videoResolution); //设置预览分辨率
+            mStreamer.setTargetResolution(videoResolution); //设置推流分辨率
+
+            int encode_method = bundle.getInt(ENCDODE_METHOD);
+            mStreamer.setEncodeMethod(encode_method); //设置编码方式
+
+            mIsLandscape = bundle.getBoolean(LANDSCAPE, false);
+            mStreamer.setRotateDegrees(mIsLandscape ? 90 : 0); //根据横竖屏设置rotateDegrees
+            if (mIsLandscape) {
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+            } else {
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+            }
+
+            mAutoStart = bundle.getBoolean(START_ATUO, false);  //是否自动开始推流
+            mPrintDebugInfo = bundle.getBoolean(SHOW_DEBUGINFO, false); //是否输出debug信息
         }
-    }
+        mStreamer.setDisplayPreview(mCameraPreviewView);  //设置GlSurfaceView
+        mStreamer.setEnableStreamStatModule(true);   //是否允许日志上报，推流过程中可修改
+        mStreamer.enableDebugLog(true);   //是否允许debug log输出，推流过程中可修改
+        mStreamer.setFrontCameraMirror(mFrontMirrorCheckBox.isChecked()); //是否前置摄像头镜像，推流过程中可修改
+        mStreamer.setMuteAudio(mMuteCheckBox.isChecked());  //静音，推流过程中可修改
+        mStreamer.setEnableAudioPreview(mAudioPreviewCheckBox.isChecked()); //耳返，推流过程中可修改
+        mStreamer.setOnInfoListener(mOnInfoListener);//设置状态变更回调
+        mStreamer.setOnErrorListener(mOnErrorListener);//设置错误变更回调
+        mStreamer.setOnLogEventListener(mOnLogEventListener); //设置日志上报回调接口
+        //mStreamer.setOnAudioRawDataListener(mOnAudioRawDataListener);
+        //mStreamer.setOnPreviewFrameListener(mOnPreviewFrameListener);
+        mStreamer.getImgTexFilterMgt().setFilter(mStreamer.getGLRender(),
+                ImgTexFilterMgt.KSY_FILTER_BEAUTY_DENOISE);  //视频滤镜
+        mStreamer.setEnableImgBufBeauty(true); //开启美颜
+        //滤镜错误回调
+        mStreamer.getImgTexFilterMgt().setOnErrorListener(new ImgTexFilterBase.OnErrorListener() {
+            @Override
+            public void onError(ImgTexFilterBase filter, int errno) {
+                Toast.makeText(CameraActivity.this, "当前机型不支持该滤镜",
+                        Toast.LENGTH_SHORT).show();
+                mStreamer.getImgTexFilterMgt().setFilter(mStreamer.getGLRender(),
+                        ImgTexFilterMgt.KSY_FILTER_BEAUTY_DISABLE);
+            }
+        });
+
+        // touch focus and zoom support
+        CameraTouchHelper cameraTouchHelper = new CameraTouchHelper();
+        cameraTouchHelper.setCameraCapture(mStreamer.getCameraCapture());
+        mCameraPreviewView.setOnTouchListener(cameraTouchHelper);
+        // set CameraHintView to show focus rect and zoom ratio
+        cameraTouchHelper.setCameraHintView(mCameraHintView);
 ````
 
  
