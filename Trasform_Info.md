@@ -16,14 +16,15 @@
 
 |原始包名|替换包名|       备注         |
 |:--:|:--:|:-------------------:|
-|com.ksy.recordlib.service.core.KSYStreamer|com.ksyun.media.streamer.kit.KSYStreamer|该类负责封装各个积木类，集成了推流所有的操作，后续开放各个积木类，您可以不使用该类，自己搭建积木，该类说明详见javadoc|
-|com.ksy.recordlib.service.core.KSYStreamerConfig|com.ksyun.media.streamer.kit.KSYStreamerConfig|推流配置参数类，不建议继续使用该类，可以使用KSYStreamer相应的setXXX接口来替换该类，该类在后期不再维护，如何替换使用参考[StreamerConfig](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)|
-|com.ksy.recordlib.service.stats.OnLogEventListener|com.ksyun.media.streamer.logstats.StatsLogReport.OnLogEventListener|日志回调接口，返回日志上报的信息，该接口的回调函数onLogEvent参数由StringBuffer修改为StringBuilder，参考Demo中CameraActivity中mOnLogListener成员变量|
-|com.ksy.recordlib.service.stats.StreamStatusEventHandler|N/A|状态和错误回调类，该类被删除，替换为KSYStreamer.OnInfoListener和KSYStreamer.OnErrorListener mOnErrorListener；详细参考[InfoError](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)|
-|com.ksy.recordlib.service.streamer.RecorderConstants|com.ksyun.media.streamer.kit.StreamerConstants|常量定义类，在StreamerConstants中没有的定义，建议不要再使用|
-|com.ksy.recordlib.service.streamer.OnPreviewFrameListener|com.ksyun.media.streamer.kit.OnPreviewFrameListener|该接口用来返回视频的原始数据，该接口还是有效，但是后期不建议您再使用该接口，可以继承ImgTexFilter来创建自己Filter，参考[VideoFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Image_Filter)|
-|com.ksy.recordlib.service.streamer.OnStatusListener|N/A|直接删除，不需要了，之前和这关联的代码，您可以替换成KSYStreamer.OnInfoListener和KSYStreamer.OnErrorListener mOnErrorListener，参考[InfoError](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)|
-|com.ksy.recordlib.service.util.audio.OnAudioRawDataListener|com.ksyun.media.streamer.kit.OnAudioRawDataListener|该接口用来返回音频的原始数据，该接口还是有效，但是后期不建议您再使用，可以继承AudioFilterBase来自定义音频滤镜，详细参考[AudioFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_filter)|
-|com.ksy.recordlib.service.util.audio.KSYBgmPlayer|com.ksyun.media.streamer.util.audio.KSYBgmPlayer|对于KSYBgmPlayer的使用有所变更，详细参考[BgmPlayer](https://github.com/ksvc/KSYStreamer_Android/wiki/BgmPlayer)|
-|com.ksy.recordlib.service.hardware.ksyfilter.KSYImageFilter|com.ksyun.media.streamer.filter.imgtex.ImgTexFilter|视频滤镜基类，详细参考[VideoFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Image_Filter)|
-|com.ksy.recordlib.service.view.CameraGLSurfaceView|N/A|该类被删除，直接使用GLSurfaceView|
+|com.ksy.recordlib.service|com.ksyun.media.streamer| |
+|.core.KSYStreamer|.kit.KSYStreamer|该类负责封装各个积木类，集成了推流所有的操作，后续开放各个积木类，您可以不使用该类，自己搭建积木，该类说明详见javadoc|
+|.core.KSYStreamerConfig|.kit.KSYStreamerConfig|推流配置参数类，不建议继续使用该类，可以使用KSYStreamer相应的setXXX接口来替换该类，该类在后期不再维护，如何替换使用参考[StreamerConfig](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)|
+|.stats.OnLogEventListener|.logstats.StatsLogReport.OnLogEventListener|日志回调接口，返回日志上报的信息，该接口的回调函数onLogEvent参数由StringBuffer修改为StringBuilder，参考Demo中CameraActivity中mOnLogListener成员变量|
+|.stats.StreamStatusEventHandler|N/A|状态和错误回调类，该类被删除，替换为KSYStreamer.OnInfoListener和KSYStreamer.OnErrorListener mOnErrorListener；详细参考[InfoError](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)|
+|.streamer.RecorderConstants|.kit.StreamerConstants|常量定义类，在StreamerConstants中没有的定义，建议不要再使用|
+|.streamer.OnPreviewFrameListener|.kit.OnPreviewFrameListener|该接口用来返回视频的原始数据，该接口还是有效，但是后期不建议您再使用该接口，可以继承ImgTexFilter来创建自己Filter，参考[VideoFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Image_Filter)|
+|.streamer.OnStatusListener|N/A|直接删除，不需要了，之前和这关联的代码，您可以替换成KSYStreamer.OnInfoListener和KSYStreamer.OnErrorListener mOnErrorListener，参考[InfoError](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)|
+|.util.audio.OnAudioRawDataListener|.kit.OnAudioRawDataListener|该接口用来返回音频的原始数据，该接口还是有效，但是后期不建议您再使用，可以继承AudioFilterBase来自定义音频滤镜，详细参考[AudioFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_filter)|
+|.util.audio.KSYBgmPlayer|.util.audio.KSYBgmPlayer|对于KSYBgmPlayer的使用有所变更，详细参考[BgmPlayer](https://github.com/ksvc/KSYStreamer_Android/wiki/BgmPlayer)|
+|.hardware.ksyfilter.KSYImageFilter|.filter.imgtex.ImgTexFilter|视频滤镜基类，详细参考[VideoFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Image_Filter)|
+|.view.CameraGLSurfaceView|N/A|该类被删除，直接使用GLSurfaceView|
