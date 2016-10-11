@@ -49,7 +49,7 @@
 ### 4.1 状态和错误回调
 本节详细介绍如何进行***状态码***和***错误码***设置，如何进行***重连***，并对比v3.x详细说明推流过程中所有的状态码和错误码  
 [v4.0状态错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener)  
-[异常情况下重连](https://github.com/ksvc/KSYStreamer_Android/wiki/Restream)
+[异常情况下重连](https://github.com/ksvc/KSYStreamer_Android/wiki/Restream)  
 关键字：`v3.x和v4.0错误码及状态码对比``注册回调`
 
 ### 4.2 视频滤镜
