@@ -41,6 +41,7 @@ void showWaterMarkLogo(String path, float x, float y, float w, float h, float al
  */
 void hideWaterMarkLogo();
 ````
+> 如果宽或高设置为0，SDK内部会自行根据logo的原始比例进行计算
 
 # 2. 时间水印设置方式  
 v3.x和v4.0 都通过KSYStreamer的接口showWaterMarkTime和hideWaterMarkTime来显示和隐藏时间水印 
