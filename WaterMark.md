@@ -30,8 +30,8 @@ v3.x和v4.0 都通过KSYStreamer的接口showWaterMarkLogo和hideWaterMarkLogo�
  * @param path  logo图片文件的路径
  * @param x     logo的显示位置，0-1之间，相对于视频
  * @param y     logo的显示位置，0-1之间，相对于视频
- * @param w     logo的显示宽度，0-1之间，相对于视频
- * @param h     logo的显示高度，0-1之间，相对于视频
+ * @param w     logo的显示宽度，0-1之间，相对于视频，为0时会根据h及logo图片的比例自适应
+ * @param h     logo的显示高度，0-1之间，相对于视频，为0时会根据w及logo图片的比例自适应
  * @param alpha logo的透明度，0-1之间
  */
 void showWaterMarkLogo(String path, float x, float y, float w, float h, float alpha);
