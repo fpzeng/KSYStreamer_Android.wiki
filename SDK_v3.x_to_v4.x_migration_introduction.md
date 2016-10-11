@@ -54,7 +54,7 @@
 ### 4.2 视频滤镜
 4.0软硬编均支持自定义视频滤镜，本节详细介绍如何使用SDK内部视频滤镜，如何自定义视频滤镜  
 [自定义视频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter)  
-[内置视频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/内置美颜)   
+[内置视频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter_Inner)   
 关键字：`3.x和4.0对比说明``自定义滤镜`
 
 ### 4.3 音频滤镜
