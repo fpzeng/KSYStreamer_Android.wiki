@@ -116,7 +116,7 @@ sourceSets {
 
 === 简单推流示例
 
-具体可参考demo工程中的`com.ksyun.media.streamer.demo.CameraActivity`类.
+具体可参考demo工程中的 `com.ksyun.media.streamer.demo.CameraActivity` 类.
 
 . 在布局文件中加入预览View, 当前支持GLSurfaceView和TextureView
 +
@@ -198,4 +198,80 @@ mStreamer.setOnErrorListener(new KSYStreamer.OnErrorListener() {
         // ...
     }
 });
+----
++
+. 开始推流
++
+[NOTE]
+====
+初次开启预览后需要在mOnStatusListener回调中收到
+StreamerConstants.KSY_STREAMER_CAMERA_INIT_DONE
+事件后调用方才有效。
+====
++
+[source, java]
+----
+mStreamer.startStream();
+----
++
+. 推流开始前及推流过程中可动态设置的常用方法
++
+[source, java]
+----
+// 切换前后摄像头
+mStreamer.switchCamera();
+// 开关闪光灯
+mStreamer.toggleTorch(true);
+// 设置美颜滤镜，关于美颜滤镜的具体说明请参见专题说明
+mStreamer.getImgTexFilterMgt().setFilter(mStreamer.getGLRender(),
+                ImgTexFilterMgt.KSY_FILTER_BEAUTY_DENOISE);
+----
++
+. 停止推流
++
+[source, java]
+----
+mStreamer.stopStream();
+----
++
+. Activity生命周期的回调处理
++
+[source, java]
+----
+public class CameraActivity extends Activity {
+
+    // ...
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // 一般可以在onResume中开启摄像头预览
+        mStreamer.startCameraPreview();
+        // 调用KSYStreamer的onResume接口
+        mStreamer.onResume();
+        // 如果正在推流，切回音视频模式
+        if (mStreamer.isRecording() && !mAudioOnlyCheckBox.isChecked()) {
+            mStreamer.setAudioOnly(false);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mStreamer.onPause();
+        // 一般在这里停止摄像头采集
+        mStreamer.stopCameraPreview();
+        // 如果正在推流，切换至音频推流模式
+        if (mStreamer.isRecording() && !mAudioOnlyCheckBox.isChecked()) {
+            mStreamer.setAudioOnly(true);
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        // 清理相关资源
+        mStreamer.release();
+    }
+}
 ----
