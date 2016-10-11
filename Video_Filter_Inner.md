@@ -16,7 +16,7 @@ v4.x代表版本号为4.x.x的推流SDK
 
 **方式一：**使用`ImgTexFilterMgt`中的`KSY_FILTER_XXX`定义，调用接口setFilter(GLRender glRender, int filterIdx)完成。  
 参考代码如下：
-````java
+```` java
 //设置美颜
 mStreamer.getImgTexFilterMgt().setFilter(
      mStreamer.getGLRender(), ImgTexFilterMgt.KSY_FILTER_BEAUTY_SOFT);
