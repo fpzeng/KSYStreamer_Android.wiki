@@ -13,8 +13,7 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 * [x] 音频编码：AAC
 * [x] 视频编码：H.264
 * [x] 推流协议：RTMP
-* [x] 视频分辨率：**可自由设置 (new)**
-* [x] **预览与推流分辨率可分别设置 (new)**
+* [x] **预览与推流分辨率可分别自由设置 (new)**
 * [x] **支持通过GLSurfaceView或TextureView进行预览 (new)**
 * [x] 音视频目标码率：可设
 * [x] 支持固定横屏或固定竖屏推流
@@ -36,6 +35,7 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 * [ ] 画中画
 * [ ] 录屏推流
 * [ ] 低延迟耳返
+* [ ] 音频升降调
 
 == 运行环境
 
@@ -177,7 +177,7 @@ mStreamer.setEnableStreamStatModule(true);
 +
 [NOTE]
 ====
-所有回调均运行在KSYStreamer的创建线程，一般就是主线程，开发者可以直接在回调中操作
+所有回调均运行在KSYStreamer的创建线程，建议在主线程中进行，开发者可以直接在回调中操作
 KSYStreamer的相关接口，但不要在这些回调中做任何耗时的操作。
 ====
 +
