@@ -17,7 +17,7 @@
 * [[混音|混音]]
 * [[水印|水印]]
 * [[手动对焦&变焦|https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom]]
-* [[镜像|镜像]]  
+* [[镜像|https://github.com/ksvc/KSYStreamer_Android/wiki/front_camera_mirror]]  
 * [[画中画|pip]]
 * [[连麦|连麦]]   
  * [[连麦鉴权|连麦鉴权]]
