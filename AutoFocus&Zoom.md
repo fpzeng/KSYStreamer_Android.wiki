@@ -14,7 +14,7 @@ CameraHintView：实现了ICameraHintView
 ## 1.1 触摸对焦功能  
 使用方法：  
 1. 创建 CameraTouchHelper实例，并且为该实例设置CameraCapture，主要用来获取和设置Camera的参数  
-2. 设置GlSurfaceView的touch事件为CameraTouchHelper，此类拦截了GlSurfaceView的onTouch事件  
+2. 设置GLSurfaceView或TextureView的touch事件为CameraTouchHelper，此类拦截了GlSurfaceView的onTouch事件  
 3. UI的xml中添加CameraHintView，并调用CameraTouchHelper的接口setCameraHintView，将实例设置给CameraHintView  
 4. 调用CameraTouchHelper接口setEnableTouchFocus打开触摸对焦功能（该接口在推流过程中时时生效）
 
