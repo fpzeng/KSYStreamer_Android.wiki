@@ -18,7 +18,7 @@ v4.x硬编和软编均支持自定义GPU滤镜，为开发者提供基类`ImgTex
 * `setFilter(ImgTexFilter[] filterArray)`和`setFilter(List<ImgTexFilter> filters)` 多个filter生效
 
 > 注：  
-当前自定义美颜和内置美颜不能同时生效
+自定义美颜和内置美颜可以并存，内置美颜类已经公开，参考javadoc：`com.ksyun.media.streamer.filter.imgtex`
 `ImgTexFilter`的构造函数需要传入`GLRender`的实例，调用`KSYStreamer`的`getGLRender`接口获取
 `ImgTexFilterMgt`接口说明参考javadoc
 
@@ -156,7 +156,7 @@ uniform samplerExternalOES sTexture;
 
 在此基础上，对于滤镜的变更需要注意以下几点： 
 1. `KSYImageFilter`需要替换为`ImgTexFilter`  
-2. NO_FILTER_VERTEX_SHADER 变更为GlUtil.BASE_VERTEX_SHADER  
+2. NO_FILTER_VERTEX_SHADER 变更为BASE_VERTEX_SHADER  
 3. KSYImageFilter中的setFloat(int, float)相关函数您可以直接使用GLES20.glUniform1f(int, float)  
 4. FRAGMENT_SHADER（原demo中的命名）即fragmentshaderbody 需要将下面的两句话去掉  
 ```
