@@ -59,7 +59,7 @@
 
 ### 4.3 音频滤镜
 4.0软硬编均支持自定义音频滤镜，本节详细介绍如何使用SDK内部音频滤镜，如何自定义音频滤镜  
-[4.0音频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_filter)  
+[音频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter)  
 关键字：`操作原始音频数据``自定义滤镜`
 
 ### 4.4 触摸对焦及变焦
