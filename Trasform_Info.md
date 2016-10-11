@@ -71,7 +71,8 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 * 关于分辨率的设置，原有的四种分辨率设置当前依然支持，只需要把`RecorderConstants`的地方修改为`StreamerConstants`使用即可。  
 * 通过`KSYStreamer`的接口可以分别设置预览分辨率和推流分辨率  
   * 推流分辨率设置接口：`setTargetResolution(int width, int height)`    
-  * 预览分辨率设置接口：`setPreviewResolution(int width, int height)`    
+  * 预览分辨率设置接口：`setPreviewResolution(int width, int height)`  
+![stop](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/4.0_transform_6.png)   
 
 ### 2.2.7 编码方式设置接口
   
