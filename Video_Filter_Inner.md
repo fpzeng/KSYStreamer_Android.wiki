@@ -74,7 +74,7 @@ mStreamer.getImgTexFilterMgt().setFilter(null);
 
 
 
-## 1.2 软编1模式下（同v3.x的软编模式）cpu美颜设置  
+## 1.2 软编兼容模式下（ENCODE_METHOD_SOFTWARE_COMPAT同v3.x的软编模式）cpu美颜设置  
 该模式下只支持简单磨皮的美颜效果  
 可通过调用接口KSYStreamer的接口setEnableImgBufBeauty开启
 
