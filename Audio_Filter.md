@@ -80,4 +80,4 @@ mStreamer.setReverbLevel(4);  //值范围1～5，值越大，混响效果越明�
 ````
 
 ## 2.2 自定义音频滤镜
-v3.x可以通过回调OnAudioRawData来处理原始的音频数据，增加音频滤镜，详细参考[自定义音频数据](https://github.com/ksvc/KSYStreamer_Android/wiki/自定义声音数据处理)
+v3.x可以通过回调OnAudioRawData来处理原始的音频数据，增加音频滤镜，详细参考[自定义音频数据](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame)
