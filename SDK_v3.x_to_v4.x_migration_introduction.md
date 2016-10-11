@@ -85,8 +85,8 @@
 [4.0推流开始停止](https://github.com/ksvc/KSYStreamer_Android/wiki/streamer_start&stop)  
 关键字：`示例代码`
 
-## 5. 接口文档    
-[4.0接口JavaDoc](https://github.com/ksvc/KSYStreamer_Android/wiki/API)  
+## 5. 接口文档     
+[详细的JavaDoc接口说明](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/javadoc/index.html)  
 关键字  
 `KSYStreamer`  `KSYStreamer.OnErrorListener``KSYStreamer.OnInfoListener`
 `AudioCapture` `CameraCapture`
