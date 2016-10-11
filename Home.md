@@ -222,15 +222,15 @@ public class CameraActivity extends Activity {
 ## 功能详细使用说明
 
 - [[推流初始化参数|推流初始化参数]]
-- [[状态和错误回调|状态和错误回调]]
-- [[内置美颜|内置美颜]]
-- [[自定义滤镜|自定义滤镜]]
-- [[混音|混音]]
-- [[美声|美声]]
-- [[水印|水印]]
-- [[手动对焦|手动对焦]]
+- [[状态和错误回调|https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener]]
+- [[内置美颜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter_Inner]]
+- [[自定义视频滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter]]
+- [[混音|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer]]
+- [[音频滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
+- [[水印|https://github.com/ksvc/KSYStreamer_Android/wiki/WaterMark]]
+- [[手动对焦&变焦|https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom]]
 
-## [[API接口速查 |API接口速查]]  
+## [[API接口速查 |http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html]]  
 
 ## [[接口变更 |接口变更]]
 
