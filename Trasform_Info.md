@@ -114,7 +114,7 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 
 ## 4. 推流开始参数设置
 参考CameraActivity的onCreate函数
-````
+```` java
         mStreamer = new KSYStreamer(this);  //创建kit实例
         Bundle bundle = getIntent().getExtras();  //获取Demo中DemoActivity的参数
         if (bundle != null) {
