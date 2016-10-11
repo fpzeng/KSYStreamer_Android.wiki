@@ -13,7 +13,7 @@
 * [[自定义视频滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter]]
 * [[自定义视频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Frame]]
 * [[音频滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
-* [[自定义声音数据处理|自定义声音数据处理]]
+* [[自定义音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
 * [[混音|混音]]
 * [[水印|水印]]
 * [[手动对焦|手动对焦]]
