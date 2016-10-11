@@ -16,7 +16,7 @@
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
 * [[混音|混音]]
 * [[水印|水印]]
-* [[手动对焦|手动对焦]]
+* [[手动对焦&变焦|https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom]]
 * [[镜像|镜像]]  
 * [[画中画|pip]]
 * [[连麦|连麦]]   
