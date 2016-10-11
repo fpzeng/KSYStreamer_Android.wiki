@@ -49,3 +49,153 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 |网络自适应  |4.4 (19)   |4.4 (19)   |4.0 (15)
 |内建美颜滤镜 |所有      |所有         |仅Denoise
 |===
+
+== 快速集成
+
+本章节提供一个快速集成金山云推流SDK基础功能的示例。
+具体可以参考demo工程中的相应文件。
+
+=== 下载工程
+
+从github下载SDK及demo工程：
+https://github.com/ksvc/KSYStreamer_Android.git
+
+=== 工程目录结构
+
+* demo: 示例工程，演示本SDK主要接口功能的使用
+* libs: 集成SDK需要的所有库文件
+** `libs/[armeabi-v7a|arm64-v8a|x86]`: 各平台的so库
+** `libs/ksylive3.0.jar`: 推流SDK jar包
+** `libs/libksystat.jar`: 金山云统计模块
+
+=== 配置项目
+
+引入目标库, 将libs目录下的库文件引入到目标工程中并添加依赖。
+
+可参考下述配置方式（以Android Studio为例）：
+
+* 将libs目录copy到目标工程的根目录下；
+* 修改目标工程的build.gradle文件，配置jniLibs路径：
++
+[source, gradle]
+----
+sourceSets {
+    main {
+        ...
+        jniLibs.srcDir 'libs'
+    }
+    ...
+}
+----
++
+* 修改proguard文件，需要保持com.ksyun.media.streamer下的所有类：
++
+----
+-keep class com.ksyun.media.streamer.** { *;}
+----
++
+* 在AndroidManifest.xml文件中申请相应权限
+
+[source, xml]
+----
+<!-- 使用权限 -->
+<uses-permission android:name="android.permission.READ_PHONE_STATE" />
+<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.READ_PHONE_SINTERNETWIFI_STATE" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.CAMERA" />
+<uses-permission android:name="android.permission.RECORD_AUDIO" />
+<uses-permission android:name="android.permission.FLASHLIGHT" />
+<uses-permission android:name="android.permission.VIBRATE" />
+<!-- 硬件特性 -->
+<uses-feature android:name="android.hardware.camera" />
+<uses-feature android:name="android.hardware.camera.autofocus" />
+----
+
+=== 简单推流示例
+
+具体可参考demo工程中的`com.ksyun.media.streamer.demo.CameraActivity`类.
+
+. 在布局文件中加入预览View, 当前支持GLSurfaceView和TextureView
++
+[source, xml]
+----
+<android.opengl.GLSurfaceView
+    android:id="@+id/camera_preview"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_alignParentBottom="true"
+    android:layout_alignParentTop="true" />
+----
++
+. 初始化预览View
++
+[source, java]
+----
+GLSurfaceView mCameraPreview = (GLSurfaceView)findViewById(R.id.camera_preview);
+----
++
+. 创建KSYStreamer实例并配置推流相关参数
++
+[source, java]
+----
+// 创建KSYStreamer实例
+mStreamer = new KSYStreamer(this);
+// 设置预览View
+mStreamer.setDisplayPreview(mCameraPreview);
+// 设置推流url（需要向相关人员申请，测试地址并不稳定！）
+mStreamer.setUrl("rtmp://test.uplive.ksyun.com/live/{streamName}");
+// 设置预览分辨率, 当一边为0时，SDK会根据另一边及实际预览View的尺寸进行计算
+mStreamer.setPreviewResolution(480, 0);
+// 设置推流分辨率，可以不同于预览分辨率
+mStreamer.setTargetResolution(480, 0);
+// 设置预览帧率
+mStreamer.setPreviewFps(15);
+// 设置推流帧率，当预览帧率大于推流帧率时，编码模块会自动丢帧以适应设定的推流帧率
+mStreamer.setTargetFps(15);
+// 设置视频码率，分别为初始码率、最高码率、最低码率
+mStreamer.setVideoBitrate(600*1000, 800*1000, 400*1000);
+// 设置音频采样率
+mStreamer.setAudioSampleRate(44100);
+// 设置音频码率
+mStreamer.setAudioBitrate(48 * 1000);
+/**
+ * 设置编码模式(软编、硬编):
+ * StreamerConstants.ENCODE_METHOD_SOFTWARE
+ * StreamerConstants.ENCODE_METHOD_HARDWARE
+ */
+mStreamer.setEncodeMethod(StreamerConstants.ENCODE_METHOD_SOFTWARE);
+// 设置屏幕的旋转角度，支持 0, 90, 180, 270
+mStreamer.setRotateDegrees(0);
+// 开启推流统计功能
+mStreamer.setEnableStreamStatModule(true);
+----
++
+. 创建推流事件监听
++
+[NOTE]
+====
+所有回调均运行在KSYStreamer的创建线程，一般就是主线程，开发者可以直接在回调中操作
+KSYStreamer的相关接口，但不要在这些回调中做任何耗时的操作。
+====
++
+[source, java]
+----
+// 设置Info回调，可以收到相关通知信息
+mStreamer.setOnInfoListener(new KSYStreamer.OnInfoListener() {
+    @Override
+    public void onInfo(int what, int msg1, int msg2) {
+        // ...
+    }
+});
+// 设置错误回调，收到该回调后，一般是发生了严重错误，比如网络断开等，
+// SDK内部会停止推流，APP可以在这里根据回调类型及需求添加重试逻辑。
+mStreamer.setOnErrorListener(new KSYStreamer.OnErrorListener() {
+    @Override
+    public void onError(int what, int msg1, int msg2) {
+        // ...
+    }
+});
+----
