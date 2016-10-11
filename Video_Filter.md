@@ -18,7 +18,7 @@ v4.x硬编和软编均支持自定义GPU滤镜，为开发者提供基类`ImgTex
 * `setFilter(ImgTexFilter[] filterArray)`和`setFilter(List<ImgTexFilter> filters)` 多个filter生效
 
 > 注：  
-自定义美颜和内置美颜可以并存，内置美颜类已经公开，参考javadoc：`com.ksyun.media.streamer.filter.imgtex`
+自定义美颜和内置美颜可以并存，内置美颜类已经公开，参考javadoc：`com.ksyun.media.streamer.filter.imgtex`  
 `ImgTexFilter`的构造函数需要传入`GLRender`的实例，调用`KSYStreamer`的`getGLRender`接口获取
 `ImgTexFilterMgt`接口说明参考javadoc
 
