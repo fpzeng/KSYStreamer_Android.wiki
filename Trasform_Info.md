@@ -78,7 +78,7 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
   
 关于编码方式的设置，Demo中，提供了三种编码方式：  
 * 硬编模式（同原有硬编，StreamerConstants.ENCODE_METHOD_HARDWARE）    
-* 软编模式 (支持所有GPU滤镜和自定义滤镜，性能较软编1有明显提升，StreamerConstants.ENCODE_METHOD_SOFTWARE)   
+* 软编模式 (支持所有GPU滤镜和自定义滤镜，性能较软编兼容模式有明显提升，StreamerConstants.ENCODE_METHOD_SOFTWARE)   
 * 软编兼容模式（同原有软编，为了兼容v3.x的软编模式，StreamerConstants.ENCODE_METHOD_SOFTWARE_COMPAT）     
 ````
          if (mHWButton.isChecked()) {
