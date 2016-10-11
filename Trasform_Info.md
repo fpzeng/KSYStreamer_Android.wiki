@@ -64,7 +64,7 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 
 * 停止推流的接口没有参数了，不需要设置任何参数，在窗口退出的时候不需要再额外调用stopStream  
 * 窗口退出的代码参考CameraActivity的onBackoffClick函数  
-![stop](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/4.0_transform_6.png) 
+![stop](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/4.0_transform_8.png) 
 
 ### 2.2.6 分辨率设置接口  
 
@@ -76,9 +76,9 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 ### 2.2.7 编码方式设置接口
   
 关于编码方式的设置，Demo中，提供了三种编码方式：  
-* 硬编（同原有硬编，StreamerConstants.ENCODE_METHOD_HARDWARE）    
-* 软编 (支持所有GPU滤镜和自定义滤镜，性能较软编1有明显提升，StreamerConstants.ENCODE_METHOD_SOFTWARE)   
-* 软编1（同原有软编，StreamerConstants.ENCODE_METHOD_SOFTWARE_COMPAT）     
+* 硬编模式（同原有硬编，StreamerConstants.ENCODE_METHOD_HARDWARE）    
+* 软编模式 (支持所有GPU滤镜和自定义滤镜，性能较软编1有明显提升，StreamerConstants.ENCODE_METHOD_SOFTWARE)   
+* 软编兼容模式（同原有软编，为了兼容v3.x的软编模式，StreamerConstants.ENCODE_METHOD_SOFTWARE_COMPAT）     
 ````
          if (mHWButton.isChecked()) {
                         encodeMethod = StreamerConstants.ENCODE_METHOD_HARDWARE;
