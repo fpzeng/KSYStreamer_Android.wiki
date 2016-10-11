@@ -65,7 +65,7 @@ https://github.com/ksvc/KSYStreamer_Android.git
 * demo: 示例工程，演示本SDK主要接口功能的使用
 * libs: 集成SDK需要的所有库文件
 ** `libs/[armeabi-v7a|arm64-v8a|x86]`: 各平台的so库
-** `libs/ksylive3.0.jar`: 推流SDK jar包
+** `libs/ksylive4.0.jar`: 推流SDK jar包
 ** `libs/libksystat.jar`: 金山云统计模块
 
 === 配置项目
