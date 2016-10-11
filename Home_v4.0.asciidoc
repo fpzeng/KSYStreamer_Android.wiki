@@ -95,7 +95,7 @@ sourceSets {
 ----
 +
 * 在AndroidManifest.xml文件中申请相应权限
-
++
 [source, xml]
 ----
 <!-- 使用权限 -->
