@@ -1,3 +1,6 @@
+关于混音功能，主要是针对主播端插上耳机后，背景音乐等无法通过麦克风返采，
+进而播放端无法听到的问题。
+
 SDK提供混音功能，当前提供以下几种声原混合：
 * Mic录制声音
 * 播放中的背景音乐
@@ -24,10 +27,10 @@ SDK内部负责创建和销毁背景音乐相关资源，开发者只需要调�
 |        接口   	 |       说明      |
 |------------------|---------------|
 |KSYStreamer.getAudioPlayerCapture().getBgmPlayer()|获取背景音乐实例KSYBgmPlayer|
-|KSYStreamer.getAudioPlayerCapture().getBgmPlayer() .setOnCompletionListener|设置音频播放结束状态回调|
-|KSYStreamer.getAudioPlayerCapture().getBgmPlayer().setOnErrorListener|设置音频播放错误回调|
-|KSYStreamer.getAudioPlayerCapture().getBgmPlayer() .setVolume|设置背景音乐音量|
-|KSYStreamer.getAudioPlayerCapture().getBgmPlayer() .setMute|设置背景音乐静音|
+|KSYStreamer.getAudioPlayerCapture().getBgmPlayer()<br> .setOnCompletionListener|设置音频播放结束状态回调|
+|KSYStreamer.getAudioPlayerCapture().getBgmPlayer()<br> .setOnErrorListener|设置音频播放错误回调|
+|KSYStreamer.getAudioPlayerCapture().getBgmPlayer() <br> .setVolume|设置背景音乐音量|
+|KSYStreamer.getAudioPlayerCapture().getBgmPlayer() <br> .setMute|设置背景音乐静音|
 |KSYStreamer.startBgm(String path, boolean loop)|开始背景音乐播放，path是背景音乐文件绝对路径，loop代表是否循环播放|
 |KSYStreamer.stopBgm()|停止背景音乐播放|
 
