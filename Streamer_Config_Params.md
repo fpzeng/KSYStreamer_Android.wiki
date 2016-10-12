@@ -72,7 +72,7 @@ builder.setEncodeMethod(KSYStreamerConfig.ENCODE_METHOD.SOFTWARE);
 
 默认值：[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)  
 
-> 该接口在推流过程中设置无效，设置会在下一次[startCameraPreview](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startCameraPreview())startCameraPreview()时生效  
+> 该接口在推流过程中设置无效，设置会在下一次[startCameraPreview](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startCameraPreview())时生效  
 
 ### 推流分辨率
 #### v4.x推流分辨率设置
