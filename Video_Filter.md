@@ -18,7 +18,7 @@ v4.x硬编和软编均支持自定义GPU滤镜，为开发者提供基类[ImgTex
 * [setFilter(ImgTexFilter[] filterArray)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.filter.imgtex.ImgTexFilter[]))和[setFilter(List<ImgTexFilter> filters)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(java.util.List<com.ksyun.media.streamer.filter.imgtex.ImgTexFilter>)) 多个filter生效
 
 > 注：  
-自定义美颜和内置美颜可以并存，内置美颜类已经公开，参考[javadoc](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)：`com.ksyun.media.streamer.filter.imgtex`  
+自定义美颜和内置美颜可以并存，内置美颜类已经公开，参考[API接口速查](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)：`com.ksyun.media.streamer.filter.imgtex`  
 [ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)的构造函数需要传入`GLRender`的实例，调用`KSYStreamer`的[getGLRender](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getGLRender())接口获取  
 
 参考代码如下（demo中CameraActivity）：
