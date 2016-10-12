@@ -7,7 +7,7 @@ v4.x代表版本号为4.x.x的推流SDK
 # 1. v4.x 说明  
 
 * 接口：`com.ksyun.media.streamer.kit.OnPreviewFrameListener`
-* 设置方式：通过`KSYStreamer`的接口`setOnPreviewFrameListener`接口来设置
+* 设置方式：通过[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[setOnPreviewFrameListener](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setOnPreviewFrameListener(com.ksyun.media.streamer.kit.OnPreviewFrameListener))接口来设置
 * 回调触发时机：硬编、软编、软编兼容模式下均在推流过程中触发
 * 自定义视频帧数据处理生效：硬编和软编模式下，预览和播放端无法体现；软编兼容模式下推流成功后，只在播放端体现，预览无法体现
 
