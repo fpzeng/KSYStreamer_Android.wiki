@@ -33,7 +33,7 @@ v4.0混响效果，值越大，混响效果越明显
 |[AUDIO_REVERB_LEVEL_5](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_5)|5|
 
 ## 1.2 自定义音频滤镜
-SDK提供基类[AudioFilterBase](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterBase.html)，供开发者自定义音频滤镜  
+SDK提供基类[AudioFilterBase](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterBase.html)供开发者自定义音频滤镜  
 ### 1.2.1 设置方法
 1. 继承http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterBase.html来创建和实现自己的音频滤镜类，例如Demo中的`DemoAudioFilter`类  
 2. 调用接口调用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口setFilter将实例设置给SDK  
