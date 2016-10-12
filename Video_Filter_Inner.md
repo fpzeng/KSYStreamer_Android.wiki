@@ -1,9 +1,11 @@
 SDK目前最多支持七种内置美颜，开发者可以根据App的实际情况选择为用户提供合适的美颜  
 
 v3.x和v4.x对与内置美颜的支持有所区别，主要在下面几点：  
+
 1. v4.x内置美颜性能（内存，cpu，温度）比v3.x有大幅度的提升，某些机型上提升有4～40倍  
 2. v4.x软编，硬编均支持所有的GPU内置美颜，而v3.x只有硬编支持  
 3. 二者使用方式不同，v4.x更加灵活
+
 > 注：  
 v3.x代表版本号为3.x.x的推流SDK  
 v4.x代表版本号为4.x.x的推流SDK  
@@ -34,11 +36,14 @@ v4.x支持的美颜类型
 |KSY_FILTER_BEAUTY_DISABLE|禁用美颜|
 |KSY_FILTER_BEAUTY_DENOISE|柔肤|
 |KSY_FILTER_BEAUTY_SKINWHITEN|美白|
-|KSY_FILTER_BEAUTY_SOFT|嫩肤|
 |KSY_FILTER_BEAUTY_ILLUSION|梦幻|
-|KSY_FILTER_BEAUTY_SMOOTH|磨皮|
-|KSY_FILTER_BEAUTY_SOFT_EXT|深度嫩肤|
 |KSY_FILTER_BEAUTY_SOFT_SHARPEN|亮肤|
+|KSY_FILTER_BEAUTY_SOFT_EXT|深度嫩肤|
+|KSY_FILTER_BEAUTY_SMOOTH|磨皮|
+|KSY_FILTER_BEAUTY_SOFT|嫩肤|
+
+>不同美颜，算法复杂度不同，性能消耗不同，以上算法复杂度依此增加 
+
 
 **方式二：**创建内置美颜实例，并将实例调用接口[setFilter(ImgTexFilter filter)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.filter.imgtex.ImgTexFilter))完成。  
 通过此种方法，可以同时时多个美颜生效，设置方法同自定义美颜的设置方法[自定义美颜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter)
