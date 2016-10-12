@@ -13,7 +13,7 @@ v4.x代表版本号为4.x.x的推流SDK
 
 # 1. 推流前必须设置的参数：  
 * [rtmp服务器地址](#rtmp服务器地址)
-* [编码类型](#编码类型)，默认[ENCODE_METHOD_SOFTWAR](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)（软编兼容模式）
+* [编码类型](#编码类型)，默认[ENCODE_METHOD_SOFTWAR](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE)（软编模式）
 * [预览分辨率](#预览分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)（仅v4.x支持）
 * [推流分辨率](#推流分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)
 * [视频码率及码率自适应](#视频码率及码率自适应)，码率自适应默认true
@@ -34,8 +34,11 @@ v3.x 设置接口:KSYStreamerConfig.Builder.setUrl
 ### 编码类型
 #### v4.x 支持以下三种编码模式：  
 * 软编模式：[ENCODE_METHOD_SOFTWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE)  
-支持所有GPU滤镜，cpu占用中等，设备兼容较好
+支持所有GPU滤镜，cpu占用中等，支持4.4及以上系统，有更好的机型兼容性及视频质量  
+如4.4以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 硬编模式：[ENCODE_METHOD_HARDWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_HARDWARE)   
+支持所有GPU滤镜，cpu占用较低，支持4.3及以上系统  
+如4.4以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 软编兼容模式（同v3.x软编模式）：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
 
 设置接口：[setEncodeMethod](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEncodeMethod(int))，该接口在推流过程中设置会抛异常IllegalStateException
