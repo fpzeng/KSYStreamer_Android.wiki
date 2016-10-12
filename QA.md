@@ -46,6 +46,7 @@ mStreamer.setOnPreviewFrameListener(new OnPreviewFrameListener() {
 ### 4. 动态码率如何设置？软硬编都支持吗？
 * v3.x在推流前通过KSYStreamerConfig的接口`mAutoAdjustBitrate`来配置是否支持码率自适应
 * v4.x在推流前通过KSYStreamer的接口`setVideoBitrate`来配置是否支持码率自适应，参考[参数设置](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)中的[视频码率及码率自适应]章节  
+
 >  3.3.1.0 以前的版本 硬编默认是自动调整码率，也就是`mAutoAdjustBitrate`被强制置为true。3.3.1.0以后软硬编都可以通过上面的接口配置
 
 ### 5. 带宽不够的话会推流失败吗？
