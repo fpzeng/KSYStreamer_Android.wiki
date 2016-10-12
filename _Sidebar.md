@@ -19,9 +19,6 @@
 * [[手动对焦&变焦|https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom]]
 * [[镜像|https://github.com/ksvc/KSYStreamer_Android/wiki/front_camera_mirror]]  
 * [[画中画|pip]]
-* [[连麦|连麦]]   
- * [[连麦鉴权|连麦鉴权]]
- * [[回调接口|回调接口]]
 
 # [[接口变更|接口变更]]
 # [[常见问题|常见问题]]
