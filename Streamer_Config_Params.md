@@ -34,11 +34,11 @@ v3.x 设置接口:KSYStreamerConfig.Builder.setUrl
 ### 编码类型
 #### v4.x 支持以下三种编码模式：  
 * 软编模式：[ENCODE_METHOD_SOFTWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE)  
-支持所有GPU滤镜，cpu占用中等，支持4.4及以上系统，相对硬编有更好的机型兼容性及视频质量  
+支持所有GPU滤镜，cpu占用中等，支持4.4及以上系统，相对硬编有更好的机型兼容性及视频质量。  
 如4.4以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 硬编模式：[ENCODE_METHOD_HARDWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_HARDWARE)   
-支持所有GPU滤镜，cpu占用较低，支持4.3及以上系统  
-如4.4以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
+支持所有GPU滤镜，cpu占用较低，支持4.3及以上系统。  
+如4.3以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 软编兼容模式（同v3.x软编模式）：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
 
 设置接口：[setEncodeMethod](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEncodeMethod(int))，该接口在推流过程中设置会抛异常IllegalStateException
