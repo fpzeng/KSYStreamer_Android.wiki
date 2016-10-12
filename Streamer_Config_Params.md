@@ -256,7 +256,7 @@ KSYStreamer中方法,javadoc 参考[KSYStreamer](http://ksvc.github.io/KSYStream
 |setEncodeMethod|编码方式|ENCODE_METHOD_SOFTWARE|
 |setFrontCameraMirror|设置开启前置摄像头镜像|默认关闭|
 
-# 2. v4.x推流过程中可动态调整参数
+# 3. v4.x推流过程中可动态调整参数
 * 美颜切换：  
 参考Demo中onBeautyChecked函数
 * 美声及其它音频滤镜切换：
