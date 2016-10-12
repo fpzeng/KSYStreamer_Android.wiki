@@ -20,7 +20,7 @@ v4.x代表版本号为4.x.x的推流SDK
 **方式二：**指定assets目录下面的文件，需要指定前缀`assets://`，例如`mLogoPath = "assets://test.png";`
   
 # 2. 图片水印设置方式
-v3.x和v4.0 都通过KSYStreamer的接口showWaterMarkLogo和hideWaterMarkLogo来显示和隐藏水印
+v3.x和v4.0 都通过[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[showWaterMarkLogo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#showWaterMarkLogo(java.lang.String,%20float,%20float,%20float,%20float,%20float))和[hideWaterMarkLogo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#hideWaterMarkLogo())来显示和隐藏水印
 
 接口说明：  
 ```` java
@@ -44,7 +44,7 @@ void hideWaterMarkLogo();
 > 如果宽或高设置为0，SDK内部会自行根据logo的原始比例进行计算
 
 # 2. 时间水印设置方式  
-v3.x和v4.0 都通过KSYStreamer的接口showWaterMarkTime和hideWaterMarkTime来显示和隐藏时间水印 
+v3.x和v4.0 都通过[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[showWaterMarkTime](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#showWaterMarkTime(float,%20float,%20float,%20int,%20float))和[hideWaterMarkTime](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#hideWaterMarkTime())来显示和隐藏时间水印 
 
 接口说明：  
 ```` java
