@@ -10,7 +10,7 @@
 （TBD）
 ### 2.2 美颜功能升级  
 所有的GPU美颜滤镜，在软编、硬编模式下均支持；  
-而3.x软编模式直邮一种美颜滤镜；  
+而3.x软编模式只有一种美颜滤镜；  
 ### 2.3 分辨率设置更加灵活  
 预览分辨率和推流分辨率可以分别设置  
 同时提供自定义分辨率；
@@ -31,7 +31,7 @@
 
 ## 3. v4.0.0未完成功能
 比较v3.x，由于时间关系，v4.0.0暂时不支持以下功能：  
-* 画中画（v4.1.0即将支持）  
+* 画中画（后续将单独发布）  
 * 音频升降调（v4.0.1即将支持）  
 
 如果您的App存在以上功能，建议您等待接下来的版本
@@ -87,8 +87,7 @@ v4.0推流参数设置更加另外，不建议再使用KSYStreamerConfig， 使�
 关键字：`示例代码`
 
 ## 5. 接口文档     
-[详细的JavaDoc接口说明](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/javadoc/index.html)  
-[JavaDoc_InLine](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)  
+[javadoc](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)  
 关键字  
 `KSYStreamer`  `KSYStreamer.OnErrorListener``KSYStreamer.OnInfoListener`
 `AudioCapture` `CameraCapture`
