@@ -7,7 +7,7 @@ v4.x代表版本号为4.x.x的推流SDK
 # 1. v4.x 说明  
 
 * 接口：`com.ksyun.media.streamer.kit.OnAudioRawDataListener`
-* 设置方式：通过`KSYStreamer`的接口`setOnAudioRawDataListener`接口来设置
+* 设置方式：通过[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[setOnAudioRawDataListener](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setOnAudioRawDataListener(com.ksyun.media.streamer.kit.OnAudioRawDataListener))接口来设置
 * 回调触发时机：硬编、软编、软编兼容模式下均在推流过程中触发
 * 自定义音频帧数据处理生效：三种模式下，预览和播放端均可体现
 
