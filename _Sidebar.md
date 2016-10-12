@@ -21,7 +21,7 @@
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
 * [[画中画|pip]]
 
-# [[常见问题|常见问题]]
+# [[常见问题|https://github.com/ksvc/KSYStreamer_Android/wiki/QA]]
 * [[音画不同步异常问题|异常问题]]
 
 # [[API接口速查|http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html]]
