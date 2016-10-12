@@ -42,7 +42,7 @@
 ### 2.2.2 日志上报相关接口  
 
 `KSYStreamer`的接口`setOnLogListener(mOnLogListener)`被删除了，替换为：  
-`StatsLogReport.getInstance().setOnLogEventListener(mOnLogListener);`  
+[StatsLogReport.getInstance().setOnLogEventListener(mOnLogListener)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/logstats/StatsLogReport.html#setOnLogEventListener(com.ksyun.media.streamer.logstats.StatsLogReport.OnLogEventListener))  
 参考Demo中CameraActivity的mOnLogListener成员变量  
 ![log](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/4.0_transform_3.png)  
 
@@ -58,7 +58,7 @@
 4.0版本暂时不支持音频升降调功能，如果您有该功能，建议您等下一个版本  
 ![audioeffect](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/4.0_transform_5.png)  
 * 美声    
-setEnableReverb接口被删除，不建议调用单独的接口再对音频数据进行处理，您需要使用AudioFilterMgt类对音频进行控制。  
+setEnableReverb接口被删除，不建议调用单独的接口再对音频数据进行处理，您需要使用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)类对音频进行控制。  
 详细请参考[AudioFilter](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_filter)    
 
 ### 2.2.5 停止推流接口  
@@ -69,10 +69,10 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 
 ### 2.2.6 分辨率设置接口  
 
-* 关于分辨率的设置，原有的四种分辨率设置当前依然支持，只需要把`RecorderConstants`的地方修改为`StreamerConstants`使用即可。  
-* 通过`KSYStreamer`的接口可以分别设置预览分辨率和推流分辨率  
-  * 推流分辨率设置接口：`setTargetResolution(int width, int height)`    
-  * 预览分辨率设置接口：`setPreviewResolution(int width, int height)`  
+* 关于分辨率的设置，原有的四种分辨率设置当前依然支持，只需要把`RecorderConstants`的地方修改为[StreamerConstants](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html)使用即可。  
+* 通过[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/package-summary.html)的接口可以分别设置预览分辨率和推流分辨率  
+  * 推流分辨率设置接口：[setTargetResolution](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setTargetResolution(int,%20int))   
+  * 预览分辨率设置接口：[setPreviewResolution](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setPreviewResolution(int,%20int))    
 ![stop](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/4.0_transform_6.png)   
 
 ### 2.2.7 编码方式设置接口
