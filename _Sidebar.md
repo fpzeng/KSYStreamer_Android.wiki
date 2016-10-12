@@ -22,7 +22,7 @@
 * [[画中画|pip]]
 
 # [[常见问题|https://github.com/ksvc/KSYStreamer_Android/wiki/QA]]
-* [[音画不同步异常问题|异常问题]]
+* [[音画不同步异常问题|https://github.com/ksvc/KSYStreamer_Android/wiki/Error_QA]]
 
 # [[API接口速查|http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html]]
 # [[v4.0迁移指南|https://github.com/ksvc/KSYStreamer_Android/wiki/SDK_v3.x_to_v4.x_migration_introduction]]
