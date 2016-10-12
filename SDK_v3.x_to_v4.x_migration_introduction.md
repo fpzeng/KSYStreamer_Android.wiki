@@ -84,7 +84,7 @@ v4.0推流参数设置更加另外，不建议再使用KSYStreamerConfig， 使�
 
 ### 4.8 推流开始停止说明  
 [v4.0推流开始停止](https://github.com/ksvc/KSYStreamer_Android/wiki/streamer_start&stop)  
-关键字：`示例代码`
+关键字：`流程`
 
 ## 5. 接口文档     
 [javadoc](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)  
