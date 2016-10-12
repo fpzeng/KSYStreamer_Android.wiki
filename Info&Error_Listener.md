@@ -5,9 +5,9 @@
 ***
 
 # 1. v4.x 状态错误回调说明  
-KSYStreamer中提供以下两种回调接口：
-- OnInfoListener  推流过程中状态变更事件回调，事件触发时不影响推流，状态码为正数
-- OnErrorListener 推理路过程中错误事件回调，事件触发时，sdk内部会停止推流。状态码为负数
+[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)中提供以下两种回调接口：
+- [OnInfoListener](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.OnInfoListener.html)  推流过程中状态变更事件回调，事件触发时不影响推流，状态码为正数
+- [OnErrorListener](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.OnErrorListener.html) 推流路过程中错误事件回调，事件触发时，sdk内部会停止推流。状态码为负数
 
 注：
 * 和v3.x不同，v4.x所有的回调都在主线程，不需要再切换回主线程    
