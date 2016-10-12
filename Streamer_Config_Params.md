@@ -13,7 +13,7 @@ v4.x代表版本号为4.x.x的推流SDK
 
 # 1. 推流前必须设置的参数：  
 * [rtmp服务器地址](#rtmp服务器地址)
-* [编码类型](#编码类型)，默认[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)（软编兼容模式）
+* [编码类型](#编码类型)，默认[ENCODE_METHOD_SOFTWAR](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)（软编兼容模式）
 * [预览分辨率](#预览分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)（仅v4.x支持）
 * [推流分辨率](#推流分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)
 * [视频码率及码率自适应](#视频码率及码率自适应)，码率自适应默认true
