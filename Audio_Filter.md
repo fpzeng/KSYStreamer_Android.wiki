@@ -8,13 +8,13 @@ v4.x代表版本号为4.x.x的推流SDK
 # 1. v4.0 音频处理说明
 
 ## 1.1 内置音频滤镜
-* v4.0 的音频滤镜在`com.ksyun.media.streamer.filter.audio`下面  
-* 当前仅提供了AudioReverbFilter一种滤镜，该滤镜为音频提供混响效果
+* v4.0 的音频滤镜在`com.ksyun.media.streamer.filter.audio`下面，参考[API接口速查](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)  
+* 当前仅提供了[AudioReverbFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html)一种滤镜，该滤镜为音频提供混响效果
 * 后续v4.0 将增加音频升降调滤镜  
 
 ### 1.1.1 设置方法
-1. 创建AudioReverbFilter实例  
-2. 调用AudioFilterMgt的接口setFilter将实例设置给SDK  
+1. 创建[AudioReverbFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html)实例  
+2. 调用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口`setFilter`将实例设置给SDK  
 
 参考代码：
 ```java
@@ -26,24 +26,24 @@ v4.0混响效果，值越大，混响效果越明显
 
 |        常量名    	 |       value      |
 |:------------------:|:---------------:|
-|AUDIO_REVERB_LEVEL_1|1|
-|AUDIO_REVERB_LEVEL_2|2|
-|AUDIO_REVERB_LEVEL_3|3|
-|AUDIO_REVERB_LEVEL_4|4|
-|AUDIO_REVERB_LEVEL_5|5|
+|[AUDIO_REVERB_LEVEL_1](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_1)|1|
+|[AUDIO_REVERB_LEVEL_2](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_3)|2|
+|[AUDIO_REVERB_LEVEL_3](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_3)|3|
+|[AUDIO_REVERB_LEVEL_4](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_4)|4|
+|[AUDIO_REVERB_LEVEL_5](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_5)|5|
 
 ## 1.2 自定义音频滤镜
-SDK提供基类`AudioFilterBase`，供开发者自定义音频滤镜  
+SDK提供基类[AudioFilterBase](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterBase.html)，供开发者自定义音频滤镜  
 ### 1.2.1 设置方法
-1. 继承AudioFilterBase来创建和实现自己的音频滤镜类，例如Demo中的`DemoAudioFilter`类  
-2. 调用接口调用AudioFilterMgt的接口setFilter将实例设置给SDK  
+1. 继承http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterBase.html来创建和实现自己的音频滤镜类，例如Demo中的`DemoAudioFilter`类  
+2. 调用接口调用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口setFilter将实例设置给SDK  
 
 参考代码：
 ```java
 DemoAudioFilter demofilter = new DemoAudioFilter();                         mStreamer.getAudioFilterMgt().setFilter(demofilter); 
 ```
 ## 1.3 设置多种音频滤镜
-AudioFilterMgt的接口setFilter的的多个重载，可以让开发者同时设置多个音频滤镜  
+[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口setFilter的的多个重载，可以让开发者同时设置多个音频滤镜  
 
 参考代码：
 ```` java
@@ -54,7 +54,7 @@ filters.add(reverbFilter); 
 filters.add(demofilter);                         
 mStreamer.getAudioFilterMgt().setFilter(filters); 
 ````
-> 注：AudioFilterMgt接口说明参考javadoc  
+> 注：AudioFilterMgt接口说明参考[API接口速查]([AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html))  
 所有音频滤镜的设置在推流过程中设置均可生效
 v4.0.0 版本暂时不支持音频升降调功能，v4.0.1 将会实装该功能，v3.x支持该功能
 
