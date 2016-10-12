@@ -15,6 +15,9 @@ KSY_STREAMER_AUDIO_ENCODER_ERROR_UNKNOWN
 
 其它错误SDK内部不会主动停止推流，需要开发者根据情况自行处理  
 
+> 错误类型详细说明参考[状态和错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener)
+
+
 代码示例（v4.xDemo中CameraActivity的mOnErrorListener)： 
 ```` java
             switch (what) {
