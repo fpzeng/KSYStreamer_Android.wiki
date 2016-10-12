@@ -255,3 +255,19 @@ KSYStreamer中方法,javadoc 参考[KSYStreamer](http://ksvc.github.io/KSYStream
 |setUrl|设置推流地址|-|
 |setEncodeMethod|编码方式|ENCODE_METHOD_SOFTWARE|
 |setFrontCameraMirror|设置开启前置摄像头镜像|默认关闭|
+
+# 2. v4.x推流过程中可动态调整参数
+* 美颜切换：  
+参考Demo中onBeautyChecked函数
+* 美声及其它音频滤镜切换：
+参考Demo中onAudioFilterChecked函数;
+* 背景音切换：
+参考Demo中onBgmChecked函数
+* 耳返切换：
+参考Demo中onAudioPreviewChecked函数
+* 静音切换：
+参考demo中onMuteChecked函数
+* 水印切换：
+参考demo中onWaterMarkChecked函数
+* 镜像切换：
+参考demo中onFrontMirrorChecked函数
