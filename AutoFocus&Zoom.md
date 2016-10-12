@@ -12,6 +12,7 @@ ICameraHintView：显示变焦比例及焦点范围的view的接口类，您可�
 CameraHintView：实现了ICameraHintView
 
 ## 1.1 触摸对焦功能  
+可以通过单指触摸预览区实现针对该区域的对焦和测光。  
 使用方法：  
 1. 创建 CameraTouchHelper实例，并且为该实例设置CameraCapture，主要用来获取和设置Camera的参数  
 2. 设置GLSurfaceView或TextureView的touch事件为CameraTouchHelper，此类拦截了GlSurfaceView的onTouch事件  
@@ -19,6 +20,7 @@ CameraHintView：实现了ICameraHintView
 4. 调用CameraTouchHelper接口setEnableTouchFocus打开触摸对焦功能（该接口在推流过程中实时生效）
 
 ## 1.2 变焦功能  
+可以通过双指缩放手势来拉近、拉远摄像头预览区。  
 使用方法：  
 1. 创建 CameraTouchHelper实例，并调用接口setCameraCapture为该实例设置CameraCapture，主要用来获取和设置Camera的参数  
 2. 设置GlSurfaceView的touch事件为CameraTouchHelper，此类拦截了GlSurfaceView的onTouch事件  
@@ -35,7 +37,7 @@ mCameraPreviewView.setOnTouchListener(cameraTouchHelper);
 cameraTouchHelper.setEnableZoom(true);
 cameraTouchHelper.setEnableTouchFocus(true);
 ````
-> 注：CameraTouchHelper中还提供了其它接口用于控制对焦和变焦的参数，接口详细说明参考javadoc
+> 注：CameraTouchHelper中还提供了其它接口用于控制对焦和变焦的参数，接口详细说明参考[javadoc](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)
 
 # 2. v3.x 说明
 
