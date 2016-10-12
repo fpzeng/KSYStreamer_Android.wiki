@@ -20,7 +20,6 @@
 * [[镜像|https://github.com/ksvc/KSYStreamer_Android/wiki/front_camera_mirror]]  
 * [[画中画|pip]]
 
-# [[接口变更|接口变更]]
 # [[常见问题|常见问题]]
 * [[音画不同步异常问题|异常问题]]
 
