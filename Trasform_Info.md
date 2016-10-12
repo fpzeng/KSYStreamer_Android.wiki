@@ -19,7 +19,7 @@
  
 |原始包名|替换包名|       备注         |
 |------|------|-------------------|
-|com.ksy.recordlib.service<br>.core.KSYStreamer|com.ksyun.media.streamer<br>.kit.KSYStreamer|该类负责封装各个积木类，集成了推流所有的操作，后续开放各个积木类，您可以不使用该类，自己搭建积木，该类说明详见javadoc|
+|com.ksy.recordlib.service<br>.core.KSYStreamer|com.ksyun.media.streamer<br>.kit.KSYStreamer|该类负责封装各个积木类，集成了推流所有的操作，后续开放各个积木类，您可以不使用该类，自己搭建积木，该类说明详见[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/package-summary.html)|
 |com.ksy.recordlib.service<br>.core.KSYStreamerConfig|com.ksyun.media.streamer<br>.kit.KSYStreamerConfig|推流配置参数类，不建议继续使用该类，可以使用KSYStreamer相应的setXXX接口来替换该类，该类在后期不再维护，如何替换使用参考[StreamerConfig](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)|
 |com.ksy.recordlib.service<br>.stats<br>.OnLogEventListener|com.ksyun.media.streamer<br>.logstats.StatsLogReport<br>.OnLogEventListener|日志回调接口，返回日志上报的信息，该接口的回调函数onLogEvent参数由StringBuffer修改为StringBuilder，参考Demo中CameraActivity中mOnLogListener成员变量|
 |com.ksy.recordlib.service<br>.stats<br>.StreamStatusEventHandler|N/A|状态和错误回调类，该类被删除，替换为KSYStreamer.OnInfoListener和KSYStreamer.OnErrorListener mOnErrorListener；详细参考[InfoError](https://github.com/ksvc/KSYStreamer_Android/wiki/4.0_Info_Error_Listener)|
