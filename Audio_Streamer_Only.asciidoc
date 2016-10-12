@@ -1,10 +1,12 @@
 == 纯音频推流
 
-v4.0之后添加了对纯音频推流的支持，目前可应用于如下几种场景：
+v4.0之后添加了对纯音频推流的支持，接口为:http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioOnly(boolean)[setAudioOnly]
+
+目前可应用于如下几种场景：
 
 . 前后台切换
 +
-直播App在推流过程中被切到后台（用户按下Home键等），此时关闭Camera预览，并启用纯音频推流，
+直播App在推流过程中被切到后台（用户按下Home键等），此时会关闭Camera预览，并启用纯音频推流，
 App回到前台后再开启Camera预览，同时推音视频数据，整个过程中不会断流。
 +
 .前后台切换示例代码
