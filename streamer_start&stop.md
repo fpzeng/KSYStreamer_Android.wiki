@@ -14,3 +14,13 @@ mStreamer.startStream();
 ``` java
 mStreamer.stopStream();
 ```
+
+## v3.x 和 v4.x对比
+v3.x和v4.x 都在KSYStreamer中提供了开始推流和结束推流的接口，但是存在以下不同：
+1. v4.x 没有了停止推流的重载接口stopStream(boolean forceStop)
+2. v4.x 开始推流和停止推流的调用不受1s的时间限制
+3. v4.x 提供接口startCameraPreview 用于开启预览
+
+> 注：  
+v3.x代表版本号为3.x.x的推流SDK  
+v4.x代表版本号为4.x.x的推流SDK  
