@@ -32,7 +32,7 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 * [x] 支持图片及时间戳水印
 
 === 即将支持
-* [ ] 开放KSYStreamer类的实现，开发者可自行组装各个模块
+* [ ] 开放 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 类的实现，开发者可自行组装各个模块
 * [ ] 画中画
 * [ ] 录屏推流
 * [ ] 低延迟耳返
@@ -146,7 +146,7 @@ sourceSets {
 GLSurfaceView mCameraPreview = (GLSurfaceView)findViewById(R.id.camera_preview);
 ----
 +
-. 创建KSYStreamer实例并配置推流相关参数
+. 创建 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 实例并配置推流相关参数
 +
 [source, java]
 ----
@@ -186,8 +186,8 @@ mStreamer.setEnableStreamStatModule(true);
 +
 [NOTE]
 ====
-所有回调均运行在KSYStreamer的创建线程，建议在主线程中进行，开发者可以直接在回调中操作
-KSYStreamer的相关接口，但不要在这些回调中做任何耗时的操作。
+所有回调均运行在 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 的创建线程，建议在主线程中进行，开发者可以直接在回调中操作
+ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 的相关接口，但不要在这些回调中做任何耗时的操作。
 ====
 +
 [source, java]
@@ -213,8 +213,7 @@ mStreamer.setOnErrorListener(new KSYStreamer.OnErrorListener() {
 +
 [NOTE]
 ====
-初次开启预览后需要在mOnStatusListener回调中收到
-StreamerConstants.KSY_STREAMER_CAMERA_INIT_DONE
+初次开启预览后需要在mOnStatusListener回调中收到 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#KSY_STREAMER_CAMERA_INIT_DONE[StreamerConstants.html#KSY_STREAMER_CAMERA_INIT_DONE] 
 事件后调用方才有效。
 ====
 +
