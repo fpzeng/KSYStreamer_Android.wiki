@@ -79,6 +79,23 @@ mStreamer.getImgTexFilterMgt().setFilter(null);
 该模式下只支持简单磨皮的美颜效果  
 可通过调用接口KSYStreamer的接口setEnableImgBufBeauty开启
 
+## 1.3 美颜滤镜出错时的处理
+
+某些美颜滤镜可能无法运行在一些机型上，此时SDK提供了错误回调，开发者可以在回调中进行相应处理。
+
+可参考demo中的如下处理：
+```` java
+mStreamer.getImgTexFilterMgt().setOnErrorListener(new ImgTexFilterBase.OnErrorListener() {
+    @Override
+    public void onError(ImgTexFilterBase filter, int errno) {
+        Toast.makeText(CameraActivity.this, "当前机型不支持该滤镜",
+                Toast.LENGTH_SHORT).show();
+        mStreamer.getImgTexFilterMgt().setFilter(mStreamer.getGLRender(),
+                ImgTexFilterMgt.KSY_FILTER_BEAUTY_DISABLE);
+    }
+});
+````
+
 # 2. v3.x内置美颜设置方式
 
 ## 2.1 硬编模式下美颜设置  
