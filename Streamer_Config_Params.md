@@ -271,3 +271,5 @@ KSYStreamer中方法,javadoc 参考[KSYStreamer](http://ksvc.github.io/KSYStream
 参考demo中onWaterMarkChecked函数
 * 镜像切换：
 参考demo中onFrontMirrorChecked函数
+* 摄像头切换（不受时间限制）：
+参考demo中onSwitchCamera函数
