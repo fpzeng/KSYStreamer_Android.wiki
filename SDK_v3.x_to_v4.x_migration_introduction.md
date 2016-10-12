@@ -46,43 +46,43 @@
 [3.x_to_4.0_transform_info](https://github.com/ksvc/KSYStreamer_Android/wiki/Trasform_Info)  
 关键字：`编译错误``接口变更``包名替换`
 
-### 4.1 状态和错误回调
+## 5. 状态和错误回调
 本节详细介绍如何进行***状态码***和***错误码***设置，如何进行***重连***，并对比v3.x详细说明推流过程中所有的状态码和错误码  
 [v4.0状态错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener)  
 [异常情况下重连](https://github.com/ksvc/KSYStreamer_Android/wiki/Restream)  
 关键字：`v3.x和v4.0错误码及状态码对比``注册回调`
 
-### 4.2 视频滤镜
+## 6. 视频滤镜
 v4.0软硬编均支持自定义视频滤镜，本节详细介绍如何使用SDK内部视频滤镜，如何自定义视频滤镜  
 [自定义视频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter)  
 [内置视频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter_Inner)   
 关键字：`v3.x和v4.0对比说明``自定义滤镜`
 
-### 4.3 音频滤镜
+## 7. 音频滤镜
 v4.0软硬编均支持自定义音频滤镜，本节详细介绍如何使用SDK内部音频滤镜，如何自定义音频滤镜  
 [音频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter)  
 关键字：`操作原始音频数据``自定义滤镜`
 
-### 4.4 触摸对焦及变焦
+## 8. 触摸对焦及变焦
 v4.0支持***触摸对焦***及***变焦***功能，本节详细介绍如何使用这两个功能  
 [v4.0触摸对焦及变焦](https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom)  
 关键字：`手动对焦``变焦``示例代码`
 
-### 4.5 纯音频推流
+## 9. 纯音频推流
 v4.0支持***纯音频推流***，本节详细介绍如何进行纯音频推流  
 [v4.0 纯音频推流](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Streamer_Only)  
 关键字：`如何开始纯音频推流``注意事项`
 
-### 4.6 背景音乐
+## 10. 背景音乐
 比较v3.x，v4.0背景音乐的使用更加方便，本节介绍如何使用背景音乐  
 [混音](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer)
 
-### 4.7 推流参数设置 
+## 11. 推流参数设置 
 v4.0推流参数设置更加另外，不建议再使用KSYStreamerConfig， 使用KSYStreamer的接口可进行灵活设置
 [推流参数设置](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)  
 关键字：`3.x和4.0参数设置对比``推流前设置参数``推流过程中设置时时生效的参数`
 
-### 4.8 推流开始停止说明  
+##  推流开始停止说明  
 [v4.0推流开始停止](https://github.com/ksvc/KSYStreamer_Android/wiki/streamer_start&stop)  
 关键字：`流程`
 
