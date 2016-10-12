@@ -79,7 +79,7 @@ v4.0支持***纯音频推流***，本节详细介绍如何进行纯音频推流
 
 ### 4.7 推流参数设置 
 v4.0推流参数设置更加另外，不建议再使用KSYStreamerConfig， 使用KSYStreamer的接口可进行灵活设置
-[v4.0推流参数设置](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)  
+[推流参数设置](https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params)  
 关键字：`3.x和4.0参数设置对比``推流前设置参数``推流过程中设置时时生效的参数`
 
 ### 4.8 推流开始停止说明  
