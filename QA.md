@@ -59,50 +59,17 @@ v3.v 会上报这些错误，这几种错误都是Camera或者AudioRecord 初始
 ＊ 推流开始结束操作过于频繁（在v3.x的版本上，不建议在1s以内频繁的操作，v4.x没有这种限制）  
 
 ### 7. 支持播放视频画中画吗？
-v3.x支持，v4.x不支持  
-使用KSYMediaPlayer进行画中画的播放，使用接口setPipPlayer／stopPlayer／startPlayer 等进行画中画的相关操作，可以参考demo中的代码。  
-其中mPipMode 为true时，会开启视频画中画，实例代码如下：
-```java
-if (!mPipMode) {
-                    mKsyMediaPlayer = new KSYMediaPlayer.Builder(CameraActivity.this).build();
-                    mKsyMediaPlayer.setOnBufferingUpdateListener(mOnBufferingUpdateListener);
-                    mKsyMediaPlayer.setOnCompletionListener(mOnCompletionListener);
-                    mKsyMediaPlayer.setOnInfoListener(mOnInfoListener);
-                    mKsyMediaPlayer.setOnErrorListener(mOnPlayerErrorListener);
-                    mKsyMediaPlayer.setOnSeekCompleteListener(mOnSeekCompletedListener);
-                    mKsyMediaPlayer.setScreenOnWhilePlaying(true);
-                    mKsyMediaPlayer.setBufferTimeMax(5);
-                    mKsyMediaPlayer.setLooping(true);
-                    mKsyMediaPlayer.setVolume(pipVolume, pipVolume);
-                    mKsyMediaPlayer.setPlayerMute(earMirror ? 1 : 0);
-                    mStreamer.setPipPlayer(mKsyMediaPlayer);
-                    mStreamer.setHeadsetPlugged(true);
-                    mStreamer.setPipLocation(0.6f, 0.6f, 0.4f, 0.4f);
-                    mStreamer.startPlayer(mPipPath);
-                    mPipMode = true;
-                    mPip.setText(CameraActivity.this.getResources().getString(R.string.stop_pip));
-                    mPip.postInvalidate();
-                } else {
-                    if (mKsyMediaPlayer != null) {
-                        mKsyMediaPlayer.stop();
-                        mKsyMediaPlayer.release();
-                        mStreamer.stopPlayer();
-                        mKsyMediaPlayer = null;
-                    }
-                    mPipMode = false;
-                    mPip.setText(CameraActivity.this.getResources().getString(R.string.pip));
-                    mPip.postInvalidate();
-                }
-```
+v3.x支持，设置方法参考[PIP](https://github.com/ksvc/KSYStreamer_Android/wiki/pip)
+v4.x不支持 
 
 ### 8. 是否支持定制预览Size
-＊3.X不支持，只能全屏
-＊4.X版本支持，您可以设置自己的GlSurfaceView的大小
+＊3.X不支持，只能全屏  
+＊4.X版本支持，您可以设置自己的GlSurfaceView的大小  
 
 ### 9. Error number代表什么意思？
-＊32797 RTMP发起推流失败，一般流名重复或者网络不佳会造成
-＊32795 DNS解析失败，一般流名重复或者网络不佳会造成
-＊32796 连接服务器失败
+＊32797 RTMP发起推流失败，一般流名重复或者网络不佳会造成  
+＊32795 DNS解析失败，一般流名重复或者网络不佳会造成  
+＊32796 连接服务器失败  
 
 ### 10. 以下异常只是设置的Camera参数硬件不支持，不会影响推流，不用太在意。
 ```java
@@ -110,20 +77,21 @@ if (!mPipMode) {
 ```
 ### 11. 推流切换到后台还会继续推流？
 * v3.x切换到后台会停止音视频采集，网络链接超时一般30s（服务端可配置）如果超时时间内切换回来，继续推流，超过30s得重连。  
-* v4.x切换到后台后会继续音频推流，停止视频推流，恢复到前台时，恢复音视频推流
+* v4.x切换到后台后会继续音频推流，停止视频推流，恢复到前台时，恢复音视频推流  
 
 ### 12. 是否支持截图功能？
-当前版本暂时不支持
-4.x版本即将支持
+当前版本暂时不支持  
+4.x版本即将支持  
 
 ### 13. 预览是否有镜像？
-预览没有镜像，只有拉流端才能看到镜像效果  
+预览没有镜像，只有拉流端才能看到镜像效果    
 3.3.1.0以上版本（包含4.x）支持镜像在推流过程中可以动态调整  
 * v3.x 动态调整镜像接口：KSYStreamer.setEnableCameraMirror  
-* v4.x 动态调整镜像接口：KSYStreamer.setFrontCameraMirror
+* v4.x 动态调整镜像接口：KSYStreamer.setFrontCameraMirror  
 
 ### 14. 推流只能推到金山云的服务器吗？
-不是，SDK内部对于推流地址没有做限制
+不是  
+SDK内部对于推流地址没有做限制
 
 ### 15. 水印路径如何设置？
 ＊ 3.x 线上版本支持两种方式设置，一是设置绝对路径；二是直接设置在assert目录下面的文件名即可。逻辑上会先按照绝对路径的方式decode，失败的情况下会去assert目录找  
