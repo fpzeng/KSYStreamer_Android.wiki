@@ -38,6 +38,11 @@ Activiy需要实现ActivityCompat.OnRequestPermissionsResultCallback接口：
 
 参考代码如下：   
 ```` java
+public class CameraActivity extends Activity implements
+        ActivityCompat.OnRequestPermissionsResultCallback {
+
+    // ...
+
     private void startCameraPreviewWithPermCheck() {
         int cameraPerm = ActivityCompat.checkSelfPermission(this, Manifest.permission.CAMERA);
         int audioPerm = ActivityCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO);
@@ -77,4 +82,8 @@ Activiy需要实现ActivityCompat.OnRequestPermissionsResultCallback接口：
             }
         }
     }
+
+    // ...
+
+}
 ````
