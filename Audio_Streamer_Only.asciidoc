@@ -1,6 +1,7 @@
 == 纯音频推流
 
-v4.0之后添加了对纯音频推流的支持，接口为:http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioOnly(boolean)[setAudioOnly]
+v4.0之后添加了对纯音频推流的支持，接口为:
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioOnly(boolean)[setAudioOnly]
 
 目前可应用于如下几种场景：
 
