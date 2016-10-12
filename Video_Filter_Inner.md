@@ -16,7 +16,7 @@ v4.x代表版本号为4.x.x的推流SDK
 ## 1.1 硬编和软编模式下gpu美颜设置  
 有两种方式可以设置：  
 
-**方式一：**使用`ImgTexFilterMgt`中的`KSY_FILTER_XXX`定义，调用接口setFilter(GLRender glRender, int filterIdx)完成。  
+**方式一：**使用[ImgTexFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html)中的`KSY_FILTER_XXX`定义，调用接口[setFilter(GLRender glRender, int filterIdx)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.util.gles.GLRender,%20int))完成。  
 参考代码如下：
 ```` java
 //设置美颜
@@ -40,7 +40,7 @@ v4.x支持的美颜类型
 |KSY_FILTER_BEAUTY_SOFT_EXT|深度嫩肤|
 |KSY_FILTER_BEAUTY_SOFT_SHARPEN|亮肤|
 
-**方式二：**创建内置美颜实例，并将实例调用接口setFilter(ImgTexFilter filter)完成。  
+**方式二：**创建内置美颜实例，并将实例调用接口[setFilter(ImgTexFilter filter)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.filter.imgtex.ImgTexFilter))完成。  
 通过此种方法，可以同时时多个美颜生效，设置方法同自定义美颜的设置方法[自定义美颜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter)
 
 参考代码如下：
@@ -62,13 +62,13 @@ mStreamer.getImgTexFilterMgt().setFilter(null);
 
 |        美颜type    	 |       类名     |
 |:------------------:|:---------------:|
-|KSY_FILTER_BEAUTY_DENOISE|ImgBeautyDenoiseFilter|
-|KSY_FILTER_BEAUTY_SKINWHITEN|ImgBeautySkinWhitenFilter|
-|KSY_FILTER_BEAUTY_SOFT|ImgBeautySoftFilter|
-|KSY_FILTER_BEAUTY_ILLUSION|ImgBeautyIllusionFilter|
-|KSY_FILTER_BEAUTY_SMOOTH|ImgBeautySmoothFilter|
-|KSY_FILTER_BEAUTY_SOFT_EXT|ImgBeautySoftExtFilter|
-|KSY_FILTER_BEAUTY_SOFT_SHARPEN|ImgBeautySoftSharpenFilter|
+|KSY_FILTER_BEAUTY_DENOISE|[ImgBeautyDenoiseFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyDenoiseFilter.html)|
+|KSY_FILTER_BEAUTY_SKINWHITEN|[ImgBeautySkinWhitenFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySkinWhitenFilter.html)|
+|KSY_FILTER_BEAUTY_SOFT|[ImgBeautySoftFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftFilter.html)|
+|KSY_FILTER_BEAUTY_ILLUSION|[ImgBeautyIllusionFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyIllusionFilter.html)|
+|KSY_FILTER_BEAUTY_SMOOTH|[ImgBeautySmoothFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySmoothFilter.html)|
+|KSY_FILTER_BEAUTY_SOFT_EXT|[ImgBeautySoftExtFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftExtFilter.html)|
+|KSY_FILTER_BEAUTY_SOFT_SHARPEN|[ImgBeautySoftSharpenFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftSharpenFilter.html)|
 
 各个美颜性能对比及效果：（TBD）
 
@@ -78,7 +78,7 @@ mStreamer.getImgTexFilterMgt().setFilter(null);
 
 ## 1.2 软编兼容模式下（ENCODE_METHOD_SOFTWARE_COMPAT同v3.x的软编模式）cpu美颜设置  
 该模式下只支持简单磨皮的美颜效果  
-可通过调用接口KSYStreamer的接口setEnableImgBufBeauty开启
+可通过调用接口KSYStreamer的接口[setEnableImgBufBeauty](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableImgBufBeauty(boolean))开启
 
 ## 1.3 美颜滤镜出错时的处理
 
