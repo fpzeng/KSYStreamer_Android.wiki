@@ -12,7 +12,7 @@ KSYStreamer中提供以下两种回调接口：
 注：
 * 和v3.x不同，v4.x所有的回调都在主线程，不需要再切换回主线程    
 * v4.x不再提供StreamStatusEventHandler类    
-* 状态码和错误码的定义在StreamerConstants中，不要使用RecordConstants中的定义
+* v4.x状态码和错误码的定义在[StreamerConstants](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html)中，不要使用RecordConstants中的定义
 
 ## 1.1 状态码表  
 
