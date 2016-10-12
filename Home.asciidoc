@@ -213,7 +213,7 @@ mStreamer.setOnErrorListener(new KSYStreamer.OnErrorListener() {
 +
 [NOTE]
 ====
-初次开启预览后需要在mOnStatusListener回调中收到 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#KSY_STREAMER_CAMERA_INIT_DONE[StreamerConstants.html#KSY_STREAMER_CAMERA_INIT_DONE] 
+初次开启预览后需要在mOnStatusListener回调中收到 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#KSY_STREAMER_CAMERA_INIT_DONE[StreamerConstants.KSY_STREAMER_CAMERA_INIT_DONE] 
 事件后调用方才有效。
 ====
 +
