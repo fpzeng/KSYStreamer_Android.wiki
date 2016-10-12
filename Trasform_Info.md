@@ -35,7 +35,8 @@
 
 ### 2.2.1 状态错误回调相关接口 
  
-以下的错误代码，可以直接删除，4.0状态错误回调使用参考
+以下的错误代码，可以直接删除  
+4.0状态错误回调参考：[状态错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener)
 ![error](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/4.0_transform_2.png)  
 
 ### 2.2.2 日志上报相关接口  
