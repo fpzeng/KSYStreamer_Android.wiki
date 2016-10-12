@@ -9,7 +9,7 @@ v3.x代表版本号为3.x.x的推流SDK
 v4.x代表版本号为4.x.x的推流SDK
 
 # 1. v4.x 设置方式
-调用KSYStreamer的接口setFrontCameraMirror来设置（推流过程中设置可动态生效）  
+调用[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[setFrontCameraMirror](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setFrontCameraMirror(boolean))来设置（推流过程中设置可动态生效）  
 ```` java
 mStreamer.setFrontCameraMirror(isChecked);
 ````
