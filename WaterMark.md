@@ -17,7 +17,7 @@ v4.x代表版本号为4.x.x的推流SDK
 ## 1.2 v4.x水印路径设置  
 有两种方式设置：  
 **方式一：**指定sdcard目录下的文件，需要指定前缀`file://`， 例如`mLogoPath = "file:///sdcard/test.png";`  
-**方式二：**指定assert目录下面的文件，需要指定前缀`assets://`，例如`mLogoPath = "assets://test.png";`
+**方式二：**指定assets目录下面的文件，需要指定前缀`assets://`，例如`mLogoPath = "assets://test.png";`
   
 # 2. 图片水印设置方式
 v3.x和v4.0 都通过KSYStreamer的接口showWaterMarkLogo和hideWaterMarkLogo来显示和隐藏水印
