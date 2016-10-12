@@ -96,12 +96,4 @@ v4.0推流参数设置更加另外，不建议再使用KSYStreamerConfig， 使�
 `ImgBufFrame`  `ImgBufFilterBase` `ImgTexFilterMgt`
 `AudioBufFrame`  `AudioFilterBase``AudioFilterMgt``AudioReverbFilter`
 
-## 6.其它说明
-***关键字***  
-``demo包名`` 
-``水印`` 
-``切换摄像头`` 
-``动态设置接口``  
-[其它说明](https://github.com/ksvc/KSYStreamer_Android/wiki/Other)
-
 ***
