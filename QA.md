@@ -54,22 +54,22 @@ mStreamer.setOnPreviewFrameListener(new OnPreviewFrameListener() {
 
 ### 6. KSYVIDEO_OPEN_CAMERA_FAIL、KSYVIDEO_CAMERA_PARAMS_ERROR、KSYVIDEO_AUDIO_START_FAILED 这几种错误，都什么情况下会发生？
 v3.v 会上报这些错误，这几种错误都是Camera或者AudioRecord 初始化失败导致的，造成其初始化失败的可能原因有下面几种：  
-＊ 没有摄像头或者录音权限  
-＊ 推流初始化销毁时序有问题，上一次的推流并没有完全销毁，就开始下一次推流（此种情况，最好好好整理一下逻辑，是否严格按照Demo中的时许进行的）  
-＊ 推流开始结束操作过于频繁（在v3.x的版本上，不建议在1s以内频繁的操作，v4.x没有这种限制）  
+* 没有摄像头或者录音权限  
+* 推流初始化销毁时序有问题，上一次的推流并没有完全销毁，就开始下一次推流（此种情况，最好好好整理一下逻辑，是否严格按照Demo中的时许进行的）  
+* 推流开始结束操作过于频繁（在v3.x的版本上，不建议在1s以内频繁的操作，v4.x没有这种限制）  
 
 ### 7. 支持播放视频画中画吗？
 v3.x支持，设置方法参考[PIP](https://github.com/ksvc/KSYStreamer_Android/wiki/pip)
 v4.x不支持 
 
 ### 8. 是否支持定制预览Size
-＊3.X不支持，只能全屏  
-＊4.X版本支持，您可以设置自己的GlSurfaceView的大小  
+* 3.X不支持，只能全屏  
+* 4.X版本支持，您可以设置自己的GlSurfaceView的大小  
 
 ### 9. Error number代表什么意思？
-＊32797 RTMP发起推流失败，一般流名重复或者网络不佳会造成  
-＊32795 DNS解析失败，一般流名重复或者网络不佳会造成  
-＊32796 连接服务器失败  
+* 32797 RTMP发起推流失败，一般流名重复或者网络不佳会造成  
+* 32795 DNS解析失败，一般流名重复或者网络不佳会造成  
+* 32796 连接服务器失败  
 
 ### 10. 以下异常只是设置的Camera参数硬件不支持，不会影响推流，不用太在意。
 ```java
@@ -94,8 +94,8 @@ v4.x不支持
 SDK内部对于推流地址没有做限制
 
 ### 15. 水印路径如何设置？
-＊ 3.x 线上版本支持两种方式设置，一是设置绝对路径；二是直接设置在assert目录下面的文件名即可。逻辑上会先按照绝对路径的方式decode，失败的情况下会去assert目录找  
-＊ 4.x 如果是sdcard目录下面的需要指定前缀`file:// ` 如果是assert目录下面的需要指定`asserts://`前缀
+* 3.x 线上版本支持两种方式设置，一是设置绝对路径；二是直接设置在assert目录下面的文件名即可。逻辑上会先按照绝对路径的方式decode，失败的情况下会去assert目录找  
+* 4.x 如果是sdcard目录下面的需要指定前缀`file:// ` 如果是assert目录下面的需要指定`asserts://`前缀
 参考[水印](https://github.com/ksvc/KSYStreamer_Android/wiki/WaterMark)
 
 ### 16. msg Broken pipe 或者 connect time out发生的原因是什么？
