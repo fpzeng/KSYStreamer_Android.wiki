@@ -6,7 +6,7 @@
 * [[开始和结束推流|开始和结束推流]]
 * [[状态和错误回调|https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener]]
 * [[异常情况下重连|https://github.com/ksvc/KSYStreamer_Android/wiki/Restream]]
-* [[音视频权限通知|音视频权限通知]]
+* [[音视频权限通知|https://github.com/ksvc/KSYStreamer_Android/wiki/Permission_check]]
 
 ## 高级功能
 * [[内置美颜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter_Inner]]
