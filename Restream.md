@@ -2,7 +2,7 @@ SDK本身不会自动重连。在连接失败或连接中断时，可以在收�
 重连的策略可以自定义。
 
 # v4.x 重连 
-发生以下错误时，SDK内部会主动停止推流：  
+发生编码错误或网络发送错误时，SDK内部会主动停止推流，错误类型包含如下：  
 KSY_STREAMER_ERROR_CONNECT_BREAKED  
 KSY_STREAMER_ERROR_DNS_PARSE_FAILED  
 KSY_STREAMER_ERROR_CONNECT_FAILED  
@@ -13,7 +13,7 @@ KSY_STREAMER_AUDIO_ENCODER_ERROR_UNSUPPORTED
 KSY_STREAMER_VIDEO_ENCODER_ERROR_UNKNOWN  
 KSY_STREAMER_AUDIO_ENCODER_ERROR_UNKNOWN  
 
-其它错误SDK内部不会主动停止推流，需要开发者主动停止推流  
+其它错误SDK内部不会主动停止推流，需要开发者根据情况自行处理  
 
 代码示例（v4.xDemo中CameraActivity的mOnErrorListener)： 
 ```` java
