@@ -20,7 +20,7 @@ v3.x 和 v4.x 对于背景音乐功能支持存在差异
 
 ## 1.1 v4.x 背景音乐设置说明  
 
-SDK内部负责创建和销毁背景音乐相关资源，开发者只需要调用KSYStreamer的接口startBgm和stopBgm开启和关闭背景音乐即可。
+SDK内部负责创建和销毁背景音乐相关资源，开发者只需要调用[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[startBgm](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startBgm(java.lang.String,%20boolean))和[stopBgm](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#stopBgm())开启和关闭背景音乐即可。
 
 接口说明  
 
