@@ -128,8 +128,8 @@ SDK支持自动实时计算实际网络状况，并据此调整视频码率，�
     - v3.x如关闭码率自适应，该参数无效
 
 #### v4.x码率设置方式
-* 设置视频码率并关闭码率自适应：[setVideoBitrate(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int))
-* 设置视频三种码率并开启码率自适应：[setVideoBitrate(int initVideoBitrate, int maxVideoBitrate, int minVideoBitrate) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int,%20int,%20int))
+* 设置视频码率并关闭码率自适应：[setVideoBitrate(int bps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int))
+* 设置视频三种码率并开启码率自适应：[setVideoBitrate(int initVideoBps, int maxVideoBps, int minVideoBps) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int,%20int,%20int))
 
 > 接口在推流过程中设置，只能在下一次调用[startStream](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startStream())时生效  
 码率单位为**bps**
@@ -140,7 +140,8 @@ SDK支持自动实时计算实际网络状况，并据此调整视频码率，�
 * 设置码率最大值：KSYStreamerConfig.Builder.setMaxAverageVideoBitrate(int) 
 * 设置码率最小值：KSYStreamerConfig.Builder.setMinAverageVideoBitrate(int)
 
->只能在推流开始时设置
+>只能在推流开始时设置  
+码率单位为**kbps**  
 例如：
 ````java
 builder.setMaxAverageVideoBitrate(800);
