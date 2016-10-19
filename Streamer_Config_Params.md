@@ -128,8 +128,8 @@ SDK支持自动实时计算实际网络状况，并据此调整视频码率，�
     - v3.x如关闭码率自适应，该参数无效
 
 #### v4.x码率设置方式
-* 设置视频码率并关闭码率自适应：[setVideoKBitrate(int kbps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoKBitrate(int)) [setVideoBitrate(int bps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int))
-* 设置视频三种码率并开启码率自适应：[setVideoKBitrate(int initVideoKbps, int maxVideoKbps, int minVideoKbps) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoKBitrate(int,%20int,%20int)) [setVideoBitrate(int initVideoBps, int maxVideoBps, int minVideoBps) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int,%20int,%20int))
+* 设置视频码率并关闭码率自适应：[setVideoKBitrate(int kbps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoKBitrate(int)) 或者 [setVideoBitrate(int bps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int))
+* 设置视频三种码率并开启码率自适应：[setVideoKBitrate(int initVideoKbps, int maxVideoKbps, int minVideoKbps) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoKBitrate(int,%20int,%20int)) 或者 [setVideoBitrate(int initVideoBps, int maxVideoBps, int minVideoBps) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int,%20int,%20int))
 
 > 接口在推流过程中设置，只能在下一次调用[startStream](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startStream())时生效  
 setXXXKBitrate型接口的码率单位为**kbps**, setXXXBitrate型接口的码率单位为**bps**
@@ -194,7 +194,7 @@ builder.setIFrameIntervalSec(3);
 * v3.x设置接口：KSYStreamer.Builder.setSampleAudioRateInHz
 
 #### 音频码率
-* v4.x设置接口：[setAudioBitrate](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioBitrate(int))
+* v4.x设置接口：[setAudioKBitrate(int kbps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioKBitrate(int)) 或者 [setAudioBitrate(int bps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioBitrate(int))
 * v3.x设置接口：KSYStreamer.Builder.setAudioBitrate 设置音频码率, 单位为kbps
 
 当前硬编模式下采样率固定为44100, 码率推荐设置为48kbps
