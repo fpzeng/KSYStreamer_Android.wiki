@@ -1,6 +1,6 @@
 = 金山云直播推流Android SDK使用说明
 :numbered:
-:toc: left
+//:toc: left
 :icons: font
 :source-highlighter: pygments
 
@@ -30,9 +30,10 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 * [x] **自定义音频滤镜 (new)**
 * [x] 背景音乐功能, 支持本地mp3, aac等格式
 * [x] 支持图片及时间戳水印
+* [x] https://github.com/ksvc/KSYRTCLive_Android[连麦]
 
 === 即将支持
-* [ ] 开放 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 类的实现，开发者可自行组装各个模块
+* [ ] 开放KSYStreamer类的实现，开发者可自行组装各个模块
 * [ ] 画中画
 * [ ] 录屏推流
 * [ ] 低延迟耳返
@@ -146,7 +147,7 @@ sourceSets {
 GLSurfaceView mCameraPreview = (GLSurfaceView)findViewById(R.id.camera_preview);
 ----
 +
-. 创建 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 实例并配置推流相关参数
+. 创建KSYStreamer实例并配置推流相关参数
 +
 [source, java]
 ----
@@ -164,12 +165,12 @@ mStreamer.setTargetResolution(480, 0);
 mStreamer.setPreviewFps(15);
 // 设置推流帧率，当预览帧率大于推流帧率时，编码模块会自动丢帧以适应设定的推流帧率
 mStreamer.setTargetFps(15);
-// 设置视频码率，分别为初始码率、最高码率、最低码率
-mStreamer.setVideoBitrate(600*1000, 800*1000, 400*1000);
+// 设置视频码率，分别为初始平均码率、最高平均码率、最低平均码率，单位为kbps，另有setVideoBitrate接口，单位为bps
+mStreamer.setVideoKBitrate(600, 800, 400);
 // 设置音频采样率
 mStreamer.setAudioSampleRate(44100);
-// 设置音频码率
-mStreamer.setAudioBitrate(48 * 1000);
+// 设置音频码率，单位为kbps，另有setAudioBitrate接口，单位为bps
+mStreamer.setAudioKBitrate(48);
 /**
  * 设置编码模式(软编、硬编):
  * StreamerConstants.ENCODE_METHOD_SOFTWARE
@@ -186,8 +187,8 @@ mStreamer.setEnableStreamStatModule(true);
 +
 [NOTE]
 ====
-所有回调均运行在 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 的创建线程，建议在主线程中进行，开发者可以直接在回调中操作
- http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html[KSYStreamer] 的相关接口，但不要在这些回调中做任何耗时的操作。
+所有回调均运行在KSYStreamer的创建线程，建议在主线程中进行，开发者可以直接在回调中操作
+KSYStreamer的相关接口，但不要在这些回调中做任何耗时的操作。
 ====
 +
 [source, java]
@@ -213,7 +214,8 @@ mStreamer.setOnErrorListener(new KSYStreamer.OnErrorListener() {
 +
 [NOTE]
 ====
-初次开启预览后需要在mOnStatusListener回调中收到 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#KSY_STREAMER_CAMERA_INIT_DONE[StreamerConstants.KSY_STREAMER_CAMERA_INIT_DONE] 
+初次开启预览后需要在OnInfoListener回调中收到
+StreamerConstants.KSY_STREAMER_CAMERA_INIT_DONE
 事件后调用方才有效。
 ====
 +
@@ -305,7 +307,7 @@ public class CameraActivity extends Activity {
 == https://github.com/ksvc/KSYStreamer_Android/wiki/FAQ[FAQ]
 
 == 反馈与建议
-- 主页： http://www.ksyun.com[金山云]
-- 邮箱： zengfanping@kingsoft.com
-- QQ讨论群：574179720
-- Issues:  https://github.com/ksvc/KSYStreamer_Android/issues
+* 主页： http://www.ksyun.com[金山云]
+* 邮箱： zengfanping@kingsoft.com
+* QQ讨论群：574179720 [视频云技术交流群] 
+* Issues:  https://github.com/ksvc/KSYStreamer_Android/issues

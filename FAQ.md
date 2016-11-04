@@ -145,4 +145,7 @@ v4.x 在部分机型上会硬编不支持的情况下fallback到软编
 ### 25. SDK在按home键之后回到SDK，SDK内部会做自动重连吗？
 SDK内部不会做自动重连，APK可以自定义重连策略，可以参考demo进行重连，如下wiki地址有更详细的解释：  
 [异常重连](https://github.com/ksvc/KSYStreamer_Android/wiki/Restream)
+
+### 26. Android支持混响时耳返功能吗？
+支持
   

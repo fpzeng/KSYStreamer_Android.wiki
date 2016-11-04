@@ -22,6 +22,8 @@ v4.x代表版本号为4.x.x的推流SDK
 # 2. 图片水印设置方式
 v3.x和v4.0 都通过[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[showWaterMarkLogo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#showWaterMarkLogo(java.lang.String,%20float,%20float,%20float,%20float,%20float))和[hideWaterMarkLogo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#hideWaterMarkLogo())来显示和隐藏水印
 
+> 注意，v4.0开启水印后，在切后台的case中，需要开发者在Activity的onPause回调中hide水印，onResume中再show出来。
+
 接口说明：  
 ```` java
 /**

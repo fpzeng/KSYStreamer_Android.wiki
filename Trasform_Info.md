@@ -135,15 +135,14 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
 
             int videoBitrate = bundle.getInt(VIDEO_BITRATE, 0);
             if (videoBitrate > 0) {
-                videoBitrate *= 1000;
                 //设置视频采样率
-                mStreamer.setVideoBitrate(videoBitrate * 3 / 4, videoBitrate, videoBitrate / 4);  
+                mStreamer.setVideoKBitrate(videoBitrate * 3 / 4, videoBitrate, videoBitrate / 4);  
             }
 
             int audioBitrate = bundle.getInt(AUDIO_BITRATE, 0);
             if (audioBitrate > 0) {
                 //设置音频采样率
-                mStreamer.setAudioBitrate(audioBitrate * 1000);
+                mStreamer.setAudioKBitrate(audioBitrate);
             }
 
             int videoResolution = bundle.getInt(VIDEO_RESOLUTION, 0);
