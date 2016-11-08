@@ -42,6 +42,8 @@ mStreamer.setOnPreviewFrameListener(new OnPreviewFrameListener() {
 支持。  
 主播声音调节 用KSYStream的接口`setVoiceVolume`  
 背景音乐调节调用代码 `KSYBgmPlayer.setVolume(bgmVolume);`的接口，参考[背景音乐](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer)
+> 如果希望独立调节混音后背景音乐的声音，需要调用KSYStream的setHeadsetPlugged(true)  
+> 该接口设置为false的话，不会对背景音乐进行混音
 
 ### 4. 动态码率如何设置？软硬编都支持吗？
 * v3.x在推流前通过KSYStreamerConfig的接口`mAutoAdjustBitrate`来配置是否支持码率自适应
