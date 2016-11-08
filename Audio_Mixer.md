@@ -129,7 +129,7 @@ v3.x 中`com.ksy.recordlib.service.util.audio.KSYBgmPlayer`类实现了背景音
      * loop: 是否单曲循环
      */
     mStreamer.startMixMusic(String path, boolean loop);
-    // 设置耳机是否已插入，isPlugged为true时内部进行软件混音
+    // isPlugged为true时内部进行软件混音，为false不会对背景音乐进行混音
     mStreamer.setHeadsetPlugged(boolean isPlugged)；
     ```
 
