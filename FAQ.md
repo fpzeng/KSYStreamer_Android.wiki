@@ -150,6 +150,4 @@ SDK内部不会做自动重连，APK可以自定义重连策略，可以参考de
 支持
 
 ### 27. Android支持只静音麦克风，不静音背景音乐吗？
-支持
-可以使用KSYStream的接口setVoiceVolume,当setVoiceVolume中volume设置为0时，静音，同时背景音乐可以正常推送
-mStreamer.setVoiceVolume(0.0f);
+支持，可以调用mStreamer.setVoiceVolume(0.0f)，此时麦克风的输入被静音，背景音乐不受影响。
