@@ -148,4 +148,8 @@ SDK内部不会做自动重连，APK可以自定义重连策略，可以参考de
 
 ### 26. Android支持混响时耳返功能吗？
 支持
-  
+
+### 27. Android支持只静音麦克风，不静音背景音乐吗？
+支持
+可以使用KSYStream的接口setVoiceVolume,当setVoiceVolume中volume设置为0时，静音，同时背景音乐可以正常推送
+mStreamer.setVoiceVolume(0.0f);
