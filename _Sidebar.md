@@ -20,6 +20,7 @@
 * [[原始视频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Frame]]
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
 * [[画中画|pip]]
+* [[录屏推流|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYScreenStreamer]]
 
 # [[常见问题FAQ|https://github.com/ksvc/KSYStreamer_Android/wiki/FAQ]]
 * [[音画不同步异常问题|https://github.com/ksvc/KSYStreamer_Android/wiki/Error_QA]]
