@@ -153,3 +153,22 @@ SDK内部不会做自动重连，APK可以自定义重连策略，可以参考de
 
 ### 27. Android支持只静音麦克风，不静音背景音乐吗？
 支持，可以调用mStreamer.setVoiceVolume(0.0f)，此时麦克风的输入被静音，背景音乐不受影响。
+
+### 28. Android横屏/竖屏设置方法&接口说明
+接口说明
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setRotateDegrees(int)
+
+横屏设置方法
+```java
+mStreamer.setRotateDegrees(90);
+setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
+```
+竖屏设置方法
+```java
+mStreamer.setRotateDegrees(0);
+setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+```
+AndroidManifest.xml中设置
+```java
+android:configChanges="orientation|screenSize"
+```
