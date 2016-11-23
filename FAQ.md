@@ -168,7 +168,3 @@ setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
 mStreamer.setRotateDegrees(0);
 setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 ```
-AndroidManifest.xml中设置
-```java
-android:configChanges="orientation|screenSize"
-```
