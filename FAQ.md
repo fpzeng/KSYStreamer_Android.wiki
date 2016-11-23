@@ -168,3 +168,11 @@ setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
 mStreamer.setRotateDegrees(0);
 setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 ```
+
+### 29. 是否支持预览镜像? 
+支持
+
+调用    
+```java
+mStreamer.getImgTexMixer().setPreviewMirror(0, true);
+```
