@@ -176,3 +176,39 @@ setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 ```java
 mStreamer.getImgTexMixer().setPreviewMirror(0, true);
 ```
+
+### 30. 如何设置系统音量(侧键音量)? 
+
+```java
+import android.media.AudioManager;
+public class CameraActivity extends Activity implements ActivityCompat.OnRequestPermissionsResultCallback {
+    ...
+    private AudioManager mAudioManager;
+    ...
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        ...
+        mAudioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        ...
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        switch (keyCode) {
+            ...
+
+            case KeyEvent.KEYCODE_VOLUME_UP:
+                mAudioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC,
+                        AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI);
+                break;
+            case KeyEvent.KEYCODE_VOLUME_DOWN:
+                mAudioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC,
+                        AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI);
+                break;
+            ...
+        }
+        return true;
+    }
+}
+```
