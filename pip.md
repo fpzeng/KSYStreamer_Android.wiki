@@ -1,12 +1,12 @@
-画中画使用限制：  
-1. 仅在v3.x版本支持，v4.x版本不支持  
-2. 仅支持硬编  
+# 画中画功能使用说明(v3.x)
 
-> 注：  
-v3.x代表版本号为3.x.x的推流SDK  
-v4.x代表版本号为4.x.x的推流SDK
+v4.x版本的画中画功能请移步：  
+https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYPipStreamerAndroid
 
-# 场景
+使用限制：  
+* 仅支持硬编 (v3.x) 
+
+## 场景
 目前支持  
 1.背景播放视频，悬浮窗显示摄像头，其中视频作为背景居中显示。在这个基础上，还可以再增加一张背景图片。    
 ![](http://ksy.vcloud.sdk.ks3-cn-beijing.ksyun.com/Android/streamer/pic/pip2.png)
