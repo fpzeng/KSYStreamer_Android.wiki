@@ -17,6 +17,7 @@
 * [[水印|https://github.com/ksvc/KSYStreamer_Android/wiki/WaterMark]]
 * [[手动对焦&变焦|https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom]]
 * [[前置摄像头镜像|https://github.com/ksvc/KSYStreamer_Android/wiki/front_camera_mirror]]  
+* [[离屏推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Offscreen_Streaming]]
 * [[纯音频推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Streamer_Only]]
 * [[原始视频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Frame]]
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
