@@ -11,6 +11,7 @@
 ## 高级功能
 * [[内置美颜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter_Inner]]
 * [[自定义GPU滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter]]
+* [[自定义CPU滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_CPU_Filter]]
 * [[音频滤镜_美声|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
 * [[混音_背景音乐|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer]]
 * [[水印|https://github.com/ksvc/KSYStreamer_Android/wiki/WaterMark]]
