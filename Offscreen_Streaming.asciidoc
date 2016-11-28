@@ -1,0 +1,7 @@
+= 离屏推流
+
+推流端从v4.0.4版本开始支持离屏推流，开发者可以不设置预览View.
+
+== 使用方式
+
+将mStreamer.setDisplayPreview(mCameraPreviewView)调用改为mStreamer.setOffscreenPreview(w, h).
