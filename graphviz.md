@@ -4,96 +4,19 @@
 <!---
 custom_mark
 digraph G {
-    rankdir = LR;
-    compound = true;
-    fontname = "Ubuntu";
-    fontsize = 14;
-    node [fontname="Ubuntu", fontsize=12, shape="ellipse", color="deepskyblue", style="filled", fillcolor="skyblue"];
-    Camera; Mic; bgp; bgv; Audio1; Audio2; LDAudio1; LDAudio2;
-    node [fontname="Ubuntu", fontsize=12, shape="egg", color="deepskyblue", style="filled", fillcolor="skyblue"];
-    VPreview; APreview; Sender;
-    node [fontname="Ubuntu", fontsize=12, shape="record", color="deepskyblue", style="filled", fillcolor="skyblue"];
-    Camera [label="\nCamera\nCapture\n\n"];
-    subgraph cluster_GpuFilter {
-        label="GPU Filter";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        GFilter1 [label="Filter1\n(Scaler)"];
-        GFilterN [label="FilterN\n(Beauty)"];
-        GFilter1 -> GFilterN [style="dashed"];
-    }
-    Camera -> GFilter1 [lhead=cluster_GpuFilter];
-    bgp [label="Background\nPicture"];
-    bgv [label="Background\nVideo"];
-    VMixer [label="\nGraph\nMixer\n\n"];
-    bgp -> VMixer [style=dashed];
-    bgv -> VMixer [style=dashed];
-    GFilterN -> VMixer [ltail=cluster_GpuFilter];
-    VPreview [label="Video\nPreview"];
-    VMixer -> VPreview;
-    subgraph cluster_CpuFilter {
-        label="CPU Filter";
-        shape="Mrecord"
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        CFilter1 [label="Filter1\n(Scaler)"];
-        CFilterN [label="FilterN\n(Beauty)"];
-        CFilter1 -> CFilterN [style="dashed"];
-    }
-    Camera -> CFilter1 [lhead=cluster_CpuFilter, style=dashed];
-    subgraph cluster_VEnc {
-        label="Video Encoder";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        AVCodec
-        MediaCodec
-    }
-    VMixer -> MediaCodec [lhead=cluster_VEnc];
-    CFilterN -> AVCodec [ltail=cluster_CpuFilter,lhead=cluster_VEnc, style=dashed];
-    Mic [label="\nMic\nCapture\n\n"]
-    subgraph cluster_AFilter {
-        label="Audio Filter";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        AFilter1 [label="Filter1\n(Scaler)"];
-        AFilterN [label="FilterN\n(Beauty)"];
-        AFilter1 -> AFilterN [style="dashed"];
-    }
-    Mic -> AFilter1 [lhead=cluster_AFilter]
-    AMixer [label="\nAudio\nMixer\n\n"]
-    Audio1 -> AMixer [style=dashed]
-    Audio2 -> AMixer [style=dashed]
-    AFilterN -> AMixer [ltail=cluster_AFilter];
-    APreview [label="Audio\nPreview"]
-    AMixer -> APreview [style="dashed"]
-    subgraph cluster_AEnc {
-        label="Audio Encoder";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        AVCodecA [label="AVCodec"]
-        MediaCodecA [label="MediaCodec"]
-    }
-    AMixer -> MediaCodecA [lhead=cluster_AEnc];
-    subgraph cluster_LDAudio {
-        rankdir=TB;
-        label="Low Delay Audio Module";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        LDMic [label="OpenSL ES\nMic Capture"]
-        LDFilter [label="LD Filters"]
-        LDMixer [label="LD Mixer"]
-        LDPreview [label="LD Audio Preview"]
-        LDMic->LDFilter->LDMixer
-        LDMixer->LDPreview [style=dashed]
-    }
-    LDAudio1 [label="Audio1"]
-    LDAudio2 [label="Audio2"]
-    LDAudio1 -> LDMixer [style=dashed]
-    LDAudio2 -> LDMixer [style=dashed]
-    LDMixer -> AVCodecA [lhead=cluster_AEnc, style=dashed];
-    Sender [label="\nMuxer&&Sender\n\n"]
-    MediaCodec -> Sender [ltail=cluster_VEnc]
-    AVCodecA -> Sender [ltail=cluster_AEnc]
-}
+    aize ="4,4";
+    main [shape=box];
+    main -> parse [weight=8];
+    parse -> execute;
+    main -> init [style=dotted];
+    main -> cleanup;
+    execute -> { make_string; printf};
+    init -> make_string;
+    edge [color=red];
+    main -> printf [style=bold,label="100 times"];
+    make_string [label="make a string"];
+    node [shape=box,style=filled,color=".7 .3 1.0"];
+    execute -> compare;
+  }
 custom_mark
 -->
