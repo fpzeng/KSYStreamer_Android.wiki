@@ -1,12 +1,11 @@
 # 测试下画图
 
-![Alt text](http://g.gravizo.com/source/svg/custom_mark3?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz.md)
+![Alt text](http://g.gravizo.com/source/svg/custom_mark4?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz.md)
 <!---
-custom_mark3
+custom_mark4
 digraph {
     rankdir = LR;
     compound = true;
-    fontname = "Ubuntu";
     fontsize = 14;
     node [fontname="Ubuntu", fontsize=12, shape="ellipse", color="deepskyblue", style="filled", fillcolor="skyblue"];
     Camera; Mic; bgp; bgv; Audio1; Audio2; LDAudio1; LDAudio2;
@@ -95,5 +94,5 @@ digraph {
     MediaCodec -> Sender [ltail=cluster_VEnc]
     AVCodecA -> Sender [ltail=cluster_AEnc]
 }
-custom_mark3
+custom_mark4
 -->
