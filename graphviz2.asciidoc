@@ -8,7 +8,7 @@ custom_mark0
 title FlowChart
 
 (*) --> "Step1"
---> "步骤2处理"
+--> "Step2"
 if "条件1判断" then
     ->[true] "条件1成立时执行的动作"
     if "分支条件2判断" then
