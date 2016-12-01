@@ -88,7 +88,7 @@ builder.setEncodeMethod(KSYStreamerConfig.ENCODE_METHOD.SOFTWARE);
 |[VIDEO_RESOLUTION_540P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_540P)|
 |[VIDEO_RESOLUTION_720P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_720P)|
 
-* 自定义分辨率设置：[setPreviewResolution (int width, int height)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setTargetResolution(int,%20int))  
+* 自定义分辨率设置：[setTargetResolution (int width, int height)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setTargetResolution(int,%20int))  
 
 默认值[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)  
 
