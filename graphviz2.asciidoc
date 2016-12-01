@@ -41,7 +41,7 @@ endif
 custom_mark0
 ////
 
-image::http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.md[结构图]
+image::http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc[结构图]
 ////
 custom_mark
 digraph G {
