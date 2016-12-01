@@ -1,8 +1,8 @@
 # 测试下画图
 
-![Alt text](http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz.md)
+![Alt text](http://g.gravizo.com/source/svg/custom_mark1?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz.md)
 <!---
-custom_mark
+custom_mark1
 digraph {
     rankdir = LR;
     compound = true;
