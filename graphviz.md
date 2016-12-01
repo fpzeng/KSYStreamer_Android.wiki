@@ -1,6 +1,6 @@
 # 测试下画图
 
-![Alt text](http://g.gravizo.com/source/custom_mark?https://github.com/ksvc/KSYStreamer_Android/wiki/graphviz)
+![Alt text](http://g.gravizo.com/source/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz.md)
 <!---
 custom_mark
 digraph {
