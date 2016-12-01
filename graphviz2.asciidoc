@@ -1,8 +1,7 @@
 # 测试下画图
 
 image::http://g.gravizo.com/source/svg/custom_mark1?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc[流程图]
-----
-
+////
 custom_mark1
 @startuml
 
@@ -40,11 +39,10 @@ endif
 
 @enduml
 custom_mark1
-----
+////
 
 image::http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.md[结构图]
-
-----
+////
 custom_mark
 digraph G {
     rankdir = LR;
@@ -138,4 +136,4 @@ digraph G {
     AVCodecA -> Sender [ltail=cluster_AEnc]
 }
 custom_mark
-----
+////
