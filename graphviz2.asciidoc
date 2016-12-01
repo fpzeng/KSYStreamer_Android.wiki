@@ -1,9 +1,8 @@
 # 测试下画图
 
-image::http://g.gravizo.com/source/svg/custom_mark0?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc#2[流程图]
+image::http://g.gravizo.com/source/svg/custom_mark0?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc#3[流程图]
 ////
 custom_mark0
-@startuml
 
 /**
 *Structural Things
@@ -31,7 +30,6 @@ class Counter extends Structural {
 class RunningCounter extends Counter{}
 '>
 
-@enduml
 custom_mark0
 ////
 
