@@ -1,6 +1,6 @@
 # 测试下画图
 
-image::http://g.gravizo.com/source/svg/custom_mark1?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc[流程图]
+image::http://g.gravizo.com/source/custom_mark1?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc[流程图]
 ////
 custom_mark1
 @startuml
