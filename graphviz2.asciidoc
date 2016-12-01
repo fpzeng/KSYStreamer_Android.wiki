@@ -1,41 +1,35 @@
 # 测试下画图
 
-image::http://g.gravizo.com/source/svg/custom_mark0?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc#1[流程图]
+image::http://g.gravizo.com/source/svg/custom_mark0?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc#2[流程图]
 ////
 custom_mark0
 @startuml
 
-title FlowChart
+/**
+*Structural Things
+*@opt commentname
+*@note Notes can
+*be extended to
+*span multiple lines
+*/
+class Structural{}
 
-(*) --> "Step1"
---> "Step2"
-if "条件1判断" then
-    ->[true] "条件1成立时执行的动作"
-    if "分支条件2判断" then
-        ->[no] "条件2不成立时执行的动作"
-        -> === 中间流程汇总点1 ===
-    else
-        -->[yes] === 中间流程汇总点1 ===
-    endif
-    if "分支条件3判断" then
-        -->[yes] "分支条件3成立时执行的动作"
-        --> "Page.onRender ()" as render
-        --> === REDIRECT_CHECK ===
-    else
-        -->[no] "分支条件3不成立时的动作"
-        --> render
-    endif
-else
-    -->[false] === REDIRECT_CHECK ===
-endif
+/**
+*@opt all
+*@note Class
+*/
+class Counter extends Structural {
+        static public int counter;
+        public int getCounter%28%29;
+}
 
-if "条件4判断" then
-    ->[yes] "条件4成立时执行的动作"
-    --> "流程最后结点"
-else
-endif
---> "流程最后结点"
--->(*)
+/**
+*@opt shape activeclass
+*@opt all
+*@note Active Class
+*/
+class RunningCounter extends Counter{}
+'>
 
 @enduml
 custom_mark0
