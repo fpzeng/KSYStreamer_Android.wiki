@@ -3,7 +3,7 @@
 ![Alt text](http://g.gravizo.com/source/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz.md)
 <!---
 custom_mark
-digraph {
+digraph G {
     rankdir = LR;
     compound = true;
     fontname = "Ubuntu";
