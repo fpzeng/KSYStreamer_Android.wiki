@@ -1,8 +1,8 @@
 # 测试下画图
 
-image::http://g.gravizo.com/source/svg/custom_mark1?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc[流程图]
+image::http://g.gravizo.com/source/svg/custom_mark0?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.asciidoc[流程图]
 ////
-custom_mark1
+custom_mark0
 @startuml
 
 title FlowChart
@@ -38,7 +38,7 @@ endif
 -->(*)
 
 @enduml
-custom_mark1
+custom_mark0
 ////
 
 image::http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz2.md[结构图]
