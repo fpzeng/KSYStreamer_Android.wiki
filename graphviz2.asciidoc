@@ -7,7 +7,7 @@ custom_mark0
 
 title FlowChart
 
-(*) --> "步骤1处理"
+(*) --> "Step1"
 --> "步骤2处理"
 if "条件1判断" then
     ->[true] "条件1成立时执行的动作"
