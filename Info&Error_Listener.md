@@ -30,7 +30,7 @@
 |------------------|:----------:|-------------------|-------------------|
 |KSY_STREAMER_ERROR_DNS_PARSE_FAILED|-1009|url域名解析失败|N/A|
 |KSY_STREAMER_ERROR_CONNECT_FAILED|-1006|网络连接失败，无法建立连接|N/A|
-|KSY_STREAMER_ERROR_PUBLISH_FAILED|-1010|向服务端推流失败|N/A|
+|KSY_STREAMER_ERROR_PUBLISH_FAILED|-1010|跟RTMP服务器完成握手后,向{appname}/{streamname} 推流失败)|N/A|
 |KSY_STREAMER_ERROR_CONNECT_BREAKED|-1007|网络连接断开|N/A|
 |KSY_STREAMER_ERROR_AV_ASYNC|-2004|音视频采集pts差值超过5s|音视频采集pts具体差值，单位ms|
 |KSY_STREAMER_VIDEO_ENCODER_ERROR_UNSUPPORTED|-1004|编码器初始化失败|N/A|
