@@ -34,12 +34,12 @@ v4.x支持的美颜类型
 |        常量名    	 |       说明      | 美颜效果（三星s6）|
 |:------------------:|:---------------:|-------|
 |KSY_FILTER_BEAUTY_DISABLE|禁用美颜|[no_beauty](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/no_beauty.png)|
-|KSY_FILTER_BEAUTY_DENOISE|柔肤|[denoise](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/denois.png)|
-|KSY_FILTER_BEAUTY_SKINWHITEN|美白|[skin_whiten](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/skin_whiten.png)|
-|KSY_FILTER_BEAUTY_ILLUSION|梦幻|[illusion](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/illusion.png)|
-|KSY_FILTER_BEAUTY_SOFT_SHARPEN|亮肤|[sharpen](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_sharpen.png)|
-|KSY_FILTER_BEAUTY_SOFT_EXT|深度嫩肤|[soft_ext](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_ext.png)|
-|KSY_FILTER_BEAUTY_SMOOTH|磨皮|[smooth](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/smooth.png)|
+|KSY_FILTER_BEAUTY_DENOISE|自然|[denoise](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/denois.png)|
+|KSY_FILTER_BEAUTY_SKINWHITEN|白肤|[skin_whiten](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/skin_whiten.png)|
+|KSY_FILTER_BEAUTY_ILLUSION|柔肤|[illusion](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/illusion.png)|
+|KSY_FILTER_BEAUTY_SOFT_SHARPEN|简单|[sharpen](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_sharpen.png)|
+|KSY_FILTER_BEAUTY_SOFT_EXT|轻度嫩肤|[soft_ext](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_ext.png)|
+|KSY_FILTER_BEAUTY_SMOOTH|粉嫩|[smooth](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/smooth.png)|
 |KSY_FILTER_BEAUTY_SOFT|嫩肤|[beauty_soft](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/beauty_soft.png)|
 
 >不同美颜，算法复杂度不同，性能消耗不同，以上算法复杂度依此增加 
