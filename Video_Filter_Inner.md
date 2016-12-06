@@ -122,11 +122,11 @@ v3.x支持以下五种gpu内置美颜
 |        常量名    	 |       说明      |
 |:------------------:|:---------------:|
 |FILTER_BEAUTY_DISABLE|禁用美颜|
-|FILTER_BEAUTY_DENOISE|柔肤|
-|FILTER_SKINWHITEN|美白|
+|FILTER_BEAUTY_DENOISE|自然|
+|FILTER_SKINWHITEN|白肤|
 |FILTER_BEAUTY_SOFT|嫩肤|
-|FILTER_BEAUTY_ILLUSION|梦幻|
-|FILTER_BEAUTY_SHAPER|亮肤，3.3.3以上版本支持|
+|FILTER_BEAUTY_ILLUSION|柔肤|
+|FILTER_BEAUTY_SHAPER|简单，3.3.3以上版本支持|
 
 ## 2.2 软编模式下cpu美颜设置
 v3.x软编暂时只支持RecorderConstants.FILTER_BEAUTY_DENOISE(简单磨皮) 
