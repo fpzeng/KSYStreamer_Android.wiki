@@ -54,11 +54,13 @@ mStreamer.setOnPreviewFrameListener(new OnPreviewFrameListener() {
 ### 5. 带宽不够的话会推流失败吗？
 不会，带宽不够的情况，会发生丢包的情况。
 
-### 6. KSYVIDEO_OPEN_CAMERA_FAIL、KSYVIDEO_CAMERA_PARAMS_ERROR、KSYVIDEO_AUDIO_START_FAILED 这几种错误，都什么情况下会发生？
-v3.v 会上报这些错误，这几种错误都是Camera或者AudioRecord 初始化失败导致的，造成其初始化失败的可能原因有下面几种：  
+### 6.这几种错误，都什么情况下会发生？
+####v3.x: KSYVIDEO_OPEN_CAMERA_FAIL、KSYVIDEO_CAMERA_PARAMS_ERROR、KSYVIDEO_AUDIO_START_FAILED 
+####v4.x: KSY_STREAMER_CAMERA_ERROR_UNKNOWN、KSY_STREAMER_CAMERA_ERROR_START_FAILED、KSY_STREAMER_AUDIO_RECORDER_ERROR_START_FAILED
+会上报这些错误，这几种错误都是Camera或者AudioRecord 初始化失败导致的，造成其初始化失败的可能原因有下面几种：  
 * 没有摄像头或者录音权限  
 * 推流初始化销毁时序有问题，上一次的推流并没有完全销毁，就开始下一次推流（此种情况，最好好好整理一下逻辑，是否严格按照Demo中的时序进行的）  
-* 推流开始结束操作过于频繁（在v3.x的版本上，不建议在1s以内频繁的操作，v4.x没有这种限制）  
+* 推流开始结束操作过于频繁（在v3.x的版本上，不建议在1s以内频繁的操作，v4.x没有这种限制） 
 
 ### 7. 支持播放视频画中画吗？
 v3.x支持，设置方法参考[PIP](https://github.com/ksvc/KSYStreamer_Android/wiki/pip)
