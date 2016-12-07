@@ -8,7 +8,8 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 . 前后台切换
 +
 直播App在推流过程中被切到后台（用户按下Home键等），此时会关闭Camera预览，并启用纯音频推流，
-App回到前台后再开启Camera预览，同时推音视频数据，整个过程中不会断流。
+App回到前台后再开启Camera预览，同时推音视频数据，整个过程中不会断流。 +
+集成时这块逻辑请务必加上。
 +
 .前后台切换示例代码
 [source, java]
@@ -44,7 +45,7 @@ public class CameraActivity extends Activity {
 }
 ----
 
-. 整个推流过程中只推音频（将在后续版本支持）
+. 整个推流过程中只推音频
 +
 不开启摄像头预览，整个推流过程中只推音频。 +
 此时需要在开始推流前开启纯音频模式，后续推流过程中如果将AudioOnly模式改为true则会导致推流出错。
