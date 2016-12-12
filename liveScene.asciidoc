@@ -1,0 +1,46 @@
+= 场景编码
+:numbered:
+//:toc: left
+:icons: font
+:source-highlighter: pygments
+
+== 功能简介
+
+该功能在v4.0.5以后支持，在 `ENCODE_METHOD_SOFTWAR` 与 `ENCODE_METHOD_SOFTWARE_COMPAT` 编码模式下有效。 +
+在给定性能和场景参数后，会极大提升直播画面质量和有效降低CPU负载。 +
+性能和场景参数开始推流前设置有效，在成功推流后不支持动态修改。
+
+=== 场景模式
+
+.目前支持两种场景模式：
+* ENCODE_SCENE_DEFAULT
++
+通用模式(不确定场景时使用)
++
+* ENCODE_SCENE_SHOWSELF
++
+秀场模式, 主播上半身为主
+
+NOTE: 在主播上半身占画面主要内容时，使用秀场模式，可以有效降低带宽，或者有效提升画面质量。 +
+不过，在运动场景、户外风格拍摄时，会引入一定的负作用，还请跟进业务选用合适场景。
+
+=== 性能档次
+
+.目前支持以下三个性能档次
+* ENCODE_PROFILE_LOW_POWER
++
+低功耗档次:: cpu资源消耗较低, 视频质量差一些
++
+* ENCODE_PROFILE_BALANCE
++
+均衡档次:: cpu消耗与视频质量较为均衡
++
+* ENCODE_PROFILE_HIGH_PERFORMANCE
++
+高性能档次:: cpu资源占用较高，画面质量最佳
+
+NOTE: 编码档次可以根据手机实际配置进行选择，低端手机可以选择低功耗模式，高端手机可以选择高性能模式。
+
+== 使用方法
+
+
