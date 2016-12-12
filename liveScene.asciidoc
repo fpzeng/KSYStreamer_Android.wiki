@@ -43,4 +43,11 @@ NOTE: 编码档次可以根据手机实际配置进行选择，低端手机可�
 
 == 使用方法
 
-
+.设置编码场景模式及性能档次
+[source, java]
+----
+// 设置编码场景模式
+mStreamer.setVideoEncodeScene(VideoEncodeFormat.ENCODE_SCENE_SHOWSELF);
+// 设置编码性能档次
+mStreamer.setVideoEncodeProfile(VideoEncodeFormat.ENCODE_PROFILE_LOW_POWER);
+----
