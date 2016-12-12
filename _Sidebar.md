@@ -21,6 +21,7 @@
 * [[纯音频推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Streamer_Only]]
 * [[原始视频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Frame]]
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
+* [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]
 * [[画中画|pip]]
 * [[录屏推流|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYScreenStreamer]]
 
