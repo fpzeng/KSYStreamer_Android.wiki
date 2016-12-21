@@ -6,7 +6,7 @@
 ### 获取推流地址  
 [getUrl()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getUrl())
 ### 获取预览分辨率  
-[getPreviewHeight()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getPreviewHeight())&[getPreviewWidth()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getPreviewWidth()
+[getPreviewHeight()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getPreviewHeight())&[getPreviewWidth()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getPreviewWidth())
 ### 获取预览帧率
 [getPreviewFps()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getPreviewFps())
 ### 获取推流帧率
@@ -33,7 +33,7 @@
 [isAudioMuted()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#isAudioMuted())
 
 ## 2.推流状态相关  
-### 当前是否正在推理  
+### 当前是否正在推流 
 [isRecording()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#isRecording())
 ### 获取当前上传数据，单位为KBytes
 [getUploadedKBytes()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getUploadedKBytes())
