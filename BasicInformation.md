@@ -1,4 +1,4 @@
-## 基本信息
+## 推流信息
 
 ## 1. 获取SDK版本号
 [getVersion()](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#getVersion())
