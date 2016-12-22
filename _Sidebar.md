@@ -24,7 +24,7 @@
 * [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]
 * [[画中画|pip]]
 * [[录屏推流|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYScreenStreamer]]
-
+* [[截图|https://github.com/ksvc/KSYStreamer_Android/wiki/screenshot]]
 
 # [[推流调试信息获取|https://github.com/ksvc/KSYStreamer_Android/wiki/BasicInformation]]
 # [[常见问题FAQ|https://github.com/ksvc/KSYStreamer_Android/wiki/FAQ]]
