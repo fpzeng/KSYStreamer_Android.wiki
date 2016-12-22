@@ -1,4 +1,4 @@
-== 截屏
+# 截屏
 
 从4.0.6开始，推流支持预览截屏功能，截屏接口为:
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#requestScreenShot(com.ksyun.media.streamer.util.gles.GLRender.ScreenShotListener)
