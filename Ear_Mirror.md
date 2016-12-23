@@ -1,7 +1,7 @@
 # 耳返  
 耳返功能：在设备上插入耳机，能从耳机测听到麦克风采集的声音。
 
-> 注：耳返建议用户在插上耳机后再开启，但是并不是不插耳机耳返功能就无效，不插耳机打开耳返时听到的耳返音频会引起自激 
+> 注：耳返建议用户在插上耳机后再开启，但是并不是不插耳机耳返功能就无效，不插耳机打开耳返时听到的耳返音频会效果不佳(引起[自激](http://baike.baidu.com/link?url=opbdA9Z71NDJp3qGV5ABmMr7yfL8jD-L_ql8AfO8TfNQXqiZB8woF6xZxNClY1Na1b2DsoKy57EUpscTNtvHOJZfGG6w7idVeP2LqR3c9gu)) 
 
 ## 1. 耳返关联接口  
 [setEnableAudioPreview](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioPreview(boolean))
