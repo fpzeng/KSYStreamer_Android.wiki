@@ -19,6 +19,8 @@ mStreamer.setEnableAudioPreview(false);
 ## 2. 耳返和背景音乐的关系  
 混音功能即将所有音频经过mixer以后生成一路音频  
 默认开启耳返后，会将背景音乐mute，若不开启背景音乐的混音，打开背景音乐，耳返时是听不到背景音乐的，用户需要手动设置  
+开启耳返的情况下说，耳返听到的声音效果跟推流出去后播放端听到的效果完全一致， 不开启背景音乐混音，打开耳返的情况下推流端也就听不到背景音乐
+
 [setEnableAudioMix](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioMix(boolean))  
 ### 2.1 开启背景音乐的混音  
 ```` java
