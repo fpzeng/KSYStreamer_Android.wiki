@@ -1,0 +1,54 @@
+= 推流中前后台切换
+
+在推流过程中可能会有主播切换到其他App(onPause)，然后再回来(onResume)继续直播的场景。 +
+这个场景的处理是直播APP开发者所不能忽视的。
+
+上述场景中，切后台的时间并不会很长，如果使用停止推流，返回后重新推流的方式并不合适，
+因此SDK中提供了切后台也不会断流的处理方法。
+
+* 因为系统限制，APP切到后台之后，无法继续传递采集的Camera数据，没有必要继续Camera的数据采集，
+可以在onPause回调中停止Camera采集；
+* 切后台之后，继续音频采集，将推流设置为纯音频模式，在这段时间内播放端会保留切后台前的最后一帧画面，声音正常播放；
+** 该逻辑在v4.0.5版本之后已封装在KSYStreamer的onPause和onResume调用中。
+* 如果不希望在后台的时候继续采集MIC的音频数据，可以再将推流端设置为静音推流模式，
+此时SDK会使用静音数据替代MIC采集的音频数据。
+
+.前后台切换示例代码
+[source, java]
+----
+public class CameraActivity extends Activity {
+
+    // ...
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // 一般可以在onResume中开启摄像头预览
+        mStreamer.startCameraPreview();
+        // 调用KSYStreamer的onResume接口，如果未主动设置为纯音频模式，则恢复为音视频模式
+        mStreamer.onResume();
+        // 如果onPause中启用了mute推流，可以在此关闭
+        if (mStreamer.isRecording()) {
+            mStreamer.setMuteAudio(false);
+        }
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        // 调用KSYStreamer的onPause接口，自动切换至纯音频模式
+        mStreamer.onPause();
+        // 一般在这里停止摄像头采集
+        mStreamer.stopCameraPreview();
+        // 如果希望App切后台后，停止录制主播端的声音，可以在此调用mute方法，
+        // SDK将使用静音数据替代MIC采集数据
+        if (mStreamer.isRecording()) {
+            mStreamer.setMuteAudio(true);
+        }
+    }
+}
+----
+
+
+
+
