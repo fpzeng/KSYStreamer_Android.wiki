@@ -30,6 +30,8 @@ SDK内部负责创建和销毁背景音乐相关资源，开发者只需要调�
 |KSYStreamer.getAudioPlayerCapture().getBgmPlayer()<br> .setOnCompletionListener|设置音频播放结束状态回调|
 |KSYStreamer.getAudioPlayerCapture().getBgmPlayer()<br> .setOnErrorListener|设置音频播放错误回调|
 |KSYStreamer.getAudioPlayerCapture().getBgmPlayer() <br> .setVolume|设置背景音乐音量|
+|KSYStreamer.getAudioPlayerCapture().getBgmPlayer() <br> .pause|暂停背景音乐播放|
+|KSYStreamer.getAudioPlayerCapture().getBgmPlayer() <br> .resume|暂停后恢复背景音乐播放|
 |KSYStreamer.getAudioPlayerCapture().getBgmPlayer() <br> .setMute|设置背景音乐静音|
 |KSYStreamer.startBgm(String path, boolean loop)|开始背景音乐播放，path是背景音乐文件绝对路径，loop代表是否循环播放|
 |KSYStreamer.stopBgm()|停止背景音乐播放|
