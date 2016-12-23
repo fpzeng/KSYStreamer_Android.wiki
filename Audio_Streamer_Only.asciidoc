@@ -25,6 +25,10 @@ public class CameraActivity extends Activity {
         mStreamer.startCameraPreview();
         // 调用KSYStreamer的onResume接口，如果未主动设置为纯音频模式，则恢复为音视频模式
         mStreamer.onResume();
+        // 如果onPause中启用了mute推流，可以在此关闭
+        if (mStreamer.isRecording()) {
+            mStreamer.setMuteAudio(false);
+        }
     }
 
     @Override
@@ -34,6 +38,10 @@ public class CameraActivity extends Activity {
         mStreamer.onPause();
         // 一般在这里停止摄像头采集
         mStreamer.stopCameraPreview();
+        // 如果希望App切后台后，停止录制主播端的声音，可以在此调用mute方法，SDK将使用静音数据替代MIC采集数据
+        if (mStreamer.isRecording()) {
+            mStreamer.setMuteAudio(true);
+        }
     }
 }
 ----
