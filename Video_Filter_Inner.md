@@ -42,7 +42,8 @@ v4.x支持的美颜类型
 |KSY_FILTER_BEAUTY_SMOOTH|白皙|美白（中）+磨皮（强）+红润（低）|[smooth](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/smooth.png)|
 |KSY_FILTER_BEAUTY_SOFT|嫩肤|美白（中）+磨皮（中）+红润（强）|[beauty_soft]
 (https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/beauty_soft.png)|
-|KSY_FILTER_BEAUTY_PRO|粉嫩|美白（中）+磨皮（强）+红润（中）||
+|KSY_FILTER_BEAUTY_PRO|粉嫩|美白（中）+磨皮（强）+红润（中）|[beauty_soft]
+(https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/beauty_soft.png)|
 
 >不同美颜，算法复杂度不同，性能消耗不同，以上算法复杂度依此增加 
 
