@@ -16,6 +16,9 @@ v4.x代表版本号为4.x.x的推流SDK
 
 #1. v4.x内置美颜使用说明  
 ## 1.1 硬编和软编模式下gpu美颜设置  
+
+**使用内置美颜时，需要将demo assets目录下的资源copy到你的目标工程的assets目录下，否则部分滤镜功能会受限。**
+
 有两种方式可以设置：  
 
 **方式一：**使用[ImgTexFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html)中的`KSY_FILTER_XXX`定义，调用接口[setFilter(GLRender glRender, int filterIdx)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.util.gles.GLRender,%20int))完成。  
