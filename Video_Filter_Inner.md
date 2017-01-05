@@ -75,6 +75,7 @@ mStreamer.getImgTexFilterMgt().setFilter(null);
 |KSY_FILTER_BEAUTY_SMOOTH|[ImgBeautySmoothFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySmoothFilter.html)|
 |KSY_FILTER_BEAUTY_SOFT_EXT|[ImgBeautySoftExtFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftExtFilter.html)|
 |KSY_FILTER_BEAUTY_SOFT_SHARPEN|[ImgBeautySoftSharpenFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftSharpenFilter.html)|
+|KSY_FILTER_BEAUTY_PRO|[ImgBeautyProFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyProFilter.html)|
 
 各个美颜性能对比及效果：（TBD）
 
