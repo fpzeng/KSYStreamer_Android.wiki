@@ -69,7 +69,7 @@ mStreamer.getImgTexFilterMgt().setFilter(null);
 调节美颜级别：
 ````java
 // 设置美颜类型
-ImgFilterBase filter = new ImgBeautyProFilter(mStreamer.getGLRender());
+ImgFilterBase filter = new ImgBeautyProFilter(mStreamer.getGLRender(), this);
 mStreamer.getImgTexFilterMgt().setFilter(filter);
 // 设置美颜级别（首先判断是否支持，然后进行设置）
 // 设置磨皮级别，范围0-1
