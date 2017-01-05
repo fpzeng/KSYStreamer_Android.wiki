@@ -66,16 +66,36 @@ mStreamer.getImgTexFilterMgt().setFilter(groupFilter);
 mStreamer.getImgTexFilterMgt().setFilter(null);
 ````
 
-|        美颜type    	 |       类名     |
-|:------------------:|:---------------:|
-|KSY_FILTER_BEAUTY_DENOISE|[ImgBeautyDenoiseFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyDenoiseFilter.html)|
-|KSY_FILTER_BEAUTY_SKINWHITEN|[ImgBeautySkinWhitenFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySkinWhitenFilter.html)|
-|KSY_FILTER_BEAUTY_SOFT|[ImgBeautySoftFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftFilter.html)|
-|KSY_FILTER_BEAUTY_ILLUSION|[ImgBeautyIllusionFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyIllusionFilter.html)|
-|KSY_FILTER_BEAUTY_SMOOTH|[ImgBeautySmoothFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySmoothFilter.html)|
-|KSY_FILTER_BEAUTY_SOFT_EXT|[ImgBeautySoftExtFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftExtFilter.html)|
-|KSY_FILTER_BEAUTY_SOFT_SHARPEN|[ImgBeautySoftSharpenFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftSharpenFilter.html)|
-|KSY_FILTER_BEAUTY_PRO|[ImgBeautyProFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyProFilter.html)|
+调节美颜级别：
+````java
+// 设置美颜类型
+ImgFilterBase filter = new ImgBeautyProFilter(mStreamer.getGLRender();
+mStreamer.getImgTexFilterMgt().setFilter(filter);
+// 设置美颜级别（首先判断是否支持，然后进行设置）
+// 设置磨皮级别，范围0-1
+if (filter.isGrindRatioSupported()) {
+    filter.setGrindRatio(0.6);
+}
+// 设置美白级别，范围0-1
+if (filter.isWhitenRatioSupported()) {
+    filter.setWhitenRatio(0.6);
+}
+// 设置磨皮级别，一般范围为0-1，BeautyPro为-1.0~1.0
+if (filter.isRuddyRatioSupported()) {
+    filter.setRuddyRatio(-0.3);
+}
+````
+
+|       美颜type     |     类名     |   支持的美颜级别调整  |
+|:------------------:|:---------------:|:-------------:|
+|KSY_FILTER_BEAUTY_DENOISE|[ImgBeautyDenoiseFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyDenoiseFilter.html)|-|
+|KSY_FILTER_BEAUTY_SKINWHITEN|[ImgBeautySkinWhitenFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySkinWhitenFilter.html)|-|
+|KSY_FILTER_BEAUTY_SOFT|[ImgBeautySoftFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftFilter.html)|磨皮|
+|KSY_FILTER_BEAUTY_ILLUSION|[ImgBeautyIllusionFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyIllusionFilter.html)|磨皮|
+|KSY_FILTER_BEAUTY_SMOOTH|[ImgBeautySmoothFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySmoothFilter.html)|磨皮 美白 红润|
+|KSY_FILTER_BEAUTY_SOFT_EXT|[ImgBeautySoftExtFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftExtFilter.html)|-|
+|KSY_FILTER_BEAUTY_SOFT_SHARPEN|[ImgBeautySoftSharpenFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautySoftSharpenFilter.html)|-|
+|KSY_FILTER_BEAUTY_PRO|[ImgBeautyProFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgBeautyProFilter.html)|磨皮 美白 红润|
 
 各个美颜性能对比及效果：（TBD）
 
