@@ -80,7 +80,7 @@ if (filter.isGrindRatioSupported()) {
 if (filter.isWhitenRatioSupported()) {
     filter.setWhitenRatio(0.6);
 }
-// 设置磨皮级别，一般范围为0-1，BeautyPro为-1.0~1.0
+// 设置红润级别，一般范围为0-1，BeautyPro为-1.0~1.0
 if (filter.isRuddyRatioSupported()) {
     filter.setRuddyRatio(-0.3);
 }
