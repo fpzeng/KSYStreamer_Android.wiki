@@ -10,26 +10,37 @@
 * [[音视频权限通知|https://github.com/ksvc/KSYStreamer_Android/wiki/Permission_check]]
 
 ## 高级功能
+### 视频
 * [[内置美颜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter_Inner]]
 * [[自定义GPU滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter]]
 * [[自定义CPU滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_CPU_Filter]]
-* [[音频滤镜_美声|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
-* [[混音_背景音乐|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer]]
-* [[音量调节|https://github.com/ksvc/KSYStreamer_Android/wiki/voice_volume]]
 * [[水印|https://github.com/ksvc/KSYStreamer_Android/wiki/WaterMark]]
 * [[手动对焦&变焦|https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom]]
 * [[前置摄像头镜像|https://github.com/ksvc/KSYStreamer_Android/wiki/front_camera_mirror]]  
-* [[离屏推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Offscreen_Streaming]]
-* [[纯音频推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Streamer_Only]]
 * [[原始视频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Frame]]
+* [[截图|https://github.com/ksvc/KSYStreamer_Android/wiki/screenshot]]  
+
+### 音频
+* [[音频滤镜_美声|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
+* [[混音_背景音乐|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer]]
+* [[音量调节|https://github.com/ksvc/KSYStreamer_Android/wiki/voice_volume]]
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
-* [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]
-* [[画中画|pip]]
-* [[录屏推流|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYScreenStreamer]]
-* [[截图|https://github.com/ksvc/KSYStreamer_Android/wiki/screenshot]]
 * [[耳返|https://github.com/ksvc/KSYStreamer_Android/wiki/Ear_Mirror]]
 
-# [[推流调试信息获取|https://github.com/ksvc/KSYStreamer_Android/wiki/BasicInformation]]
+### 推流
+* [[离屏推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Offscreen_Streaming]]
+* [[纯音频推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Streamer_Only]]
+
+### 编码
+* [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]
+
+### 多样化
+* [[画中画|pip]]
+* [[录屏推流|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYScreenStreamer]]
+
+### 调试信息
+* [[推流调试信息获取|https://github.com/ksvc/KSYStreamer_Android/wiki/BasicInformation]]
+
 # [[常见问题FAQ|https://github.com/ksvc/KSYStreamer_Android/wiki/FAQ]]
 * [[音画不同步异常问题|https://github.com/ksvc/KSYStreamer_Android/wiki/Error_QA]]
 
