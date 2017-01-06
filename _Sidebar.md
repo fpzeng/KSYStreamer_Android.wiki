@@ -37,7 +37,8 @@
 ### 多样化
 * [[画中画|pip]]
 * [[录屏推流|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYScreenStreamer]]
-* [[商汤动态贴纸|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYStickerAndroid]]
+* [[商汤动态贴纸|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYStickerAndroid]]  
+* [[Faceunity动态贴纸|https://github.com/ksvc/KSYDiversityLive_Android/tree/master/KSYFaceunityAndroid]]
 
 ### 调试信息
 * [[推流调试信息获取|https://github.com/ksvc/KSYStreamer_Android/wiki/BasicInformation]]
