@@ -15,6 +15,7 @@
 * [[自定义CPU滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_CPU_Filter]]
 * [[音频滤镜_美声|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
 * [[混音_背景音乐|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer]]
+* [[音量调节|https://github.com/ksvc/KSYStreamer_Android/wiki/voice_volume]]
 * [[水印|https://github.com/ksvc/KSYStreamer_Android/wiki/WaterMark]]
 * [[手动对焦&变焦|https://github.com/ksvc/KSYStreamer_Android/wiki/AutoFocus&Zoom]]
 * [[前置摄像头镜像|https://github.com/ksvc/KSYStreamer_Android/wiki/front_camera_mirror]]  
