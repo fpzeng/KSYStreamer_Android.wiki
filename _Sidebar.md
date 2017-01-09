@@ -2,7 +2,8 @@
 
 
 ## 推流环节说明
-* [[推流初始化参数|https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params]]
+* [[推流初始化参数|https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params]]  
+* [[软硬编设置(重要)|https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params#%E7%BC%96%E7%A0%81%E7%B1%BB%E5%9E%8B]]  
 * [[开始和结束推流|https://github.com/ksvc/KSYStreamer_Android/wiki/streamer_start&stop]]
 * [[前后台切换处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Front_Back_Switch]]
 * [[状态和错误回调|https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener]]
