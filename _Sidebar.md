@@ -31,6 +31,7 @@
 ### 推流
 * [[离屏推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Offscreen_Streaming]]
 * [[纯音频推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Streamer_Only]]
+* [[边推边录和视频录制|https://github.com/ksvc/KSYStreamer_Android/wiki/file_pub]]
 
 ### 编码
 * [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]
