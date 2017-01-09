@@ -8,13 +8,13 @@
 ## FilePublisher使用说明
 视频录制的使用方法:  
   
-    ```java
+```java
        
-       private String mRecordUrl = "/sdcard/test.mp4";
-       mStreamer.startRecord(mRecordUrl);
-       //...
-       mStreamer.stopRecord();
-    ```
+   private String mRecordUrl = "/sdcard/test.mp4";
+   mStreamer.startRecord(mRecordUrl);
+   //...
+   mStreamer.stopRecord();
+```
 涉及接口主要是：  
 [startRecord](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startRecord(java.lang.String))  
 [stopRecord](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#stopRecord())
