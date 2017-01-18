@@ -34,13 +34,13 @@ v3.x 设置接口:KSYStreamerConfig.Builder.setUrl
 ### 编码类型
 #### v4.x 支持以下三种编码模式：  
 * 软编模式：[ENCODE_METHOD_SOFTWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE)  
-支持所有GPU滤镜，cpu占用中等，支持4.4及以上系统，相对硬编有更好的机型兼容性及视频质量。  
+支持所有GPU滤镜，cpu占用较高，支持4.4及以上系统，相对硬编有更好的机型兼容性，而且相同码率下有更好的视频质量。  
+该模式下如果设置了比较高的编码参数（比如720p分辨率），长时间推流可能会导致手机发热严重，帧率下降等问题。  
 如4.4以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
-**全部设置成软编会浪费大多数配置不错的机器的性能，请不要直接全部设置成软编。**  
 * 硬编模式：[ENCODE_METHOD_HARDWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_HARDWARE)   
-支持所有GPU滤镜，cpu占用较低，支持4.3及以上系统。  
+支持所有GPU滤镜，cpu占用最低，支持4.3及以上系统。  
+该模式下推流，功耗最低，不过相对于软编，同码率下的画面质量差很多，而且**在某些机型上可能会导致应用crash**。  
 如4.3以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
-**全部设置成硬编，在某些机型上会crash,请不要直接全部设置成硬编。**  
 * 软编兼容模式（同v3.x软编模式）：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
 
 设置接口：[setEncodeMethod](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEncodeMethod(int))，该接口在推流过程中设置会抛异常IllegalStateException
@@ -56,6 +56,12 @@ cpu占用率较低，仅支持4.3版本以上机型
 ````java
 builder.setEncodeMethod(KSYStreamerConfig.ENCODE_METHOD.SOFTWARE);
 ````
+
+#### 配置建议
+我们建议，低参数推流（比如使用360p/480p分辨率，帧率15fps）时可以设置为软编模式以获得较好的画面质量，
+如果需要长时间高参数推流（比如使用720p30fps），可以优先使用硬编码以避免长时间推流后大量发热引起的性能下降，
+即建立一个硬编白名单，在白名单内的机型设置为硬编模式，否则再设置为软编模式。
+
 ### 预览分辨率
 只有v4.x 版本才支持预览分辨率设置，设置方法有以下两种：
 * 固定分辨率设置：[setPreviewResolution(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setPreviewResolution(int))  
