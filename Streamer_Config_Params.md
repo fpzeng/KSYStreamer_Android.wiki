@@ -39,7 +39,9 @@ v3.x 设置接口:KSYStreamerConfig.Builder.setUrl
 如4.4以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 硬编模式：[ENCODE_METHOD_HARDWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_HARDWARE)   
 支持所有GPU滤镜，cpu占用最低，支持4.3及以上系统。  
-该模式下推流，功耗最低，不过相对于软编，同码率下的画面质量差很多，而且**在某些机型上可能会导致应用crash**。  
+该模式下推流，功耗最低，不过相对于软编，同码率下的画面质量差很多，
+而且**在某些机型上可能会导致应用crash，不建议全部设置成硬编**，
+可以通过测试过的硬编白名单来设置。  
 如4.3以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 软编兼容模式（同v3.x软编模式）：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
 
