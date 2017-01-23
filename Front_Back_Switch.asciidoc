@@ -30,7 +30,7 @@ public class CameraActivity extends Activity {
         super.onResume();
         // 一般可以在onResume中开启摄像头预览
         mStreamer.startCameraPreview();
-        // 调用KSYStreamer的onResume接口，如果未主动设置为纯音频模式，则恢复为音视频模式
+        // 调用KSYStreamer的onResume接口
         mStreamer.onResume();
         // 如果onPause中切到了DummyAudio模块，可以在此恢复
         mStreamer.setUseDummyAudioCapture(false);
@@ -39,7 +39,7 @@ public class CameraActivity extends Activity {
     @Override
     public void onPause() {
         super.onPause();
-        // 调用KSYStreamer的onPause接口，自动切换至纯音频模式
+        // 调用KSYStreamer的onPause接口
         mStreamer.onPause();
         // 一般在这里停止摄像头采集
         mStreamer.stopCameraPreview();
