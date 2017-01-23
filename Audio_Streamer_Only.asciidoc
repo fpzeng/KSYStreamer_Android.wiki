@@ -9,8 +9,10 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 +
 直播App在推流过程中被切到后台（用户按下Home键等），此时会关闭Camera预览，并启用纯音频推流，
 App回到前台后再开启Camera预览，同时推音视频数据，整个过程中不会断流。 +
-该逻辑在v4.0.5版本之后已封装在KSYStreamer的onPause和onResume调用中。 +
-另外如果考虑主播切后台后的隐私问题，可以在切后台时启用静音推流模式，回到前台时再恢复。
+该逻辑在v4.0.5-v4.1.0版本之间已封装在KSYStreamer的onPause和onResume调用中。 +
+另外如果考虑主播切后台后的隐私问题，可以在切后台时启用静音推流模式，回到前台时再恢复。 +
+**注意：v4.1.1（含）及之后版本已将该逻辑从KSYStreamer的onPause和onResume中移除，
+后台不断流由SDK内部重复发送最后一帧视频来实现。**
 +
 .前后台切换示例代码
 [source, java]
