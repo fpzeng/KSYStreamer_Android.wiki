@@ -216,6 +216,5 @@ public class CameraActivity extends Activity implements ActivityCompat.OnRequest
 ```
 
 ### hls直播，播放端频繁卡顿
-```
-请阅读https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd
-```
+请阅读 [hls直播卡顿](https://github.com/ksvc/KSYMediaPlayer_iOS/wiki/hlsStalledd)
+
