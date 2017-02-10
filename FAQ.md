@@ -7,7 +7,7 @@
 ### 2. 使用视频的原始数据，是否可以生成有效的图片
 可以。  
 通过接口`setOnPreviewFrameListener`拿到视频的原始数据，在回调onPreviewFrame中可以自己生成图片。  
-v4.0版本即将添加截图功能
+v4.x版本已经添加[截图](https://github.com/ksvc/KSYStreamer_Android/wiki/screenshot)功能
 
 ```java
 mStreamer.setOnPreviewFrameListener(new OnPreviewFrameListener() {
