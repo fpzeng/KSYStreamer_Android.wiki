@@ -153,7 +153,7 @@ uniform samplerExternalOES sTexture;
 如果您是v3.x的用户，需要迁移到4.x，麻烦您首先阅读
 [迁移说明](https://github.com/ksvc/KSYStreamer_Android/wiki/SDK_v3.x_to_v4.x_migration_introduction)
 
-在此基础上，对于滤镜的变更需要注意以下几点： 
+在此基础上，对于滤镜的变更需要注意以下几点：   
 1. `KSYImageFilter`需要替换为`ImgTexFilter`  
 2. NO_FILTER_VERTEX_SHADER 变更为BASE_VERTEX_SHADER  
 3. KSYImageFilter中的setFloat(int, float)相关函数您可以直接使用GLES20.glUniform1f(int, float)  
