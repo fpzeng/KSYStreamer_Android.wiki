@@ -3,7 +3,7 @@
 ### 1 调节背景音乐本身输出的音量
 若接口mStreamer.getAudioPlayerCapture().setEnableMediaPlayer(true)设置为true，则使用MediaPlayer播放背景音乐，可以播放本地音频和流媒体文件，音量调节接口如下：
 ```java
-//取值范围:0.0f～2.0f(最大不会超过系统本身媒体音量)
+//取值范围:0.0f～2.0f
 //参数1和参数2分别代表左右声道，需要设置为相同的值
 mStreamer.getAudioPlayerCapture().getMediaPlayer().setVolume(float vol1,float vol2); 
 ```
