@@ -14,6 +14,7 @@ v4.x代表版本号为4.x.x的推流SDK
 # 1. 推流前必须设置的参数：  
 * [rtmp服务器地址](#rtmp服务器地址)
 * [编码类型](#编码类型)，默认[ENCODE_METHOD_SOFTWAR](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE)（软编模式）
+* [视频编码模式](#视频编码模式)，默认[AVConst.CODEC_ID_AVC](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/framework/AVConst.html#CODEC_ID_AVC)
 * [预览分辨率](#预览分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)（仅v4.x支持）
 * [推流分辨率](#推流分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)
 * [视频码率及码率自适应](#视频码率及码率自适应)，码率自适应默认true
@@ -63,6 +64,13 @@ builder.setEncodeMethod(KSYStreamerConfig.ENCODE_METHOD.SOFTWARE);
 我们建议，低参数推流（比如使用360p/480p分辨率，帧率15fps）时可以设置为软编模式以获得较好的画面质量，
 如果需要长时间高参数推流（比如使用720p30fps），可以优先使用硬编码以避免长时间推流后大量发热引起的性能下降，
 即建立一个硬编白名单，在白名单内的机型设置为硬编模式，否则再设置为软编模式。
+
+### 视频编码模式
+SDK从v4.1.0开始支持265推流，可通过 [setVideoCodecId(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoCodecId(int)) 接口设置。可取值有：
+* AVConst.CODEC_ID_AVC 使用H264编码
+* AVConst.CODEC_ID_HEVC 使用H265编码
+
+该属性与软硬编设置是独立的，如果设置为硬编265模式，而机型不支持的话，会fallback到265软编模式。
 
 ### 预览分辨率
 只有v4.x 版本才支持预览分辨率设置，设置方法有以下两种：
