@@ -10,7 +10,7 @@ v4.x代表版本号为4.x.x的推流SDK
 v4.x硬编和软编均支持自定义GPU滤镜，为开发者提供基类[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)自定义视频滤镜  
 滤镜会在预览和推流端都生效   
 具体步骤如下：  
-1. 继承[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)类创建自己的类，如`DemoFilter`  
+1. 继承[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)类创建自己的类，如[DemoFilter](https://github.com/ksvc/KSYStreamer_Android/blob/master/demo/src/com/ksyun/media/streamer/demo/DemoFilter.java)   
 2. 调用[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)中的`getImgTexFilterMgt.setFilter`接口将自己的filter设置给SDK  
 
 通过[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)的setFilter接口的多个重载，支持0～N个filter滤镜同时生效（该接口推流过程中设置也生效）  
@@ -153,7 +153,7 @@ uniform samplerExternalOES sTexture;
 如果您是v3.x的用户，需要迁移到4.x，麻烦您首先阅读
 [迁移说明](https://github.com/ksvc/KSYStreamer_Android/wiki/SDK_v3.x_to_v4.x_migration_introduction)
 
-在此基础上，对于滤镜的变更需要注意以下几点： 
+在此基础上，对于滤镜的变更需要注意以下几点：   
 1. `KSYImageFilter`需要替换为`ImgTexFilter`  
 2. NO_FILTER_VERTEX_SHADER 变更为BASE_VERTEX_SHADER  
 3. KSYImageFilter中的setFloat(int, float)相关函数您可以直接使用GLES20.glUniform1f(int, float)  

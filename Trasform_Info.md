@@ -164,7 +164,6 @@ setEnableReverb接口被删除，不建议调用单独的接口再对音频数�
             mPrintDebugInfo = bundle.getBoolean(SHOW_DEBUGINFO, false); //是否输出debug信息
         }
         mStreamer.setDisplayPreview(mCameraPreviewView);  //设置GlSurfaceView
-        mStreamer.setEnableStreamStatModule(true);   //是否允许日志上报，推流过程中可修改
         mStreamer.enableDebugLog(true);   //是否允许debug log输出，推流过程中可修改
         mStreamer.setFrontCameraMirror(mFrontMirrorCheckBox.isChecked()); //是否前置摄像头镜像，推流过程中可修改
         mStreamer.setMuteAudio(mMuteCheckBox.isChecked());  //静音，推流过程中可修改

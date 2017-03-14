@@ -14,6 +14,7 @@ v4.x代表版本号为4.x.x的推流SDK
 # 1. 推流前必须设置的参数：  
 * [rtmp服务器地址](#rtmp服务器地址)
 * [编码类型](#编码类型)，默认[ENCODE_METHOD_SOFTWAR](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE)（软编模式）
+* [视频编码模式](#视频编码模式)，默认[AVConst.CODEC_ID_AVC](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/framework/AVConst.html#CODEC_ID_AVC)
 * [预览分辨率](#预览分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)（仅v4.x支持）
 * [推流分辨率](#推流分辨率)，默认[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)
 * [视频码率及码率自适应](#视频码率及码率自适应)，码率自适应默认true
@@ -34,10 +35,14 @@ v3.x 设置接口:KSYStreamerConfig.Builder.setUrl
 ### 编码类型
 #### v4.x 支持以下三种编码模式：  
 * 软编模式：[ENCODE_METHOD_SOFTWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE)  
-支持所有GPU滤镜，cpu占用中等，支持4.4及以上系统，相对硬编有更好的机型兼容性及视频质量。  
+支持所有GPU滤镜，cpu占用较高，支持4.4及以上系统，相对硬编有更好的机型兼容性，而且相同码率下有更好的视频质量。  
+该模式下如果设置了比较高的编码参数（比如720p分辨率），长时间推流可能会导致手机发热严重，帧率下降等问题。  
 如4.4以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 硬编模式：[ENCODE_METHOD_HARDWARE](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_HARDWARE)   
-支持所有GPU滤镜，cpu占用较低，支持4.3及以上系统。  
+支持所有GPU滤镜，cpu占用最低，支持4.3及以上系统。  
+该模式下推流，功耗最低，不过相对于软编，同码率下的画面质量差很多，
+而且**在某些机型上可能会导致应用crash，不建议全部设置成硬编**，
+可以通过测试过的硬编白名单来设置。  
 如4.3以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 软编兼容模式（同v3.x软编模式）：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
 
@@ -54,6 +59,19 @@ cpu占用率较低，仅支持4.3版本以上机型
 ````java
 builder.setEncodeMethod(KSYStreamerConfig.ENCODE_METHOD.SOFTWARE);
 ````
+
+#### 配置建议
+我们建议，低参数推流（比如使用360p/480p分辨率，帧率15fps）时可以设置为软编模式以获得较好的画面质量，
+如果需要长时间高参数推流（比如使用720p30fps），可以优先使用硬编码以避免长时间推流后大量发热引起的性能下降，
+即建立一个硬编白名单，在白名单内的机型设置为硬编模式，否则再设置为软编模式。
+
+### 视频编码模式
+SDK从v4.1.0开始支持265推流，可通过 [setVideoCodecId(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoCodecId(int)) 接口设置。可取值有：
+* AVConst.CODEC_ID_AVC 使用H264编码
+* AVConst.CODEC_ID_HEVC 使用H265编码
+
+该属性与软硬编设置是独立的，如果设置为硬编265模式，而机型不支持的话，会fallback到265软编模式。
+
 ### 预览分辨率
 只有v4.x 版本才支持预览分辨率设置，设置方法有以下两种：
 * 固定分辨率设置：[setPreviewResolution(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setPreviewResolution(int))  
@@ -88,7 +106,7 @@ builder.setEncodeMethod(KSYStreamerConfig.ENCODE_METHOD.SOFTWARE);
 |[VIDEO_RESOLUTION_540P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_540P)|
 |[VIDEO_RESOLUTION_720P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_720P)|
 
-* 自定义分辨率设置：[setPreviewResolution (int width, int height)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setTargetResolution(int,%20int))  
+* 自定义分辨率设置：[setTargetResolution (int width, int height)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setTargetResolution(int,%20int))  
 
 默认值[VIDEO_RESOLUTION_360P](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#VIDEO_RESOLUTION_360P)  
 
@@ -208,8 +226,9 @@ builder.setIFrameIntervalSec(3);
 |22050|16|
 
 #### 音频声道数
-只有v4.x支持设置音频ChannelNumber，默认是1
-[setAudioChannels](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioChannels(int))
+只有v4.x支持设置音频ChannelNumber，可选值为1（单声道）或2（双声道），默认是1.
+[setAudioChannels](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioChannels(int))  
+建议在开启背景音乐推流时设置为双声道。
 
 > 接口在推流过程中设置，只能在下一次调用[startStream](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startStream())时生效  
 
