@@ -230,6 +230,13 @@ builder.setIFrameIntervalSec(3);
 [setAudioChannels](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioChannels(int))  
 建议在开启背景音乐推流时设置为双声道。
 
+#### 音频编码profile设置
+从v4.1.4开始，SDK支持配置AAC编码的profile，参见接口[setAudioEncodeProfile](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioEncodeProfile(int))  
+可以配置如下profile参数：
+* AVConst.PROFILE_AAC_LOW 表示AAC LC档次，编码复杂度较低，单声道模式需要48kbps码率来保证声音质量
+* AVConst.PROFILE_AAC_HE 推流的默认档次，编码效率较LC档次有提升，可以较LC档次降低一半码率而声音质量没有太大下降
+* AVConst.PROFILE_AAC_HE_V2 在HE档次的基础上加入了对双声道的优化，立体声推流时，选择该档次可以设置低于2倍单声道的码率
+
 > 接口在推流过程中设置，只能在下一次调用[startStream](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startStream())时生效  
 
 ### 横竖屏设置
