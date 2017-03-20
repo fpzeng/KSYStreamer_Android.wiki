@@ -9,14 +9,31 @@
 > 当前只提供了硬编h264的支持情况，后续我们会进一步丰富白名单内容  
 > 如果您的设备不在表中，您可以联系并告知我们，和我们一起丰富白名单内容
 
-## 技术方案  
-
+## 1. 技术方案  
 <img src="https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/whilelistpackage.png" width = "467.5" height = "206" alt="图片名称" align=center />
 
-### 请求规则  
+### 1.1 请求规则  
 
 <img src="https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/whilelistsequence.png" width = "553" height = "428" alt="图片名称" align=center />  
 
-### 请求返回的设备信息  
+### 1.2 请求返回的设备信息  
 
 <img src="https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/whilelistmodel.png" width = "480.5" height = "102" alt="图片名称" align=center />  
+
+### 1.3 接口说明  
+1. [init](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/util/device/DeviceInfoTools.html#init(Context))  
+DeviceInfoTools的初始化，建议在Application初始化的时候调用，接口会发起服务端请求（参考请求规则）  
+```` java
+public class DemoApplication extends Application {
+    @Override
+    public void onCreate() {
+
+        super.onCreate();
+        //初始化本地存储，若本地无信息或者信息已经过期，会向服务器发起请求
+        DeviceInfoTools.getInstance().init(this);
+    }
+}
+```` 
+
+2.  [getDeviceInfo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/util/device/DeviceInfoTools.html#getDeviceInfo())  
+获取设置信息，若服务器请求未返回，请求失败，服务器白名单中没有设备，都会返回默认值，参考请求规则  
