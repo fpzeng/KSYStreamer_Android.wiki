@@ -1,15 +1,31 @@
 # 耳返  
-耳返功能：在设备上插入耳机，能从耳机测听到麦克风采集的声音。
-
-> 注：耳返建议用户在插上耳机后再开启，但是并不是不插耳机耳返功能就无效，不插耳机打开耳返时听到的耳返音频会效果不佳(引起[自激](http://baike.baidu.com/link?url=opbdA9Z71NDJp3qGV5ABmMr7yfL8jD-L_ql8AfO8TfNQXqiZB8woF6xZxNClY1Na1b2DsoKy57EUpscTNtvHOJZfGG6w7idVeP2LqR3c9gu)) 
+耳返功能：在设备上插入耳机（普通耳机或蓝牙耳机），能从耳机测听到麦克风采集的声音。
+  
+1. [v4.1.4](https://github.com/ksvc/KSYStreamer_Android/releases/tag/4.1.4)及之前的版本（对应Android融合库版本[2.2.6](https://github.com/ksvc/KSYLive_Android/releases/tag/v2.2.6.1)）：建议用户在插上耳机后再开启，但是并不是不插耳机耳返功能就无效，不插耳机打开耳返时听到的耳返音频会效果不佳(引起[自激](http://baike.baidu.com/link?url=opbdA9Z71NDJp3qGV5ABmMr7yfL8jD-L_ql8AfO8TfNQXqiZB8woF6xZxNClY1Na1b2DsoKy57EUpscTNtvHOJZfGG6w7idVeP2LqR3c9gu))  
+2. v4.1.5及以上的版本（未发布）：若用户未插入耳机，开启耳返失败，需要插入耳机后，重新开启耳返  
 
 ## 1. 耳返关联接口  
 [setEnableAudioPreview](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioPreview(boolean))
-> 注：SDK未监控耳机插拔状态，未将耳返和耳机插拔做任何关联，用户可以根据自己的实际需求处理 
+> 注：  
+1.[v4.1.4](https://github.com/ksvc/KSYStreamer_Android/releases/tag/4.1.4)及之前的版本（对应Android融合库版本[2.2.6](https://github.com/ksvc/KSYLive_Android/releases/tag/v2.2.6.1)）: SDK未监控耳机插拔状态，未将耳返和耳机插拔做任何关联，用户可以根据自己的实际需求处理   
+2.v4.1.5及以上的版本（未发布）：SDK内部监控了普通耳机和蓝牙耳机(包括蓝牙设置)的插拔状态，只有耳机插入时，该接口设置才能生效，否则接口设置无效
 
 ### 1.1 开启耳返  
 ```` java
 mStreamer.setEnableAudioPreview(true);
+````
+v4.1.5及以上的版本（未发布），在调用完该接口后，需要通过[isAudioPreviewing](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#isAudioPreviewing()) 来获取当前耳返状态，同步UI状态，参考代码如下：
+```` java
+    private void onAudioPreviewChecked(boolean isChecked) {
+        if(isChecked != mStreamer.isAudioPreviewing()) {
+            // 若没有插入耳机，该接口会设置失败，因此设置完毕后需要判断一下，进行状态复归
+            mStreamer.setEnableAudioPreview(isChecked);
+            if (isChecked != mStreamer.isAudioPreviewing()) {
+                Toast.makeText(this, "设置耳返失败，您需要插入耳机", Toast.LENGTH_SHORT).show();
+                mAudioPreviewCheckBox.setChecked(mStreamer.isAudioPreviewing());
+            }
+        }
+    }
 ````
 ### 1.2 关闭耳返 
 ```` java
