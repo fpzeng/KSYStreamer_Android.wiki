@@ -10,8 +10,13 @@
 > 如果您的设备不在表中，您可以联系并告知我们，和我们一起丰富白名单内容
 
 ## 技术方案  
+
 <img src="https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/whilelistpackage.png" width = "467.5" height = "206" alt="图片名称" align=center />
+
 ### 请求规则  
+
 <img src="https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/whilelistsequence.png" width = "553" height = "428" alt="图片名称" align=center />  
+
 ### 请求返回的设备信息  
+
 <img src="https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/whilelistmodel.png" width = "480.5" height = "102" alt="图片名称" align=center />  
