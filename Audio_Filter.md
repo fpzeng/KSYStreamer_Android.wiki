@@ -22,15 +22,14 @@ AudioReverbFilter reverbFilter = new AudioReverbFilter(); 
 reverbFilter.setReverbLevel(AudioReverbFilter.AUDIO_REVERB_LEVEL_1);
 mStreamer.getAudioFilterMgt().setFilter(reverbFilter); 
 ```
-v4.0混响效果，值越大，混响效果越明显
+混响预设效果：
 
-|        常量名    	 |       value      |
+|        常量名    	 |       说明      |
 |:------------------:|:---------------:|
-|[AUDIO_REVERB_LEVEL_1](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_1)|1|
-|[AUDIO_REVERB_LEVEL_2](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_3)|2|
-|[AUDIO_REVERB_LEVEL_3](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_3)|3|
-|[AUDIO_REVERB_LEVEL_4](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_4)|4|
-|[AUDIO_REVERB_LEVEL_5](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_5)|5|
+|[AUDIO_REVERB_LEVEL_1](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_1)|录音棚|
+|[AUDIO_REVERB_LEVEL_2](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_3)| KTV |
+|[AUDIO_REVERB_LEVEL_3](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_3)|小舞台|
+|[AUDIO_REVERB_LEVEL_4](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_4)|演唱会|
 
 ## 1.2 自定义音频滤镜
 SDK提供基类 [AudioFilterBase](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterBase.html) 供开发者自定义音频滤镜  
