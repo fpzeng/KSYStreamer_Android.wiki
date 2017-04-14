@@ -1,7 +1,7 @@
 = 自定义Camera参数
 
 金山云推流SDK提供了可供开发者自定义Camera参数的能力，方便开发者的进阶需求。 +
-开发者可以使用该功能实现诸如：手动对焦、zoom、防闪烁等Android Camera系统API所提供的功能。
+开发者可以使用该功能实现诸如：手动对焦、zoom、曝光补偿、防闪烁等Android Camera系统API所提供的功能。
 
 .实现方式:
 . 使用mStreamer.getCameraCapture().getCameraParameters()获取当前Camera的Camera.Parameters;
