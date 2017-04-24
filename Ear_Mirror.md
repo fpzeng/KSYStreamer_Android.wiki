@@ -39,6 +39,10 @@ Android系统下，耳返延迟一般都比较大，基本都在200ms以上，�
 2. 开启低延迟特性后，耳返延迟会受到实现在java层的音频filter的影响，也就是说，插入一个不是SDK内部实现的音频filter时，会增加耳返的延迟，这个增加值大概在20-60ms.  
 后续SDK内部会集成更加丰富的音频filter，因此有低延迟需求的开发者，需要尽量避免使用外部filter.
 
+3. 开启低延迟特性后，如果app切到后台，某些机型如nexus5, 小米note2，可能会出现bgm卡顿的情况，
+这个是由于App切到后台，系统降频、降低App优先级引起的，开发者可以在切后台时暂时禁用低延迟特性，
+App切会前台后再开启；或者App切到后台时，开启foreground service来规避改问题。
+
 ## 使用说明
 
 * 开启和关闭耳返：[setEnableAudioPreview(boolean)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioPreview(boolean))
