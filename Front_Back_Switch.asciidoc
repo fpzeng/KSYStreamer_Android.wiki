@@ -6,7 +6,9 @@
 上述场景中，切后台的时间并不会很长，如果使用停止推流，返回后重新推流的方式并不合适，
 因此SDK中提供了切后台也不会断流的处理方法。
 
-* 因为系统限制，APP切到后台之后，无法继续传递采集的Camera数据，没有必要继续Camera的数据采集，
+== v4.2.0之前版本的处理
+
+* APP切到后台之后，无法继续传递采集的Camera数据，没有必要继续Camera的数据采集，
 可以在onPause回调中停止Camera采集；
 * 切后台之后，调用KSYStreamer的onPause接口，返回推流应用时调用KSYStreamer的onResume接口，
 在这段时间内播放端会保留切后台前的最后一帧画面，声音正常播放；
@@ -50,6 +52,6 @@ public class CameraActivity extends Activity {
 }
 ----
 
-
+== v4.2.0版本的处理
 
 
