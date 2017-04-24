@@ -44,7 +44,7 @@ Android系统下，耳返延迟一般都比较大，基本都在200ms以上，�
 * 开启和关闭耳返：[setEnableAudioPreview(boolean)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioPreview(boolean))
   * v4.1.5及之前版本需要开发者自行判断是否已插入耳机，需要在耳机插入后再开启，并在耳机拔出后关闭，否则会出现[自激](http://baike.baidu.com/link?url=opbdA9Z71NDJp3qGV5ABmMr7yfL8jD-L_ql8AfO8TfNQXqiZB8woF6xZxNClY1Na1b2DsoKy57EUpscTNtvHOJZfGG6w7idVeP2LqR3c9gu)；
   * v4.2.0及以上版本，SDK内部做了处理，开启耳返后，耳返只会在插入耳机后生效，拔出耳机后SDK会自行停止，直到下次插入耳机；
-* 开启和关闭音频低延迟特性：[setEnableAudioLowDelay(boolean)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioLowDelay(boolean))
+* 开启和关闭音频低延迟特性(默认关闭)：[setEnableAudioLowDelay(boolean)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioLowDelay(boolean))
 
 ## 耳返和背景音乐的关系
 
