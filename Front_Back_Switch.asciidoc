@@ -52,6 +52,63 @@ public class CameraActivity extends Activity {
 }
 ----
 
-== v4.2.0版本的处理
+== v4.2.0版本开启后台正常推流功能
+
+从v4.2.0开始，SDK支持切后台继续采集Camera数据并正常推流的特性，另外也保留了v4.1.1以来的特性，开发者可以继续采用4.1.1以来的处理方式。
+
+如果需要支持app切后台后依然能够进行正常的Camera数据推流，可以参考以下的处理方式：
+
+. 禁用切后台时重复最后一帧的功能
++
+[source, java]
+----
+mStreamer.setEnableRepeatLastFrame(false);
+----
++
+. 在onPause中将SDK设置为离屏推流模式
++
+[source, java]
+----
+mStreamer.setOffscreenPreview(mStreamer.getPreviewWidth(), mStreamer.getPreviewHeight());
+----
++
+. 在onResume中重新设置预览View
++
+[source, java]
+----
+mStreamer.setDisplayPreview(mCameraPreviewView);
+----
+
+.后台正常推流的代码示例
+[source, java]
+----
+public class CameraActivity extends Activity {
+    // ...
+
+        // 禁用切后台时重复最后一帧的功能
+        mStreamer.setEnableRepeatLastFrame(false);
+
+    // ...
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // 回到前台时，重新设置预览view
+        mStreamer.setDisplayPreview(mCameraPreviewView);
+        // 调用KSYStreamer的onResume接口
+        mStreamer.onResume();
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        // 调用KSYStreamer的onPause接口
+        mStreamer.onPause();
+        // 切后台时，将SDK设置为离屏推流模式，继续采集camera数据
+        mStreamer.setOffscreenPreview(mStreamer.getPreviewWidth(), mStreamer.getPreviewHeight());
+    }
+}
+----
+
 
 
