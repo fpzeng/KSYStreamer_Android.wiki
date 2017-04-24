@@ -54,7 +54,7 @@ v4.2.0及以后版本：
 
 耳返只与mic采集模块关联，开启耳返不会对将背景音乐mute，是否开启混音不影响耳返能否听到背景音乐。
 
-[setEnableAudioMix(boolean)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioMix(boolean))  
+开启和关闭混音功能：[setEnableAudioMix(boolean)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioMix(boolean))  
 
 ### 开启背景音乐的混音  
 
