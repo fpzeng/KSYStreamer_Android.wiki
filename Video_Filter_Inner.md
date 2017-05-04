@@ -34,17 +34,17 @@ mStreamer.getImgTexFilterMgt().setFilter(mStreamer.getGLRender(),
 
 v4.x支持的美颜类型
 
-|        常量名       |       名称      |  效果描述  | 美颜效果（三星s6）| 资源依赖 |
+| 常量名(KSY_FILTER_*) |       名称      |  效果描述  | 美颜效果（三星s6）| 资源依赖 |
 |:------------------:|:--------------:|:---------:|:--------------:|:-------:|
-|KSY_FILTER_BEAUTY_DISABLE|禁用美颜| 无 |[no_beauty](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/no_beauty.png)| 无 |
-|KSY_FILTER_BEAUTY_DENOISE|自然|美白（中）<br>磨皮（低）<br>红润（低）|[denoise](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/denois.png)| 无 |
-|KSY_FILTER_BEAUTY_SKINWHITEN|白肤|美白（强）<br>磨皮（中）<br>红润（低）|[skin_whiten](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/skin_whiten.png)| 无 |
-|KSY_FILTER_BEAUTY_SOFT|嫩肤|美白（中）<br>磨皮（中）<br>红润（强）|[beauty_soft](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/beauty_soft.png)| 无 |
-|KSY_FILTER_BEAUTY_SOFT_SHARPEN|简单|美白（中）<br>磨皮（低）<br>红润（低）|[sharpen](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_sharpen.png)| 无 |
-|KSY_FILTER_BEAUTY_SOFT_EXT|轻度嫩肤|美白（中）<br>磨皮（中）<br>红润（中）|[soft_ext](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_ext.png)| 无 |
-|KSY_FILTER_BEAUTY_ILLUSION|柔肤|美白（中）<br>磨皮（中）<br>红润（低）|[illusion](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/illusion.png)| 无 |
-|KSY_FILTER_BEAUTY_PRO|粉嫩|美白（中）<br>磨皮（强）<br>红润（中）|| 0_pink.png <br> 0_ruddy2.png |
-|KSY_FILTER_BEAUTY_SMOOTH|白皙|美白（中）<br>磨皮（强）<br>红润（低）|[smooth](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/smooth.png)| 3_sweety.png |
+|BEAUTY_DISABLE|禁用美颜| 无 |[no_beauty](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/no_beauty.png)| 无 |
+|BEAUTY_DENOISE|自然|美白（中）<br>磨皮（低）<br>红润（低）|[denoise](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/denois.png)| 无 |
+|BEAUTY_SKINWHITEN|白肤|美白（强）<br>磨皮（中）<br>红润（低）|[skin_whiten](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/skin_whiten.png)| 无 |
+|BEAUTY_SOFT|嫩肤|美白（中）<br>磨皮（中）<br>红润（强）|[beauty_soft](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/beauty_soft.png)| 无 |
+|BEAUTY_SOFT_SHARPEN|简单|美白（中）<br>磨皮（低）<br>红润（低）|[sharpen](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_sharpen.png)| 无 |
+|BEAUTY_SOFT_EXT|轻度嫩肤|美白（中）<br>磨皮（中）<br>红润（中）|[soft_ext](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_ext.png)| 无 |
+|BEAUTY_ILLUSION|柔肤|美白（中）<br>磨皮（中）<br>红润（低）|[illusion](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/illusion.png)| 无 |
+|BEAUTY_PRO|粉嫩|美白（中）<br>磨皮（强）<br>红润（中）|| 0_pink.png <br> 0_ruddy2.png |
+|BEAUTY_SMOOTH|白皙|美白（中）<br>磨皮（强）<br>红润（低）|[smooth](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/smooth.png)| 3_sweety.png |
 
 >不同美颜，算法复杂度不同，性能消耗不同，以上算法复杂度依此增加 
 
