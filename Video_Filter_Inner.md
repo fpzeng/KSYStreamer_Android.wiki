@@ -14,8 +14,8 @@ v4.x代表版本号为4.x.x的推流SDK
 
 ***
 
-# 1. v4.x内置美颜使用说明  
-## 1.1 硬编和软编模式下gpu美颜设置  
+# v4.x内置美颜使用说明  
+## 硬编和软编模式下gpu美颜设置  
 
 **使用内置美颜时，需要将demo assets目录下的资源copy到你的目标工程的assets目录下，否则部分滤镜功能会受限。**
 
@@ -104,13 +104,25 @@ if (filter.isRuddyRatioSupported()) {
 
 > 注：美颜的设置在推流过程中可动态生效  
 
+### 特效滤镜
 
+特效滤镜需要使用demo中assets目录下的资源文件，使用方法如下：
 
-## 1.2 软编兼容模式下（ENCODE_METHOD_SOFTWARE_COMPAT同v3.x的软编模式）cpu美颜设置  
+````java
+// 创建风格滤镜
+ImgBeautySpecialEffectsFilter effectsFilter = new ImgBeautySpecialEffectsFilter(
+    mStreamer.getGLRender(), 
+    CameraActivity.this, 
+    ImgBeautySpecialEffectsFilter.KSY_SPECIAL_EFFECT_BLUE);
+// 设置风格滤镜
+mStreamer.getImgTexFilterMgt().setFilter(effectsFilter);
+````
+
+## 软编兼容模式下（ENCODE_METHOD_SOFTWARE_COMPAT同v3.x的软编模式）cpu美颜设置  
 该模式下只支持简单磨皮的美颜效果  
 可通过调用接口KSYStreamer的接口[setEnableImgBufBeauty](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableImgBufBeauty(boolean))开启
 
-## 1.3 美颜滤镜出错时的处理
+## 美颜滤镜出错时的处理
 
 某些美颜滤镜可能无法运行在一些机型上，此时SDK提供了错误回调，开发者可以在回调中进行相应处理。
 
@@ -127,7 +139,7 @@ mStreamer.getImgTexFilterMgt().setOnErrorListener(new ImgTexFilterBase.OnErrorLi
 });
 ````
 
-## 1.4 与iOS SDK美颜名称的对应关系
+## 与iOS SDK美颜名称的对应关系
 
 |Android|iOS|
 |:------------------:|:---------------:|
@@ -137,9 +149,9 @@ mStreamer.getImgTexFilterMgt().setOnErrorListener(new ImgTexFilterBase.OnErrorLi
 | KSY_FILTER_BEAUTY_SMOOTH | KSYBeautifyFaceFilter |
 | KSY_FILTER_BEAUTY_PRO | KSYBeautifyProFilter |
 
-# 2. v3.x内置美颜设置方式
+# v3.x内置美颜设置方式
 
-## 2.1 硬编模式下美颜设置  
+## 硬编模式下美颜设置  
 v3.x的内置gpu美颜只在硬编模式下有效  
 调用KSYStreamer类的setBeautyFilter方法即可  
 
@@ -163,7 +175,7 @@ v3.x支持以下五种gpu内置美颜
 |FILTER_BEAUTY_ILLUSION|柔肤|
 |FILTER_BEAUTY_SHAPER|简单，3.3.3以上版本支持|
 
-## 2.2 软编模式下cpu美颜设置
+## 软编模式下cpu美颜设置
 v3.x软编暂时只支持RecorderConstants.FILTER_BEAUTY_DENOISE(简单磨皮) 
 
 参考代码如下：
