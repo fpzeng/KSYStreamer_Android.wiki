@@ -50,7 +50,8 @@ v4.x支持的美颜类型
 
 
 **方式二：** 创建内置美颜实例，并将实例调用接口[setFilter(ImgTexFilter filter)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.filter.imgtex.ImgTexFilter))完成。  
-通过此种方法，可以同时时多个美颜生效，设置方法同自定义美颜的设置方法[自定义美颜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter)
+通过此种方法，可以同时时多个美颜生效，设置方法同自定义美颜的设置方法[自定义美颜](https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Filter)。
+> 注意：使用该方式时，如果要设置回之前的filter，必须重新new出相应的filter对象，而不能复用之前的对象。
 
 参考代码如下：
 ````java
