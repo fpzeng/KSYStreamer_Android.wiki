@@ -1,30 +1,78 @@
-关于混音功能，主要是针对主播端插上耳机后，背景音乐等无法通过麦克风返采，
-进而播放端无法听到的问题。
+> 注：  
+v3.x代表版本号为3.x.x的推流SDK  
+v4.x代表版本号为4.x.x的推流SDK
+
+# 混音
+
+混音功能，主要是针对主播端插上耳机后，背景音乐等无法通过麦克风返采，进而播放端无法听到的问题。
 
 SDK提供混音功能，当前提供以下几种声原混合：
 * Mic录制声音
 * 播放中的背景音乐
-* 画中画声音（当前仅v3.x，v4.0.0暂时不支持，v4.1.0会支持）
+* 画中画声音
 
-开发者只需要开启背景音乐，画中画，SDK内部会完成混音  
-混音效果可在推流过程中动态生效  
-混音在开启耳返时在主播端生效  
-混音在播放端总是生效
+开启和关闭混音功能：[setEnableAudioMix(boolean)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableAudioMix(boolean))  
 
-> 注：  
-v3.x代表版本号为3.x.x的推流SDK  
-v4.x代表版本号为4.x.x的推流SDK 
+# 背景音乐
 
-# 1. 背景音乐
-v3.x 和 v4.x 对于背景音乐功能支持存在差异  
-
-## 1.1 v4.x 背景音乐设置说明  
+## v4.x 背景音乐设置说明  
 
 SDK内部负责创建和销毁背景音乐相关资源，开发者只需要调用[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[startBgm](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#startBgm(java.lang.String,%20boolean))和[stopBgm](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#stopBgm())开启和关闭背景音乐即可。
 
-接口说明  
+接口说明：  
 
-|        接口   	 |       说明      |
+### v4.2.0及之后版本：
+
+从v4.2.0版本开始，废弃了KSYBgmPlayer，背景音乐播放由功能更加强大的[KSYMediaPlayer](https://ksvc.github.io/KSYMediaPlayer_Android/docs/reference/com/ksyun/media/player/KSYMediaPlayer.html)来实现，
+相关常用接口如下：
+
+|       接口   	   |      说明      |
+|------------------|---------------|
+|mStreamer.getAudioPlayerCapture().setOnCompletionListener|设置播放完成回调|
+|mStreamer.getAudioPlayerCapture().setOnErrorListener|设置播放错误回调|
+|mStreamer.getAudioPlayerCapture().setVolume|设置BGM音量|
+|mStreamer.getAudioPlayerCapture().setMute|设置BGM静音模式|
+|mStreamer.getAudioPlayerCapture().getMediaPlayer().pause|暂停播放|
+|mStreamer.getAudioPlayerCapture().getMediaPlayer().start|恢复播放|
+|mStreamer.getAudioPlayerCapture().getMediaPlayer().seekTo|seek定位|
+|mStreamer.getAudioPlayerCapture().getMediaPlayer().getDuration|获取音频时长|
+|mStreamer.getAudioPlayerCapture().getMediaPlayer().getCurrentPosition|获取当前播放进度|
+
+参考代码：
+
+```java
+private void onBgmChecked(boolean isChecked) {
+    if (isChecked) {
+        mStreamer.getAudioPlayerCapture().setOnCompletionListener(
+                new IMediaPlayer.OnCompletionListener() {
+                    @Override
+                    public void onCompletion(IMediaPlayer iMediaPlayer) {
+                        Log.d(TAG, "End of the currently playing music");
+                    }
+                });
+        mStreamer.getAudioPlayerCapture().setOnErrorListener(
+                new IMediaPlayer.OnErrorListener() {
+                    @Override
+                    public boolean onError(IMediaPlayer iMediaPlayer, int what, int extra) {
+                        Log.e(TAG, "OnErrorListener, Error:" + what + ", extra:" + extra);
+                        return false;
+                    }
+                });
+        mStreamer.getAudioPlayerCapture().setVolume(0.4f);
+        mStreamer.getAudioPlayerCapture().setMute(false);
+        mStreamer.setEnableAudioMix(true);
+        mStreamer.startBgm(mBgmPath, true);
+    } else {
+        mStreamer.stopBgm();
+    }
+}
+```
+
+### v4.2.0之前版本：
+
+v4.2.0版本之前可以使用KSYBgmPlayer来控制背景音乐，相关接口如下：
+
+|       接口   	   |      说明      |
 |------------------|---------------|
 |KSYStreamer.getAudioPlayerCapture().getBgmPlayer()|获取背景音乐实例KSYBgmPlayer|
 |KSYStreamer.getAudioPlayerCapture().getBgmPlayer()<br> .setOnCompletionListener|设置音频播放结束状态回调|
@@ -69,7 +117,7 @@ SDK内部负责创建和销毁背景音乐相关资源，开发者只需要调�
 3. 不建议您持有KSYBgmPlayer的实例，想要访问接口使用KSYStreamer.getAudioPlayerCapture().getBgmPlayer()来代替  
 4. 在耳返时，您不再需要对KSYBgmPlayer进行静音处理，SDK内部会进行  
 
-## 1.2 v3.x 背景音乐设置说明
+## v3.x 背景音乐设置说明
 v3.x 中`com.ksy.recordlib.service.util.audio.KSYBgmPlayer`类实现了背景音乐的播放功能，
 结合KSYStreamer可以实现背景音乐的播放控制：
 
@@ -150,7 +198,3 @@ mStreamer.setBgmPlayer(mKsyBgmPlayer);
 mStreamer.startMixMusic("/sdcard/test.mp3", true);
 mStreamer.setHeadsetPlugged(true);
 ```
-
-# 2. 画中画  
-v4.0.0 暂时不支持画中画，v4.1.0 即将支持
-v3.x的画中画参考[画中画](https://github.com/ksvc/KSYStreamer_Android/wiki/pip)
