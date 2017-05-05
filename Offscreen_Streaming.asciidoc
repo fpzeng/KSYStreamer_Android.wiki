@@ -5,3 +5,5 @@
 == 使用方式
 
 将mStreamer.setDisplayPreview(mCameraPreviewView)调用改为mStreamer.setOffscreenPreview(w, h).
+
+NOTE: 预览View可见时，setDisplayPreview和setOffscreenPreview不能同时设置。
