@@ -54,9 +54,7 @@ public class CameraActivity extends Activity {
 }
 ----
 
-////
 * 整个推流过程中只推音频
 +
 不开启摄像头预览，整个推流过程中只推音频。 +
 此时需要在开始推流前开启纯音频模式，后续推流过程中如果再将AudioOnly模式改为false则不会生效。
-////
