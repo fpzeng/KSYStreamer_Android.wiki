@@ -77,6 +77,6 @@ getVideoEncoderMgt().getEncoder().startRepeatLastFrame();
 // ...
 
 // 恢复视频采集，停止重复发送最后一帧
-startCameraPreview();
 getVideoEncoderMgt().getEncoder().stopRepeatLastFrame();
+startCameraPreview();
 ----
