@@ -1,19 +1,19 @@
-== 纯音频推流
+= 纯音频推流
 
 v4.0之后添加了对纯音频推流的支持，接口为:
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioOnly(boolean)[setAudioOnly]
 
 目前可应用于如下场景：
 
-* 前后台切换
-+
+== 前后台切换
+
 直播App在推流过程中被切到后台（用户按下Home键等），此时会关闭Camera预览，并启用纯音频推流，
 App回到前台后再开启Camera预览，同时推音视频数据，整个过程中不会断流。 +
 该逻辑在v4.0.5-v4.1.0版本之间已封装在KSYStreamer的onPause和onResume调用中。 +
 另外如果考虑主播切后台后的隐私问题，可以在切后台时启用静音推流模式，回到前台时再恢复。 +
 **注意：v4.1.1（含）及之后版本已将该逻辑从KSYStreamer的onPause和onResume中移除，
 后台不断流由SDK内部重复发送最后一帧视频来实现。**
-+
+
 .前后台切换示例代码
 [source, java]
 ----
@@ -54,7 +54,29 @@ public class CameraActivity extends Activity {
 }
 ----
 
-* 整个推流过程中只推音频
-+
+== 整个推流过程中只推音频
+
 不开启摄像头预览，整个推流过程中只推音频。 +
 此时需要在开始推流前开启纯音频模式，后续推流过程中如果再将AudioOnly模式改为false则不会生效。
+
+== 推流过程中动态切换音视频模式
+
+推流开始时使用音视频推流模式，中间动态切换音频模式和音视频模式。
+
+此时，如果在不需要视频时开启纯音频推流，那么直播流中不会包含视频帧，
+在音频模式下进入的观众可能在直播恢复为音视频模式时也无法看到画面，
+建议在这种场景下，不需要视频时，关闭视频采集，然后重复发送最后一个视频帧，以规避这个问题。
+
+.推流过程中动态切换音视频模式
+[source, java]
+----
+// 停止视频采集，重复发送最后一帧视频
+stopCameraPreview();
+getVideoEncoderMgt().getEncoder().startRepeatLastFrame();
+
+// ...
+
+// 恢复视频采集，停止重复发送最后一帧
+startCameraPreview();
+getVideoEncoderMgt().getEncoder().stopRepeatLastFrame();
+----
