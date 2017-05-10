@@ -71,12 +71,12 @@ public class CameraActivity extends Activity {
 [source, java]
 ----
 // 停止视频采集，重复发送最后一帧视频
-stopCameraPreview();
-getVideoEncoderMgt().getEncoder().startRepeatLastFrame();
+mStreamer.stopCameraPreview();
+mStreamer.getVideoEncoderMgt().getEncoder().startRepeatLastFrame();
 
 // ...
 
 // 恢复视频采集，停止重复发送最后一帧
-getVideoEncoderMgt().getEncoder().stopRepeatLastFrame();
-startCameraPreview();
+mStreamer.getVideoEncoderMgt().getEncoder().stopRepeatLastFrame();
+mStreamer.startCameraPreview();
 ----
