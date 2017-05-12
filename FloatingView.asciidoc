@@ -6,7 +6,7 @@
 
 效果如下图所示：
 
-image:images/floating_view_normal.png[Normal,270,480,role="left"]
+image:images/floating_view_normal.png[Normal,270,270,role="left"]
 image:images/floating_view_float.png[Floating,270,480,role="left"]
 
 具体实现可以参看demo中的
