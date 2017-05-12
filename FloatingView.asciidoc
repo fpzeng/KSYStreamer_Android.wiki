@@ -4,8 +4,10 @@
 
 通过该特性，开发者可以实现从全屏推流界面切换到其他界面(Activity)后，预览视图可以以悬浮窗的形式继续存在的特性。
 
+效果如下图所示：
+
 image:images/floating_view_normal.png[Normal,270,480,role="left"]
-image:images/floating_view_floating.png[Floating,270,480,role="left"]
+image:images/floating_view_float.png[Floating,270,480,role="left"]
 
 具体实现可以参看demo中的
 https://github.com/ksvc/KSYStreamer_Android/blob/master/demo/src/com/ksyun/media/streamer/demo/FloatView.java[FloatView] 以及 https://github.com/ksvc/KSYStreamer_Android/blob/master/demo/src/com/ksyun/media/streamer/demo/FloatViewActivity.java[FloatViewActivity].
