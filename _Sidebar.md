@@ -21,6 +21,7 @@
 * [[前置摄像头镜像|https://github.com/ksvc/KSYStreamer_Android/wiki/front_camera_mirror]]  
 * [[原始视频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Video_Frame]]
 * [[截图|https://github.com/ksvc/KSYStreamer_Android/wiki/screenshot]]  
+* [[悬浮窗预览|https://github.com/ksvc/KSYStreamer_Android/wiki/FloatingView]]
 
 ### 音频
 * [[音频滤镜_美声|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
