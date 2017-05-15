@@ -52,7 +52,7 @@ public class CameraActivity extends Activity {
 }
 ----
 
-== v4.2.0版本开启后台正常推流功能
+== v4.2.0及之后版本开启后台正常推流功能
 
 从v4.2.0开始，SDK支持切后台继续采集Camera数据并正常推流的特性，另外也保留了v4.1.1以来的特性，开发者可以继续采用4.1.1以来的处理方式。
 
@@ -65,7 +65,7 @@ public class CameraActivity extends Activity {
 mStreamer.setEnableRepeatLastFrame(false);
 ----
 +
-. 在onPause中将SDK设置为离屏推流模式
+. 在onPause中将SDK设置为离屏推流模式（v4.2.2及以上版本不再需要）
 +
 [source, java]
 ----
