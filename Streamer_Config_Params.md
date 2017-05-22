@@ -71,7 +71,7 @@ SDK从v4.1.0开始支持265推流，可通过 [setVideoCodecId(int)](http://ksvc
 * AVConst.CODEC_ID_AVC 使用H264编码
 * AVConst.CODEC_ID_HEVC 使用H265编码
 
-该属性与软硬编设置是独立的，如果设置为硬编265模式，而机型不支持的话，会fallback到265软编模式。
+该属性与软硬编设置是独立的，如果设置为硬编264模式，而机型不支持的话，会fallback到264软编模式。
 
 ### 预览分辨率
 只有v4.x 版本才支持预览分辨率设置，设置方法有以下两种：
