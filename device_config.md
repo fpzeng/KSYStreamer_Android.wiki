@@ -37,3 +37,13 @@ public class DemoApplication extends Application {
 
 2.  [getDeviceInfo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/util/device/DeviceInfoTools.html#getDeviceInfo())  
 获取设置信息，若服务器请求未返回，请求失败，服务器白名单中没有设备，都会返回默认值，参考请求规则  
+
+
+## 2. 丰富白名单
+如果您的设备不在表中，您可以联系并告知我们，和我们一起丰富白名单内容。
+您需要提供如下信息用与录入白名单  
+* 手机品牌：例如小米、华为
+* 手机型号：需要Build.MODEL的准确值
+* 手机系统版本：需要Build.VERSION.RELEASE的准确值
+* 是否支持h264硬编：支持或者不支持   
+您可以直接下载[硬编白名单扩展表](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/KSYWhiteListExtended.xlsx)并填充您的信息提供给我们
