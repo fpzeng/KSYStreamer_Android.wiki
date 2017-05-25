@@ -36,6 +36,7 @@
 * [[边推边录和视频录制|https://github.com/ksvc/KSYStreamer_Android/wiki/file_pub]]
 * [[动态横竖屏|https://github.com/ksvc/KSYStreamer_Android/wiki/dynamic_rotate]]
 * [[悬浮窗]]
+* [[网络自适应]]
 
 ### 编码
 * [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]  
