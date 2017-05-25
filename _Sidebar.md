@@ -37,6 +37,8 @@
 * [[动态横竖屏|https://github.com/ksvc/KSYStreamer_Android/wiki/dynamic_rotate]]
 * [[悬浮窗]]
 * [[网络自适应|https://github.com/ksvc/KSYStreamer_Android/wiki/network_auto_adapt]]
+* [[立体声推流|https://github.com/ksvc/KSYStreamer_Android/wiki/stereo_audio]]
+* [[音频升降调|https://github.com/ksvc/KSYStreamer_Android/wiki/tone_adjust]]
 
 ### 编码
 * [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]  
