@@ -1,11 +1,8 @@
 对于Camera，SDK提供触摸对焦和变焦功能  
 当然设备需要支持`FLASH_MODE_AUTO`和`KEY_ZOOM_SUPPORTED`  
-v4.x支持触摸对焦和变焦，v3.x仅支持触摸对焦功能
-> 注：  
-v3.x代表版本号为3.x.x的推流SDK  
-v4.x代表版本号为4.x.x的推流SDK
 
-# 1. v4.0 说明
+
+# 1. 说明
 提供以下三个类来使用对焦和变焦功能：  
 [CameraTouchHelper](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)：处理Camera的glsurfaceView的touch事件，提供对焦及变焦的支持  
 [ICameraHintView](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/ICameraHintView.html)：显示变焦比例及焦点范围的view的接口类，您可以实现该接口类，自定义变焦显示view，也可以使用下面的类  
@@ -39,18 +36,3 @@ cameraTouchHelper.setEnableTouchFocus(true);
 ````
 > 注：CameraTouchHelper中还提供了其它接口用于控制对焦和变焦的参数，接口详细说明参考[API接口速查](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)
 
-# 2. v3.x 说明
-
-v3.x仅支持触摸对焦功能  
-
-## 2.1 触摸对焦功能
-
-1 需要继承com.ksy.recordlib.service.view.CameraGLSurfaceView为父类的子对象为预览的View  
-2 调用KSYStreamer的接口setDisplayPreview接口参数为1中的子类型对象  
-3 调用builder的setManualFocus接口设置开启触摸对焦功能  
-
-参考代码如下：
-```` java
-builder.setManualFocus(true); 
-mStreamer.setDisplayPreview(mCameraGLSurfaceView);
-````
