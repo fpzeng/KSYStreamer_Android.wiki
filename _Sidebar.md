@@ -60,4 +60,4 @@
 # [[API接口速查|http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html]]
 # [[v4.0迁移指南|https://github.com/ksvc/KSYStreamer_Android/wiki/SDK_v3.x_to_v4.x_migration_introduction]]
 * [[详细迁移说明|https://github.com/ksvc/KSYStreamer_Android/wiki/Trasform_Info]]
-# [[v3.x版本文档]]
+# [[v3.x版本文档|https://github.com/ksvc/KSYStreamer_Android/wiki/v3.x_document]]
