@@ -2,7 +2,7 @@
 
 ***
 
-# 1. 自定义滤镜方式
+# 自定义滤镜方式
 v4.x硬编和软编均支持自定义GPU滤镜，为开发者提供基类[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)自定义视频滤镜  
 滤镜会在预览和推流端都生效   
 具体步骤如下：  
