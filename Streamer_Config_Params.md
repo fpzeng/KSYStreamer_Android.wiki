@@ -229,7 +229,7 @@ builder.setIFrameIntervalSec(3);
 #### 音频声道数
 只有v4.x支持设置音频ChannelNumber，可选值为1（单声道）或2（双声道），默认是1.  
 参见: [setAudioChannels(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioChannels(int))  
-建议在开启背景音乐推流时设置为双声道。
+建议在开启背景音乐推流时设置为双声道(立体声)。
 
 #### 音频编码profile设置
 从v4.1.4开始，SDK支持配置AAC编码的profile，参见接口[setAudioEncodeProfile](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioEncodeProfile(int))  
