@@ -1,7 +1,7 @@
 SDK本身不会自动重连。在连接失败或连接中断时，可以在收到对应的错误回调时进行重连。  
 重连的策略可以自定义。
 
-# v4.x 重连 
+# 重连 
 发生编码错误或网络发送错误时，SDK内部会主动停止推流，错误类型包含如下：  
 KSY_STREAMER_ERROR_CONNECT_BREAKED  
 KSY_STREAMER_ERROR_DNS_PARSE_FAILED  
