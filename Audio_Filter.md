@@ -1,11 +1,7 @@
 SDK提供对原始的音频数据进行处理，来产生不同的音频滤镜   
 包含内置音频滤镜和自定义音频滤镜  
-自定义滤镜的方法v3.x和v4.x存在区别  
-> 注：  
-v3.x代表版本号为3.x.x的推流SDK  
-v4.x代表版本号为4.x.x的推流SDK
 
-# 1. v4.0 音频处理说明
+# 1. 音频处理说明
 
 ## 1.1 内置音频滤镜
 * v4.0 的音频滤镜在`com.ksyun.media.streamer.filter.audio`下面，参考[API接口速查](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)  
@@ -57,28 +53,3 @@ mStreamer.getAudioFilterMgt().setFilter(filters); 
 ````
 > 注：AudioFilterMgt接口说明参考[API接口速查]([AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html))  
 所有音频滤镜的设置在推流过程中设置均可生效
-v4.0.0 版本暂时不支持音频升降调功能，v4.0.1 将会实装该功能，v3.x支持该功能
-
-# 2. v3.x 音频处理说明  
-## 2.1 内置音频滤镜  
-v3.x提供了两种内置音频滤镜，美声和音频升降调，分别通过以下方法开启
-* 开启美声：KSYStreamer的接口setEnableReverb  
-* * 美声类型选择：KSYStreamer的接口setReverbLevel
-* 开启音频升降调：KSYStreamer的接口setEnableAudioEffect
-* * 音频升降调参数设置：KSYStreamer的接口setTempo,setPitch,setSpeed
-
-参考代码如下：
-```` java
-//开启音频升降调
-mStreamer.setEnableAudioEffect(true);
-mStreamer.setPitch(-0.318f);
-mStreamer.setSpeed(1 / 0.7f);
-mStreamer.setTempo(0.7f);
-
-//开启音频美声
-mStreamer.setEnableReverb(true);
-mStreamer.setReverbLevel(4);  //值范围1～5，值越大，混响效果越明显
-````
-
-## 2.2 自定义音频滤镜
-v3.x可以通过回调OnAudioRawData来处理原始的音频数据，增加音频滤镜，详细参考[自定义音频数据](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame)
