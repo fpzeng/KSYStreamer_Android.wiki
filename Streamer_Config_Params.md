@@ -34,7 +34,7 @@ SDK提供的初始化参数设置方式为：  KSYStreamer类的setXXX接口
 而且**在某些机型上可能会导致应用crash，不建议全部设置成硬编**，
 可以通过测试过的硬编白名单来设置。  
 如4.3以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
-* 软编兼容模式（同v3.x软编模式）：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
+* 软编兼容模式：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
 
 设置接口：[setEncodeMethod](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEncodeMethod(int))，该接口在推流过程中设置会抛异常IllegalStateException
 
@@ -111,7 +111,7 @@ setXXXKBitrate型接口的码率单位为**kbps**, setXXXBitrate型接口的码�
 
 #### 码率调整事件通知
 当码率调整时，会有相应的事件通知  
-v4.x 事件和v3.x事件通知存在一定的区别，详细参考[状态和错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener)
+详细参考[状态和错误回调](https://github.com/ksvc/KSYStreamer_Android/wiki/Info&Error_Listener)
 
 #### 视频码率推荐值
 
