@@ -37,6 +37,18 @@ public class DemoApplication extends Application {
 
 2.  [getDeviceInfo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/util/device/DeviceInfoTools.html#getDeviceInfo())  
 获取设置信息，若服务器请求未返回，请求失败，服务器白名单中没有设备，都会返回默认值，参考请求规则  
+```` java
+        DeviceInfo deviceInfo = DeviceInfoTools.getInstance().getDeviceInfo();
+        if (mDeviceInfo != null) {
+                if (mDeviceInfo.encode_h264 == DeviceInfo.ENCODE_HW_SUPPORT) {
+                    //支持硬编，建议使用硬编
+                    Toast.makeText(this, "该设备支持h264硬编，建议您使用硬编", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(this, "该设备可能不在硬编白名单中\n或者不支持硬编\n或者服务器还未返回" +
+                            "\n如果支持硬编，欢迎一起更新白名单", Toast.LENGTH_SHORT).show();
+                }
+        }
+```` 
 
 
 ## 2. 扩展白名单
