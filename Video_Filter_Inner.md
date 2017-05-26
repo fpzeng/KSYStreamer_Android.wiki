@@ -120,7 +120,7 @@ mStreamer.getImgTexFilterMgt().setFilter(effectsFilter);
 |KSY_SPECIAL_EFFECT_BLUE|蓝调|5_blue.png|
 |KSY_SPECIAL_EFFECT_NOSTALGIA|老照片|6_nostalgia.png|
 
-## 软编兼容模式下（ENCODE_METHOD_SOFTWARE_COMPAT同v3.x的软编模式）cpu美颜设置  
+## 软编兼容模式下cpu美颜设置  
 该模式下只支持简单磨皮的美颜效果  
 可通过调用接口KSYStreamer的接口[setEnableImgBufBeauty](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEnableImgBufBeauty(boolean))开启
 
