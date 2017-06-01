@@ -148,15 +148,13 @@ setXXXKBitrate型接口的码率单位为**kbps**, setXXXBitrate型接口的码�
 #### 音频码率
 * 设置接口：[setAudioKBitrate(int kbps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioKBitrate(int)) 或者 [setAudioBitrate(int bps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setAudioBitrate(int))
 
-当前硬编模式下采样率固定为44100, 码率推荐设置为48kbps
+在44100采样率下，不同aac profile及声道数下的推荐码率(kbps)参见下表：
 
-软编模式下采样率及码率推荐值可对应下表：
-
-|采样率|推荐码率|
-|:---:|:---:|
-|44100|32|
-|32000|24|
-|22050|16|
+|AAC profile|单声道|双声道|
+|:---------:|:---:|:---:|
+|PROFILE_AAC_LOW|48|96|
+|PROFILE_AAC_HE|32|64|
+|PROFILE_AAC_HE_V2|-|48|
 
 #### 音频声道数
 支持设置音频ChannelNumber，可选值为1（单声道）或2（双声道），默认是1.  
