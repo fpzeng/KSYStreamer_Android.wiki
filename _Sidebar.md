@@ -25,7 +25,7 @@
 * [[悬浮窗预览|https://github.com/ksvc/KSYStreamer_Android/wiki/FloatingView]]
 
 ### 音频
-* [[音频滤镜_美声|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
+* [[音频滤镜|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
 * [[混音_背景音乐|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer]]
 * [[音量调节|https://github.com/ksvc/KSYStreamer_Android/wiki/voice_volume]]
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
