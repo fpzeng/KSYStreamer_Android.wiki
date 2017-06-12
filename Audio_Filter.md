@@ -48,7 +48,7 @@ KSYAudioEffectFilter audioEffect = new KSYAudioEffectFilter(AUDIO_EFFECT_TYPE_FE
 mStreamer.getAudioFilterMgt().setFilter(audioEffect); 
 ```
 ### 1.1.3 升降调音效设置方法
-1. 创建[KSYAudioEffectFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html)实例
+1. 创建[KSYAudioEffectFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html)实例，类型设置为AUDIO_EFFECT_TYPE_PITCH。
 2. 设置升降调 
    调用KSYAudioEffectFilter的setPitchLevel接口设置升级调的等级，目前支持的等级有:
 ```java
