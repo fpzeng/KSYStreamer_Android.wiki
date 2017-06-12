@@ -5,7 +5,8 @@ SDK提供对原始的音频数据进行处理，来产生不同的音频滤镜
 
 ## 1.1 内置音频滤镜
 * v4.0 的音频滤镜在`com.ksyun.media.streamer.filter.audio`下面，参考[API接口速查](http://ksvc.github.io/KSYStreamer_Android/docs/reference/packages.html)  
-* 4.2.3以前的版本仅提供[AudioReverbFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html)一种滤镜，该滤镜为音频提供混响效果。  
+* 4.2.3以前的版本仅提供[AudioReverbFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html)一种滤镜，该滤镜为音频提供混响效果
+
   4.2.3版本开始，支持变声和升降调两种滤镜:
     1. 变声，将主播声音变为搞怪的特效处理，能够增强互动时的趣味性；金山云SDK暂支持大叔、萝莉、庄重、机器人四种效果
     2. 升降调，主播唱歌时伴奏(背景音乐)的特效处理，即从低沉到高亢的一个过程，更适用于较专业的唱歌直播；金山云SDK支持-3至3从低沉到高亢的7个等级的调节，0为原始音效，具体等级可根据客户业务需求做自定义处理
