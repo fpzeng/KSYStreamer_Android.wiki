@@ -31,15 +31,7 @@ mStreamer.getAudioFilterMgt().setFilter(reverbFilter); 
 |[AUDIO_REVERB_LEVEL_4](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioReverbFilter.html#AUDIO_REVERB_LEVEL_4)|演唱会|
 
 ### 1.1.2  变声设置方法
-1. 创建[KSYAudioEffectFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html)实例  
-2. 调用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口`setFilter`将实例设置给SDK 
-
-参考代码：
-```java
-KSYAudioEffectFilter audioEffect = new KSYAudioEffectFilter(AUDIO_EFFECT_TYPE_FEMALE);
-mStreamer.getAudioFilterMgt().setFilter(audioEffect); 
-```
-目前支持的变声音效：
+1. 创建[KSYAudioEffectFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html)实例，目前支持的变声音效类型如下：
 
 |        常量名    	 |       说明      |
 |:------------------:|:---------------:|
@@ -48,17 +40,17 @@ mStreamer.getAudioFilterMgt().setFilter(audioEffect); 
 |[AUDIO_EFFECT_TYPE_HEROIC](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html#AUDIO_EFFECT_TYPE_HEROIC)|庄严|
 |[AUDIO_EFFECT_TYPE_ROBOT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html#AUDIO_EFFECT_TYPE_ROBOT)|机器人|
 
-### 1.1.3 升降调音效设置方法
-1. 创建[KSYAudioEffectFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html)实例
-2. 调用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口`setFilter`将实例设置给SDK
+2. 调用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口`setFilter`将实例设置给SDK 
 
 参考代码：
 ```java
-KSYAudioEffectFilter audioEffect = new KSYAudioEffectFilter(KSYAudioEffectFilter.AUDIO_EFFECT_TYPE_PITCH); 
-mStreamer.getBGMAudioFilterMgt().setFilter(audioEffect); 
+KSYAudioEffectFilter audioEffect = new KSYAudioEffectFilter(AUDIO_EFFECT_TYPE_FEMALE);
+mStreamer.getAudioFilterMgt().setFilter(audioEffect); 
 ```
-
-变调等级:
+### 1.1.3 升降调音效设置方法
+1. 创建[KSYAudioEffectFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html)实例
+2. 设置升降调 
+   调用KSYAudioEffectFilter的setPitchLevel接口设置升级调的等级，目前支持的等级有:
 ```java
     /*
       pitch level from -3 to 3
@@ -70,6 +62,14 @@ mStreamer.getBGMAudioFilterMgt().setFilter(audioEffect); 
     public static int AUDIO_PITCH_LEVEL_5 = 1;
     public static int AUDIO_PITCH_LEVEL_6 = 2;
     public static int AUDIO_PITCH_LEVEL_7 = 3;
+```
+3. 调用[AudioFilterMgt](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html)的接口`setFilter`将实例设置给SDK
+
+参考代码：
+```java
+KSYAudioEffectFilter audioEffect = new KSYAudioEffectFilter(KSYAudioEffectFilter.AUDIO_EFFECT_TYPE_PITCH); 
+audioEffect.setPitchLevel(KSYAudioEffectFilter.AUDIO_PITCH_LEVEL_3);
+mStreamer.getBGMAudioFilterMgt().setFilter(audioEffect); 
 ```
 
 ## 1.2 自定义音频滤镜
