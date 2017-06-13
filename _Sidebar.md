@@ -42,6 +42,8 @@
 ### 编码
 * [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]  
 * [[硬编白名单|https://github.com/ksvc/KSYStreamer_Android/wiki/device_config]]  
+* [[H.265编码|H265Encode]]
+
 
 ### 多样化
 * [[画中画|pip]]
