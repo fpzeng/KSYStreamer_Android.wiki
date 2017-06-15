@@ -12,7 +12,8 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 
 下图展示了SDK的pipeline设计结构图：
 
-image::http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/home.asciidoc[Pipeline结构图]
+image::http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/Home.asciidoc[Pipeline结构图]
+
 ////
 custom_mark
 digraph FlowChart{
