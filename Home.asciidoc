@@ -16,7 +16,7 @@ image::http://g.gravizo.com/source/svg/custom_mark?https://raw.githubusercontent
 
 ////
 custom_mark
-digraph FlowChart{
+digraph G {
     newrank = true;
     rankdir = LR;
     compound = true;
