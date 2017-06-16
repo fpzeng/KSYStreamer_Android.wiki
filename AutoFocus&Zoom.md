@@ -9,7 +9,10 @@
 CameraHintView：实现了ICameraHintView
 
 ## 1.1 触摸对焦功能  
-可以通过单指触摸预览区实现针对该区域的对焦和测光。  
+可以通过单指触摸预览区实现针对该区域的对焦和测光。
+
+> 注意：绝大部分手机是不支持前置摄像头的手动对焦的。
+
 使用方法：  
 1. 创建 [CameraTouchHelper](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)实例，并且为该实例设置[CameraCapture](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/CameraCapture.html)，主要用来获取和设置Camera的参数  
 2. 设置GLSurfaceView或TextureView的touch事件为[CameraTouchHelper](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)，此类拦截了GlSurfaceView的onTouch事件  
