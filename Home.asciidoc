@@ -83,7 +83,10 @@ SDK内部主要实现了音视频的采集、处理、预览、编码和推流�
 
 === 图像采集
 
-- http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/CameraCapture.html[CameraCapture]: 摄像头采集模块，封装了对手机Camera的相关操作，将采集到的图像输出为针对GPU的texture，或针对cpu的buffer数据。
+- http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/CameraCapture.html[CameraCapture]: 摄像头采集模块，封装了对手机Camera的相关操作，将采集到的图像输出为针对GPU的texture，和针对cpu的buffer数据。
+- http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/WaterMarkCapture.html[WaterMarkCapture]: 水印数据生成模块，生成logo图片以及时间戳的texture和buffer数据。
+- https://github.com/ksvc/KSYDiversityLive_Android/blob/master/KSYPipStreamerAndroid/app/src/main/java/com/ksyun/media/diversity/pipstreamer/capture/MediaPlayerCapture.java[MediaPlayerCapture]: 播放采集模块(目前在画中画中实现)，采集视频文件中的音视频数据，将视频内容输出为texture.
+- https://github.com/ksvc/KSYDiversityLive_Android/blob/master/KSYPipStreamerAndroid/app/src/main/java/com/ksyun/media/diversity/pipstreamer/capture/PictureCapture.java[PictureCapture]: 图片采集模块(目前在画中画中实现)，将图片文件输出为texture.
 
 == KSYStreamer类的组织方式
 
