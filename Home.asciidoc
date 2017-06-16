@@ -138,7 +138,17 @@ SDK内部实现的各种音频Filter.
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioMixer.html[AudioMixer]::
 混音处理类，可以支持最多8路音频的混合。
 
+=== 预览
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioPreview.html[AudioPreview]::
+音频预览(https://github.com/ksvc/KSYStreamer_Android/wiki/Ear_Mirror[耳返])的实现类，接收AudioBufFrame并将其播放出来。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexPreview.html[ImgTexPreview]::
+图像预览的实现类，接收ImgTexFrame并将其显示在设置的view上。SDK支持创建多个ImgTexPreview，可以据此实现多种美颜滤镜的同屏对比。
+
 === 编码
+
+编码模块负责将原始的音视频数据进行压缩，以适合网络传输或本地存储。
 
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/VideoEncoderMgt.html[VideoEncoderMgt], http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/AudioEncoderMgt.html[AudioEncoderMgt]::
 音视频编码管理类，封装了软硬编切换的相关逻辑。同时软编兼容模式下的CPU Filter的相关处理也封装在VideoEncoderMgt中。
@@ -154,6 +164,18 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/MediaCodecAudioEncoder.html[MediaCodecAudioEncoder]::
 音频硬编码的实现，支持AAC LC编码。
+
+=== 封装和发布
+
+这部分负责将编码后的音视频数据封装到一起，然后按照指定的协议、格式发送到网络或保存在本地。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/publisher/RtmpPublisher.html[RtmpPublisher]::
+RTMP推流实现类，将编码后的音视频数据封装后按照RTMP协议推送到网络服务端。
+该类实现了推流过程中的网络统计，并可以根据实时网络状况反馈推荐的推流码率，可据此结合编码模块实现推流过程中的网络自适应。
+同时支持添加自定义meta信息。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/publisher/FilePublisher.html[FilePublisher]::
+封装并存储视频文件到本地的实现类，支持mp4, flv格式。同时支持在文件头中加入自定义meta信息。
 
 == KSYStreamer类的组织方式
 
