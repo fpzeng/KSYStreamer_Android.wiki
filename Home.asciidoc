@@ -105,11 +105,16 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 === 图像处理
 
+如下仅列举了软编、硬编模式下基于GPU图像处理的相关模块，软编兼容模式因为应用场景较少，其基于CPU的图像处理模块封装在VideoEncoderMgt中，不再单独说明。
+
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html[ImgTexFilterMgt]::
 美颜滤镜的管理类，封装了美颜模块的动态替换操作。
 
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterBase.html[ImgTexFilterBase]::
 GPU Filter的基类，封装了SrcPin及SinkPin的相关操作，以及FBO的创建及复用逻辑。开发者如需自定义美颜滤镜，可以继承该基类来实现。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexScaleFilter.html[ImgTexScaleFilter]::
+该模块完成Camera所采集数据的crop、scale、rotate及颜色空间转换。
 
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/package-summary.html[ImgBeautyXXXFilter]::
 各种内置美颜滤镜的实现类。
@@ -118,6 +123,37 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 基于GPU实现的图像混合类。可以接受最多8路Texture输入，然后根据设定的渲染位置及大小，
 在MainIndex的数据到来时按照index从低到高的顺序依次将输入Texture渲染到下一级的FBO上。
 该类同时提供了scalingMode及mirror属性的设置。
+
+=== 音频处理
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html[AudioFilterMgt]::
+音频滤镜的管理类，封装了对音频滤镜的动态替换操作。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterBase.html[AudioFilterBase]::
+音频filter的基类，继承该类可以方便的link:https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter#12-%E8%87%AA%E5%AE%9A%E4%B9%89%E9%9F%B3%E9%A2%91%E6%BB%A4%E9%95%9C[自定义音频滤镜]。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/package-summary.html[(KSY)AudioXXXFilter]::
+SDK内部实现的各种音频Filter.
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioMixer.html[AudioMixer]::
+混音处理类，可以支持最多8路音频的混合。
+
+=== 编码
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/VideoEncoderMgt.html[VideoEncoderMgt], http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/AudioEncoderMgt.html[AudioEncoderMgt]::
+音视频编码管理类，封装了软硬编切换的相关逻辑。同时软编兼容模式下的CPU Filter的相关处理也封装在VideoEncoderMgt中。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/AVCodecVideoEncoder.html[AVCodecVideoEncoder]::
+视频软编的实现，支持264及265编码。使用264编码时，支持编码档次及场景模式的设置，以达到编码质量和功耗的平衡。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/AVCodecAudioEncoder.html[AVCodecAudioEncoder]::
+音频软编的实现，支持AAC LC/HE/HEv2编码。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/MediaCodecSurfaceEncoder.html[MediaCodecSurfaceEncoder]::
+视频硬编的实现，根据机型本身的能力，实现了对264和265编码的支持。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/MediaCodecAudioEncoder.html[MediaCodecAudioEncoder]::
+音频硬编码的实现，支持AAC LC编码。
 
 == KSYStreamer类的组织方式
 
