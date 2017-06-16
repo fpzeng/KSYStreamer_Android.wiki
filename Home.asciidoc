@@ -83,6 +83,7 @@ SDK内部主要实现了音视频的采集、处理、预览、编码和推流�
 
 === 图像采集
 
+[horizontal]
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/CameraCapture.html[CameraCapture]::
 摄像头采集模块，封装了对手机Camera的相关操作，将采集到的图像输出为针对GPU的ImgTexFrame，和针对cpu的ImgBufFrame。
 
@@ -97,6 +98,7 @@ https://github.com/ksvc/KSYDiversityLive_Android/blob/master/KSYPipStreamerAndro
 
 === 声音采集
 
+[horizontal]
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/AudioCapture.html[AudioCapture]::
 麦克风采集模块，包含普通的AudioRecord采集，针对低延迟音频的OpenSLES采集，以及不占用mic，仅输出静音数据的Dummy采集方式。
 
@@ -107,6 +109,7 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 如下仅列举了软编、硬编模式下基于GPU图像处理的相关模块，软编兼容模式因为应用场景较少，其基于CPU的图像处理模块封装在VideoEncoderMgt中，不再单独说明。
 
+[horizontal]
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html[ImgTexFilterMgt]::
 美颜滤镜的管理类，封装了美颜模块的动态替换操作。
 
@@ -126,6 +129,7 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 === 音频处理
 
+[horizontal]
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioFilterMgt.html[AudioFilterMgt]::
 音频滤镜的管理类，封装了对音频滤镜的动态替换操作。
 
@@ -140,6 +144,7 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 === 预览
 
+[horizontal]
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/AudioPreview.html[AudioPreview]::
 音频预览(https://github.com/ksvc/KSYStreamer_Android/wiki/Ear_Mirror[耳返])的实现类，接收AudioBufFrame并将其播放出来。
 
@@ -150,6 +155,7 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 编码模块负责将原始的音视频数据进行压缩，以适合网络传输或本地存储。
 
+[horizontal]
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/VideoEncoderMgt.html[VideoEncoderMgt], http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/encoder/AudioEncoderMgt.html[AudioEncoderMgt]::
 音视频编码管理类，封装了软硬编切换的相关逻辑。同时软编兼容模式下的CPU Filter的相关处理也封装在VideoEncoderMgt中。
 
@@ -169,6 +175,7 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 这部分负责将编码后的音视频数据封装到一起，然后按照指定的协议、格式发送到网络或保存在本地。
 
+[horizontal]
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/publisher/RtmpPublisher.html[RtmpPublisher]::
 RTMP推流实现类，将编码后的音视频数据封装后按照RTMP协议推送到网络服务端。
 该类实现了推流过程中的网络统计，并可以根据实时网络状况反馈推荐的推流码率，可据此结合编码模块实现推流过程中的网络自适应。
