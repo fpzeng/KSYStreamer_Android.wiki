@@ -10,12 +10,75 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 本文将简要介绍当前推流SDK各主要模块的功能，以及开放源码的推流聚合类KSYStreamer组织这些模块的方式，
 以方便开发者加强对SDK内部结构的理解，进而可以根据自己的需求使用各个模块组建自己的推流聚合类。
 
+== SDK的框架结构
+
+SDK设计为采用分模块Pipeline化的结构，支持模块间自由连接以及运行时的动态重连接。
+
 下图展示了SDK的pipeline设计结构图：
 
 .Pipeline设计结构图
 image::http://g.gravizo.com/source/svg/pipeline_digraph?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/Home.asciidoc[Pipeline结构图]
 
-== 各主要模块的介绍
+=== 使用Pin来连接各个模块
+
+在搭建推流Pipeline的时候，各个模块之间的连接使用 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/framework/SrcPin.html[SrcPin] 和 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/framework/SinkPin.html[SinkPin] 来完成。
+
+* 一个Module包含若干个Pin, Module之间的连接由Pin来实现
+* Pin包含SrcPin和SinkPin, 分别产生和消耗数据流
+* SrcPin及SinkPin均是泛型类，创建时需要指定数据格式，相同数据格式的Pin才可以连接，例如：
+** `SrcPin<ImgTexFrame> -> SinkPin<ImgTexFrame>`
+** `SrcPin<ImgBufFrame> -> SinkPin<ImgBufFrame>`
+** `SrcPin<AudioBufFrame> -> SinkPin<AudioBufFrame>`
+* 一个SrcPin可以连接多个SinkPin, 一个SinkPin只能跟一个SrcPin连接；
+* 所有连接或断开连接的操作均由SrcPin端操作；
+
+=== Pin的相关操作
+
+* 调用SrcPin的connect接口连接两个模块
++
+[source, java]
+----
+public void connect(SinkPin<T> sinkPin)
+----
+
+* 调用SrcPin的disconnect接口断开连接
++
+[source, java]
+----
+// 断开所有已连接的SinkPin, recursive为true时表示需要递归断开后面所有已连接的模块
+public void disconnect (boolean recursive)
+// 断开指定的某个已连接的SinkPin，recursive为true时表示需要递归断开后面所有已连接的模块
+public void disconnect (SinkPin<T> sinkPin, boolean recursive)
+----
++
+SrcPin调用disconnect后，SinkPin端可以收到onDisconnect事件
++
+[source, java]
+----
+// 源端已断开连接，recursive为true时需要release当前模块，并递归断开后面所有已连接的模块
+public abstract void onDisconnect (boolean recursive)
+----
++
+
+* 处理onFormatChanged
++
+该接口表示数据格式的改变，源端数据初始化完成及发生改变时均需要触发改事件，
+Sink端一般需要在该回调中进行一些初始化的工作。
++
+** 包含SrcPin的模块需要在合适的时机触发onFormatChanged;
+** 包含SinkPin的模块需要根据需要处理SrcPin触发的onFormatChanged事件；
+
+* 处理onFrameAvailable
+** 包含SrcPin的模块需要在新的一帧数据ready时触发onFrameAvailable;
+** 包含SinkPin的模块在onFrameAvailable中可以获取新的一帧数据；
+
+== 各主要模块介绍
+
+SDK内部主要实现了音视频的采集、处理、预览、编码和推流功能，下面将对应SDK中的类名进行说明。
+
+=== 图像采集
+
+- http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/CameraCapture.html[CameraCapture]: 摄像头采集模块，封装了对手机Camera的相关操作，将采集到的图像输出为针对GPU的texture，或针对cpu的buffer数据。
 
 == KSYStreamer类的组织方式
 
