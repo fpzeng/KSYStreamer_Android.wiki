@@ -186,6 +186,12 @@ http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streame
 
 == KSYStreamer类的组织方式
 
+KSYStreamer是SDK内部封装好的接口类，可以满足大多数直播、录制需求，
+下图将详细展示KSYStreamer接口类中是如何将上一节中的各个模块组织起来的，
+可以参看link:https://github.com/ksvc/KSYStreamer_Android/blob/master/src/KSYStreamer.java[KSYStreamer的源码]来阅读。
+
+
+
 ////
 pipeline_digraph
 digraph G {
