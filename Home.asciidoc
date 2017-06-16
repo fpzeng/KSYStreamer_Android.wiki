@@ -14,12 +14,17 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 
 SDK设计为采用分模块Pipeline化的结构，支持模块间自由连接以及运行时的动态重连接。
 
+=== Pipeline结构
+
 下图展示了SDK的pipeline设计结构图：
 
 .Pipeline设计结构图
 image::http://g.gravizo.com/source/svg/pipeline_digraph?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/Home.asciidoc[Pipeline结构图]
 
 === 使用Pin来连接各个模块
+
+[NOTE]
+该小节主要用来说明SDK内部各个模块之间连接方式以及数据流的传送机制，开发者如需要自定义推流kit类，或者开发自己的模块，需要特别关注该部分的说明。
 
 在搭建推流Pipeline的时候，各个模块之间的连接使用 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/framework/SrcPin.html[SrcPin] 和 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/framework/SinkPin.html[SinkPin] 来完成。
 
@@ -32,7 +37,7 @@ image::http://g.gravizo.com/source/svg/pipeline_digraph?https://raw.githubuserco
 * 一个SrcPin可以连接多个SinkPin, 一个SinkPin只能跟一个SrcPin连接；
 * 所有连接或断开连接的操作均由SrcPin端操作；
 
-=== Pin的相关操作
+==== Pin的相关操作
 
 * 调用SrcPin的connect接口连接两个模块
 +
