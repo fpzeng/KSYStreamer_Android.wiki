@@ -83,10 +83,41 @@ SDK内部主要实现了音视频的采集、处理、预览、编码和推流�
 
 === 图像采集
 
-- http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/CameraCapture.html[CameraCapture]: 摄像头采集模块，封装了对手机Camera的相关操作，将采集到的图像输出为针对GPU的texture，和针对cpu的buffer数据。
-- http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/WaterMarkCapture.html[WaterMarkCapture]: 水印数据生成模块，生成logo图片以及时间戳的texture和buffer数据。
-- https://github.com/ksvc/KSYDiversityLive_Android/blob/master/KSYPipStreamerAndroid/app/src/main/java/com/ksyun/media/diversity/pipstreamer/capture/MediaPlayerCapture.java[MediaPlayerCapture]: 播放采集模块(目前在画中画中实现)，采集视频文件中的音视频数据，将视频内容输出为texture.
-- https://github.com/ksvc/KSYDiversityLive_Android/blob/master/KSYPipStreamerAndroid/app/src/main/java/com/ksyun/media/diversity/pipstreamer/capture/PictureCapture.java[PictureCapture]: 图片采集模块(目前在画中画中实现)，将图片文件输出为texture.
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/CameraCapture.html[CameraCapture]::
+摄像头采集模块，封装了对手机Camera的相关操作，将采集到的图像输出为针对GPU的ImgTexFrame，和针对cpu的ImgBufFrame。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/WaterMarkCapture.html[WaterMarkCapture]::
+水印数据生成模块，生成logo图片以及时间戳的ImgTexFrame和ImgBufFrame数据。
+
+https://github.com/ksvc/KSYDiversityLive_Android/blob/master/KSYPipStreamerAndroid/app/src/main/java/com/ksyun/media/diversity/pipstreamer/capture/MediaPlayerCapture.java[MediaPlayerCapture]::
+播放采集模块(目前在画中画中实现)，采集视频文件中的音视频数据，将视频内容输出为ImgTexFrame.
+
+https://github.com/ksvc/KSYDiversityLive_Android/blob/master/KSYPipStreamerAndroid/app/src/main/java/com/ksyun/media/diversity/pipstreamer/capture/PictureCapture.java[PictureCapture]::
+图片采集模块(目前在画中画中实现)，将图片文件输出为ImgTexFrame.
+
+=== 声音采集
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/AudioCapture.html[AudioCapture]::
+麦克风采集模块，包含普通的AudioRecord采集，针对低延迟音频的OpenSLES采集，以及不占用mic，仅输出静音数据的Dummy采集方式。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/AudioPlayerCapture.html[AudioPlayerCapture]::
+背景音乐播放及采集模块。
+
+=== 图像处理
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html[ImgTexFilterMgt]::
+美颜滤镜的管理类，封装了美颜模块的动态替换操作。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterBase.html[ImgTexFilterBase]::
+GPU Filter的基类，封装了SrcPin及SinkPin的相关操作，以及FBO的创建及复用逻辑。开发者如需自定义美颜滤镜，可以继承该基类来实现。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/package-summary.html[ImgBeautyXXXFilter]::
+各种内置美颜滤镜的实现类。
+
+http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexMixer.html[ImgTexMixer]::
+基于GPU实现的图像混合类。可以接受最多8路Texture输入，然后根据设定的渲染位置及大小，
+在MainIndex的数据到来时按照index从低到高的顺序依次将输入Texture渲染到下一级的FBO上。
+该类同时提供了scalingMode及mirror属性的设置。
 
 == KSYStreamer类的组织方式
 
