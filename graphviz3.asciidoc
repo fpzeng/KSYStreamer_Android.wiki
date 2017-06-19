@@ -24,79 +24,71 @@ pipeline_digraph
 digraph G {
     rankdir = LR;
     compound = true;
-    fontname = "Ubuntu";
-    fontsize = 14;
-    node [fontname="Ubuntu", fontsize=12, shape="ellipse", color="deepskyblue", style="filled", fillcolor="skyblue"];
-    Camera; Mic; bgp; bgv; bgm; ExtraAudio;
-    node [fontname="Ubuntu", fontsize=12, shape="egg", color="deepskyblue", style="filled", fillcolor="skyblue"];
-    VPreview; APreview; Sender;
-    node [fontname="Ubuntu", fontsize=12, shape="record", color="deepskyblue", style="filled", fillcolor="skyblue"];
-    Camera [label="\nCamera\nCapture\n\n"];
+    fontname="PingFang SC";
+    fontsize=12;
+    node [shape=record, fontname="PingFang SC", fontsize=12]
+    edge [fontname="PingFang SC", fontsize=10]
+    CameraCapture [label="CameraCapture\n摄像头采集\n(采集分辨率)", shape="ellipse"];
+    WaterMarkCapture [label="WaterMarkCapture\nLogo/时间戳"shape="ellipse"];
+    ImgTexScaleFilter [label="ImgTexScaleFilter\n缩放/裁剪\n(预览分辨率)"];
     subgraph cluster_GpuFilter {
-        label="GPU Filter";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        GFilter1 [label="Filter1\n(Scaler)"];
-        GFilterN [label="FilterN\n(Beauty)"];
-        GFilter1 -> GFilterN [style="dashed"];
+        label="ImgTexFilterMgt\n(支持多级级联)";
+        GFilter1 [label="GpuFilter1"];
+        GFilterN [label="GpuFilterN"];
+        /*GFilter1 -> GFilterN [style="dashed"];*/
     }
-    Camera -> GFilter1 [lhead=cluster_GpuFilter];
-    bgp [label="Background\nPicture"];
-    bgv [label="Background\nVideo"];
-    VMixer [label="\nGraph\nMixer\n\n"];
-    VPreview [label="Video\nPreview"];
-    bgp -> VMixer [style=dashed];
-    bgv -> VMixer [style=dashed];
-    GFilterN -> VMixer [ltail=cluster_GpuFilter];
-    VMixer -> VPreview;
-    subgraph cluster_CpuFilter {
-        label="CPU Filter";
-        shape="Mrecord"
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        CFilter1 [label="Filter1\n(Scaler)"];
-        CFilterN [label="FilterN\n(Beauty)"];
-        CFilter1 -> CFilterN [style="dashed"];
+    subgraph cluster_ImgTexMixer {
+        label="图像混合"
+        ImgTexMixerPreview [label="ImgTexMixer\n(预览分辨率)"];
+        ImgTexMixerDummy [shape=none, label="", width=0, height=0, style=invis]
+        ImgTexMixerStreamer [label="ImgTexMixer\n(推流分辨率)"];
     }
-    Camera -> CFilter1 [lhead=cluster_CpuFilter, style=dashed];
-    subgraph cluster_VEnc {
-        label="Video Encoder";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        AVCodec
-        MediaCodec
-    }
-    VMixer -> MediaCodec [lhead=cluster_VEnc];
-    CFilterN -> AVCodec [ltail=cluster_CpuFilter,lhead=cluster_VEnc, style=dashed];
-    Mic [label="\nMic\nCapture\n\n"]
+    ImgTexPreview [label="ImgTexPreview\n图像预览", shape="egg"]
+    AudioCapture [label="AudioCapture\n麦克风采集\n"shape="ellipse"];
+    AudioPlayerCapture [label="AudioPlayerCapture\n音频播放采集"shape="ellipse"]
     subgraph cluster_AFilter {
-        label="Audio Filter";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        AFilter1 [label="Filter1\n(Effect)"];
-        AFilterN [label="FilterN\n(Resample)"];
-        AFilter1 -> AFilterN [style="dashed"];
+        label="AudioFilterMgt\n(支持多级级联)";
+        AFilter1 [label="AudioFilter1"];
+        AFilterN [label="AudioFilterN"];
+        /*AFilter1 -> AFilterN [style="dashed"];*/
     }
-    Mic -> AFilter1 [lhead=cluster_AFilter]
-    ExtraAudio [label="Extra Input\nAudio"];
-    bgm [label="Background\nMusic"];
-    APreview [label="Audio\nPreview"]
-    AMixer [label="\nAudio\nMixer\n\n"]
-    ExtraAudio -> AMixer [style=dashed]
-    bgm -> AMixer [style=dashed]
-    AFilterN -> APreview [style="dashed"]
-    AFilterN -> AMixer
-    subgraph cluster_AEnc {
-        label="Audio Encoder";
-        color="lightcyan2";
-        bgcolor="lightcyan";
-        AVCodecA [label="AVCodec"]
-        MediaCodecA [label="MediaCodec"]
+    AudioPreview [label="AudioPreview\n耳返", shape="egg"]
+    AudioResampleFilter [label="AudioResampleFilter\n采样率转换"];
+    AudioMixer [label="AudioMixer\n混音"];
+    subgraph cluster_VideoEncoderMgt {
+        label="\nVideoEncoderMgt";
+        AVCodecVideoEncoder [label="AVCodec\nVideoEncoder\n软编"];
+        VideoEncoderDummy [shape=none, label="", width=0, height=0, style=invis]
+        MediaCodecSurfaceEncoder [label="MediaCodec\nSurfaceEncoder\n硬编"];
     }
-    AMixer -> MediaCodecA [lhead=cluster_AEnc];
-    Sender [label="\nMuxer&&Sender\n\n"]
-    MediaCodec -> Sender [ltail=cluster_VEnc]
-    MediaCodecA -> Sender [ltail=cluster_AEnc]
+    subgraph cluster_AudioEncoderMgt {
+        label="\nAudioEncoderMgt";
+        AVCodecAudioEncoder [label="AVCodec\nAudioEncoder\n软编"];
+        AudioEncoderDummy [shape=none, label="", width=0, height=0, style=invis]
+        MediaCodecAudioEncoder [label="MediaCodec\nAudioEncoder\n硬编"];
+    }
+    subgraph cluster_Publisher {
+        label="\nPublisher";
+        RtmpPublisher [label="RtmpPublisher\n(Rtmp推流)", shape="egg"];
+        /*PublisherDummy [shape=none, label="", width=0, height=0, style=invis]*/
+        FilePublisher [label="FilePublisher\n(写本地文件)", shape="egg"];
+    }
+    CameraCapture -> ImgTexScaleFilter;
+    ImgTexScaleFilter -> GFilter1 [lhead=cluster_GpuFilter];
+    GFilterN -> ImgTexMixerDummy [ltail=cluster_GpuFilter, lhead=cluster_ImgTexMixer];
+    WaterMarkCapture -> ImgTexMixerDummy [lhead=cluster_ImgTexMixer];
+    ImgTexMixerPreview -> ImgTexPreview [ltail=cluster_ImgTexMixer];
+    ImgTexMixerStreamer -> VideoEncoderDummy [ltail=cluster_ImgTexMixer, lhead=cluster_VideoEncoderMgt];
+    CameraCapture -> VideoEncoderDummy [lhead=cluster_VideoEncoderMgt, style=dashed];
+    AudioCapture -> AFilter1 [lhead=cluster_AFilter];
+    AFilterN -> AudioPreview [ltail=cluster_AFilter];
+    AFilterN -> AudioResampleFilter [ltail=cluster_AFilter];
+    AudioResampleFilter -> AudioMixer;
+    AudioPlayerCapture -> AudioMixer;
+    AudioMixer -> AudioEncoderDummy [lhead=cluster_AudioEncoderMgt];
+    AudioEncoderDummy -> FilePublisher [ltail=cluster_AudioEncoderMgt, lhead=cluster_Publisher];
+    VideoEncoderDummy -> RtmpPublisher [ltail=cluster_VideoEncoderMgt, lhead=cluster_Publisher];
+    /*{rank=same; CameraCapture, AudioCapture};*/
 }
 pipeline_digraph
 ////
