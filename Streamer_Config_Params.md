@@ -102,6 +102,17 @@ SDK支持自动实时计算实际网络状况，并据此调整视频码率，�
 - 最低码率 minVideoKbps:
     - 码率自适应的调整下限，可根据需求设置
 
+#### 带宽估计模式
+
+从v4.2.3版本开始，SDK支持配置不同的带宽估计模式来实现网络自适应。
+
+配置接口：[setBwEstStrategy(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setBwEstStrategy(int))  
+可选值：  
+- RtmpPublisher.BW_EST_STRATEGY_NORMAL: 
+  - 默认模式，比较平稳，会在网络拥塞时稳步下调发送码率，网络状态良好时稳步升高发送码率.
+- RtmpPublisher.BW_EST_STRATEGY_NEGATIVE: 
+  - 流畅优先模式，会在网络拥塞时快速下调发送码率，网络状态良好时慢速升高发送码率(消极上调, 极速下调).
+
 #### 码率设置方式
 * 设置视频码率并关闭码率自适应：[setVideoKBitrate(int kbps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoKBitrate(int)) 或者 [setVideoBitrate(int bps)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int))
 * 设置视频三种码率并开启码率自适应：[setVideoKBitrate(int initVideoKbps, int maxVideoKbps, int minVideoKbps) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoKBitrate(int,%20int,%20int)) 或者 [setVideoBitrate(int initVideoBps, int maxVideoBps, int minVideoBps) ](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setVideoBitrate(int,%20int,%20int))
