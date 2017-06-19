@@ -340,9 +340,9 @@ digraph G {
     CameraCapture -> ImgTexScaleFilter;
     ImgTexScaleFilter -> GFilter1 [lhead=cluster_GpuFilter];
     GFilterN -> ImgTexMixerPreview [ltail=cluster_GpuFilter, lhead=cluster_ImgTexMixer];
-    WaterMarkCapture -> ImgTexMixerStreamer [lhead=cluster_ImgTexMixer];
-    ImgTexMixerPreview -> ImgTexPreview [ltail=cluster_ImgTexMixer];
-    ImgTexMixerStreamer -> MediaCodecSurfaceEncoder [ltail=cluster_ImgTexMixer, lhead=cluster_VideoEncoderMgt];
+    WaterMarkCapture -> ImgTexMixerPreview [lhead=cluster_ImgTexMixer];
+    ImgTexMixerPreview -> ImgTexPreview;
+    ImgTexMixerStreamer -> MediaCodecSurfaceEncoder [lhead=cluster_VideoEncoderMgt];
     CameraCapture -> AVCodecVideoEncoder [lhead=cluster_VideoEncoderMgt, style=dashed];
     AudioCapture -> AFilter1 [lhead=cluster_AFilter];
     AFilterN -> AudioPreview [ltail=cluster_AFilter];
