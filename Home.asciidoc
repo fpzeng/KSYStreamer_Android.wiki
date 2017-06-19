@@ -190,7 +190,7 @@ KSYStreamer是SDK内部封装好的接口类，可以满足大多数直播、录
 下图将详细展示KSYStreamer接口类中是如何将上一节中的各个模块组织起来的，
 可以参看link:https://github.com/ksvc/KSYStreamer_Android/blob/master/src/KSYStreamer.java[KSYStreamer的源码]来阅读。
 
-.KSYStreamer组织结构图
+.KSYStreamer组织结构图(新标签页中查看大图)
 image::http://g.gravizo.com/source/svg/ksystreamer_digraph?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/Home.asciidoc[KSYStreamer组织结构图]
 
 ////
