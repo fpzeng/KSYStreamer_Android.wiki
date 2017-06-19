@@ -13,7 +13,7 @@ KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件�
 下图展示了SDK的pipeline设计结构图：
 
 .Pipeline设计结构图
-image::http://g.gravizo.com/source/svg/pipeline_digraph?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz4.asciidoc[Pipeline结构图]
+image::http://g.gravizo.com/source/svg/pipeline_digraph?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/graphviz5.asciidoc[Pipeline结构图]
 
 == 各主要模块的介绍
 
@@ -40,7 +40,6 @@ digraph G {
     subgraph cluster_ImgTexMixer {
         label="图像混合"
         ImgTexMixerPreview [label="ImgTexMixer\n(预览分辨率)"];
-        ImgTexMixerDummy [shape=none, label="", width=0, height=0, style=invis]
         ImgTexMixerStreamer [label="ImgTexMixer\n(推流分辨率)"];
     }
     ImgTexPreview [label="ImgTexPreview\n图像预览", shape="egg"]
@@ -54,40 +53,37 @@ digraph G {
     }
     AudioPreview [label="AudioPreview\n耳返", shape="egg"]
     AudioResampleFilter [label="AudioResampleFilter\n采样率转换"];
-    AudioMixer [label="AudioMixer\n混音"];
+    AudioMixer [label="\nAudioMixer\n混音\n\n"];
     subgraph cluster_VideoEncoderMgt {
         label="\nVideoEncoderMgt";
         AVCodecVideoEncoder [label="AVCodec\nVideoEncoder\n软编"];
-        VideoEncoderDummy [shape=none, label="", width=0, height=0, style=invis]
         MediaCodecSurfaceEncoder [label="MediaCodec\nSurfaceEncoder\n硬编"];
     }
     subgraph cluster_AudioEncoderMgt {
         label="\nAudioEncoderMgt";
         AVCodecAudioEncoder [label="AVCodec\nAudioEncoder\n软编"];
-        AudioEncoderDummy [shape=none, label="", width=0, height=0, style=invis]
         MediaCodecAudioEncoder [label="MediaCodec\nAudioEncoder\n硬编"];
     }
     subgraph cluster_Publisher {
         label="\nPublisher";
         RtmpPublisher [label="RtmpPublisher\n(Rtmp推流)", shape="egg"];
-        /*PublisherDummy [shape=none, label="", width=0, height=0, style=invis]*/
         FilePublisher [label="FilePublisher\n(写本地文件)", shape="egg"];
     }
     CameraCapture -> ImgTexScaleFilter;
     ImgTexScaleFilter -> GFilter1 [lhead=cluster_GpuFilter];
-    GFilterN -> ImgTexMixerDummy [ltail=cluster_GpuFilter, lhead=cluster_ImgTexMixer];
-    WaterMarkCapture -> ImgTexMixerDummy [lhead=cluster_ImgTexMixer];
+    GFilterN -> ImgTexMixerPreview [ltail=cluster_GpuFilter, lhead=cluster_ImgTexMixer];
+    WaterMarkCapture -> ImgTexMixerStreamer [lhead=cluster_ImgTexMixer];
     ImgTexMixerPreview -> ImgTexPreview [ltail=cluster_ImgTexMixer];
-    ImgTexMixerStreamer -> VideoEncoderDummy [ltail=cluster_ImgTexMixer, lhead=cluster_VideoEncoderMgt];
-    CameraCapture -> VideoEncoderDummy [lhead=cluster_VideoEncoderMgt, style=dashed];
+    ImgTexMixerStreamer -> MediaCodecSurfaceEncoder [ltail=cluster_ImgTexMixer, lhead=cluster_VideoEncoderMgt];
+    CameraCapture -> AVCodecVideoEncoder [lhead=cluster_VideoEncoderMgt, style=dashed];
     AudioCapture -> AFilter1 [lhead=cluster_AFilter];
     AFilterN -> AudioPreview [ltail=cluster_AFilter];
     AFilterN -> AudioResampleFilter [ltail=cluster_AFilter];
     AudioResampleFilter -> AudioMixer;
     AudioPlayerCapture -> AudioMixer;
-    AudioMixer -> AudioEncoderDummy [lhead=cluster_AudioEncoderMgt];
-    AudioEncoderDummy -> FilePublisher [ltail=cluster_AudioEncoderMgt, lhead=cluster_Publisher];
-    VideoEncoderDummy -> RtmpPublisher [ltail=cluster_VideoEncoderMgt, lhead=cluster_Publisher];
+    AudioMixer -> AVCodecAudioEncoder [lhead=cluster_AudioEncoderMgt];
+    MediaCodecAudioEncoder -> FilePublisher [ltail=cluster_AudioEncoderMgt, lhead=cluster_Publisher];
+    MediaCodecSurfaceEncoder -> RtmpPublisher [ltail=cluster_VideoEncoderMgt, lhead=cluster_Publisher];
     /*{rank=same; CameraCapture, AudioCapture};*/
 }
 pipeline_digraph
