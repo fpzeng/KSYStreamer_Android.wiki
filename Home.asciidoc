@@ -314,7 +314,7 @@ digraph G {
         /*AFilter1 -> AFilterN [style="dashed"];*/
     }
     AudioPreview [label="AudioPreview\n耳返"]
-    AudioResampleFilter [label="AudioResampleFilter\n采样率转换"];
+    AudioResampleFilter [label="AudioResampleFilter\n音频重采样"];
     AudioMixer [label="\nAudioMixer\n混音\n\n"];
     subgraph cluster_VideoEncoderMgt {
         label="\nVideoEncoderMgt";
