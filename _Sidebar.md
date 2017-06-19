@@ -36,7 +36,7 @@
 * [[纯音频推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Streamer_Only]]
 * [[边推边录和视频录制|https://github.com/ksvc/KSYStreamer_Android/wiki/file_pub]]
 * [[动态横竖屏|https://github.com/ksvc/KSYStreamer_Android/wiki/dynamic_rotate]]
-* [[网络自适应|https://github.com/ksvc/KSYStreamer_Android/wiki/network_auto_adapt]]
+* [[网络自适应|https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params#%E8%A7%86%E9%A2%91%E7%A0%81%E7%8E%87%E5%8F%8A%E7%A0%81%E7%8E%87%E8%87%AA%E9%80%82%E5%BA%94]]
 * [[立体声推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params#%E9%9F%B3%E9%A2%91%E5%A3%B0%E9%81%93%E6%95%B0]]
 
 ### 编码
