@@ -191,7 +191,7 @@ KSYStreamer是SDK内部封装好的接口类，可以满足大多数直播、录
 可以参看link:https://github.com/ksvc/KSYStreamer_Android/blob/master/src/KSYStreamer.java[KSYStreamer的源码]来阅读。
 
 .KSYStreamer组织结构图
-image::http://g.gravizo.com/source/svg/KSYStreamer_digraph?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/Home.asciidoc[KSYStreamer组织结构图]
+image::http://g.gravizo.com/source/svg/ksystreamer_digraph?https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/Home.asciidoc[KSYStreamer组织结构图]
 
 ////
 pipeline_digraph
@@ -276,7 +276,7 @@ pipeline_digraph
 ////
 
 ////
-KSYStreamer_digraph
+ksystreamer_digraph
 digraph G {
     rankdir = LR;
     compound = true;
@@ -342,5 +342,5 @@ digraph G {
     MediaCodecSurfaceEncoder -> RtmpPublisher [ltail=cluster_VideoEncoderMgt, lhead=cluster_Publisher];
     /*{rank=same; CameraCapture, AudioCapture};*/
 }
-KSYStreamer_digraph
+ksystreamer_digraph
 ////
