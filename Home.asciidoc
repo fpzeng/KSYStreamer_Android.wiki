@@ -284,8 +284,8 @@ digraph G {
     fontsize=12;
     node [shape=record, color="deepskyblue", style="filled", fillcolor="skyblue", fontname="PingFang SC", fontsize=12]
     edge [fontname="PingFang SC", fontsize=10]
-    CameraCapture [label="CameraCapture\n摄像头采集\n(采集分辨率)", shape="ellipse"];
-    WaterMarkCapture [label="WaterMarkCapture\nLogo/时间戳"shape="ellipse"];
+    CameraCapture [label="CameraCapture\n摄像头采集\n(采集分辨率)"];
+    WaterMarkCapture [label="WaterMarkCapture\nLogo/时间戳"];
     ImgTexScaleFilter [label="ImgTexScaleFilter\n缩放/裁剪\n(预览分辨率)"];
     subgraph cluster_GpuFilter {
         label="ImgTexFilterMgt\n(支持多级级联)";
@@ -302,9 +302,9 @@ digraph G {
         ImgTexMixerPreview [label="ImgTexMixer\n(预览分辨率)"];
         ImgTexMixerStreamer [label="ImgTexMixer\n(推流分辨率)"];
     }
-    ImgTexPreview [label="ImgTexPreview\n图像预览", shape="egg"]
-    AudioCapture [label="AudioCapture\n麦克风采集\n"shape="ellipse"];
-    AudioPlayerCapture [label="AudioPlayerCapture\n音频播放采集"shape="ellipse"]
+    ImgTexPreview [label="ImgTexPreview\n图像预览"]
+    AudioCapture [label="AudioCapture\n麦克风采集\n"];
+    AudioPlayerCapture [label="AudioPlayerCapture\n音频播放采集"]
     subgraph cluster_AFilter {
         label="AudioFilterMgt\n(支持多级级联)";
         color="lightcyan2";
@@ -313,7 +313,7 @@ digraph G {
         AFilterN [label="AudioFilterN"];
         /*AFilter1 -> AFilterN [style="dashed"];*/
     }
-    AudioPreview [label="AudioPreview\n耳返", shape="egg"]
+    AudioPreview [label="AudioPreview\n耳返"]
     AudioResampleFilter [label="AudioResampleFilter\n采样率转换"];
     AudioMixer [label="\nAudioMixer\n混音\n\n"];
     subgraph cluster_VideoEncoderMgt {
@@ -334,8 +334,8 @@ digraph G {
         label="\nPublisher";
         color="lightcyan2";
         bgcolor="lightcyan";
-        RtmpPublisher [label="RtmpPublisher\n(Rtmp推流)", shape="egg"];
-        FilePublisher [label="FilePublisher\n(写本地文件)", shape="egg"];
+        RtmpPublisher [label="RtmpPublisher\n(Rtmp推流)"];
+        FilePublisher [label="FilePublisher\n(写本地文件)"];
     }
     CameraCapture -> ImgTexScaleFilter;
     ImgTexScaleFilter -> GFilter1 [lhead=cluster_GpuFilter];
