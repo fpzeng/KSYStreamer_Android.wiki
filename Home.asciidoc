@@ -282,19 +282,23 @@ digraph G {
     compound = true;
     fontname="PingFang SC";
     fontsize=12;
-    node [shape=record, fontname="PingFang SC", fontsize=12]
+    node [shape=record, color="deepskyblue", style="filled", fillcolor="skyblue", fontname="PingFang SC", fontsize=12]
     edge [fontname="PingFang SC", fontsize=10]
     CameraCapture [label="CameraCapture\n摄像头采集\n(采集分辨率)", shape="ellipse"];
     WaterMarkCapture [label="WaterMarkCapture\nLogo/时间戳"shape="ellipse"];
     ImgTexScaleFilter [label="ImgTexScaleFilter\n缩放/裁剪\n(预览分辨率)"];
     subgraph cluster_GpuFilter {
         label="ImgTexFilterMgt\n(支持多级级联)";
+        color="lightcyan2";
+        bgcolor="lightcyan";
         GFilter1 [label="GpuFilter1"];
         GFilterN [label="GpuFilterN"];
         /*GFilter1 -> GFilterN [style="dashed"];*/
     }
     subgraph cluster_ImgTexMixer {
         label="图像混合"
+        color="lightcyan2";
+        bgcolor="lightcyan";
         ImgTexMixerPreview [label="ImgTexMixer\n(预览分辨率)"];
         ImgTexMixerStreamer [label="ImgTexMixer\n(推流分辨率)"];
     }
@@ -303,6 +307,8 @@ digraph G {
     AudioPlayerCapture [label="AudioPlayerCapture\n音频播放采集"shape="ellipse"]
     subgraph cluster_AFilter {
         label="AudioFilterMgt\n(支持多级级联)";
+        color="lightcyan2";
+        bgcolor="lightcyan";
         AFilter1 [label="AudioFilter1"];
         AFilterN [label="AudioFilterN"];
         /*AFilter1 -> AFilterN [style="dashed"];*/
@@ -312,16 +318,22 @@ digraph G {
     AudioMixer [label="\nAudioMixer\n混音\n\n"];
     subgraph cluster_VideoEncoderMgt {
         label="\nVideoEncoderMgt";
+        color="lightcyan2";
+        bgcolor="lightcyan";
         AVCodecVideoEncoder [label="AVCodec\nVideoEncoder\n软编"];
         MediaCodecSurfaceEncoder [label="MediaCodec\nSurfaceEncoder\n硬编"];
     }
     subgraph cluster_AudioEncoderMgt {
         label="\nAudioEncoderMgt";
+        color="lightcyan2";
+        bgcolor="lightcyan";
         AVCodecAudioEncoder [label="AVCodec\nAudioEncoder\n软编"];
         MediaCodecAudioEncoder [label="MediaCodec\nAudioEncoder\n硬编"];
     }
     subgraph cluster_Publisher {
         label="\nPublisher";
+        color="lightcyan2";
+        bgcolor="lightcyan";
         RtmpPublisher [label="RtmpPublisher\n(Rtmp推流)", shape="egg"];
         FilePublisher [label="FilePublisher\n(写本地文件)", shape="egg"];
     }
