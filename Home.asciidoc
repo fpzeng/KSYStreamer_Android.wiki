@@ -4,7 +4,7 @@
 :icons: font
 :source-highlighter: pygments
 
-KSY Streamer Android SDK是金山云推出的 Android 平台上使用的软件开发工具包(SDK),
+KSYStreamer Android SDK是金山云推出的 Android 平台上使用的软件开发工具包(SDK),
 提供了对音视频的采集、处理、预览、编码、推流的能力，并具有强大的可扩展性。
 
 本文将简要介绍当前推流SDK各主要模块的功能，以及开放源码的推流聚合类KSYStreamer组织这些模块的方式，
