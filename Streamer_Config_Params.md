@@ -35,6 +35,9 @@ SDK提供的初始化参数设置方式为：  KSYStreamer类的setXXX接口
 可以通过测试过的硬编白名单来设置。  
 如4.3以下的系统设置了该编码模式，则系统会自动fallback至软编兼容模式。
 * 软编兼容模式：[ENCODE_METHOD_SOFTWARE_COMPAT](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/StreamerConstants.html#ENCODE_METHOD_SOFTWARE_COMPAT)   
+该模式只是为了兼容比较老版本的Android机型而提供的，功能受限，美颜仅支持Denoise。
+正常情况下不要设置为该模式，因为设置成ENCODE_METHOD_SOFTWARE模式之后，
+在不支持的机型上可以自动fallback到该模式。
 
 设置接口：[setEncodeMethod](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setEncodeMethod(int))，该接口在推流过程中设置会抛异常IllegalStateException
 
