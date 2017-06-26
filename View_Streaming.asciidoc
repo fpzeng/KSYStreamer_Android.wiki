@@ -51,3 +51,7 @@ mPaintViewCapture.stop();
 mPaintView.clear();
 mPaintView.setVisibility(View.GONE);
 ----
+
+== 画笔推流效果图
+
+image:images/paint_streaming.jpg[画笔推流,270,480,role="center"]
