@@ -142,6 +142,7 @@ public void onPause() {
 ----
 +
 . 在onResume中恢复Camera推流
++
 [source, java]
 ----
 @Override
