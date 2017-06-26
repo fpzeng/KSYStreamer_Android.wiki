@@ -104,11 +104,58 @@ public class CameraActivity extends Activity {
         super.onPause();
         // 调用KSYStreamer的onPause接口
         mStreamer.onPause();
-        // 切后台时，将SDK设置为离屏推流模式，继续采集camera数据
+        // 切后台时，将SDK设置为离屏推流模式，继续采集camera数据（v4.2.2及以上版本不再需要）
         mStreamer.setOffscreenPreview(mStreamer.getPreviewWidth(), mStreamer.getPreviewHeight());
     }
 }
 ----
 
+== v4.2.4及之后版本开启后台背景图推流功能
+
+从v4.2.4版本开始，SDK支持用背景图代替camera进行推流，对于App切后台，不方便继续camera直播的场景，
+可以使用该功能，提示观众主播已暂时离开。
+
+. 禁用切后台时重复最后一帧的功能
++
+[source, java]
+----
+mStreamer.setEnableRepeatLastFrame(false);
+----
++
+. 在onPause中关闭camera采集，开启背景图采集（如果也不想采集声音，可以切换为DummyAudio采集模块）
++
+[source, java]
+----
+@Override
+public void onPause() {
+    super.onPause();
+    // 调用KSYStreamer的onPause接口
+    mStreamer.onPause();
+    // 停止摄像头采集
+    mStreamer.stopCameraPreview();
+    // 开启背景图采集
+    mStreamer.startImageCapture(mBgImagePath);
+    // 如果希望App切后台后，停止录制主播端的声音，可以在此切换为DummyAudio采集，
+    // 该模块会代替mic采集模块产生静音数据，同时释放占用的mic资源
+    mStreamer.setUseDummyAudioCapture(true);
+}
+----
++
+. 在onResume中恢复Camera推流
+[source, java]
+----
+@Override
+public void onResume() {
+    super.onResume();
+    // 停止背景图采集
+    mStreamer.stopImageCapture();
+    // 开启摄像头预览
+    mStreamer.startCameraPreview();
+    // 调用KSYStreamer的onResume接口
+    mStreamer.onResume();
+    // 如果onPause中切到了DummyAudio模块，可以在此恢复
+    mStreamer.setUseDummyAudioCapture(false);
+}
+----
 
 
