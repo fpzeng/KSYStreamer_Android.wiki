@@ -6,4 +6,6 @@
 
 将mStreamer.setDisplayPreview(mCameraPreviewView)调用改为mStreamer.setOffscreenPreview(w, h).
 
+v4.2.2及以上版本不设置预览view即可，不需要调用mStreamer.setOffscreenPreview(w, h).
+
 NOTE: 预览View可见时，setDisplayPreview和setOffscreenPreview不能同时设置。
