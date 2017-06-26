@@ -1,0 +1,31 @@
+= 背景图推流
+:numbered:
+//:toc: left
+:icons: font
+:source-highlighter: pygments
+
+SDK从v4.2.4版本开始支持背景图推流功能。
+
+== 应用场景
+
+.该功能可以应用在下述应用场景：
+* 作为纯音频推流的补充；
+* 应用切到后台，如不方便继续开启摄像头直播，可以切换为背景图，提示观众主播暂时离开。
+
+== 使用方法
+
+先关闭camera采集预览，然后开启背景图采集预览，也就是使用背景图采集预览来替代camera, 示例如下：
+
+.开始背景图推流
+[source, java]
+----
+mStreamer.stopCameraPreview();
+mStreamer.startImageCapture(mBgImagePath);
+----
+
+.关闭背景图推流
+[source, java]
+----
+mStreamer.stopImageCapture();
+mStreamer.startCameraPreview();
+----
