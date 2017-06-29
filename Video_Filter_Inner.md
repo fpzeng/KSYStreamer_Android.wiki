@@ -37,6 +37,7 @@ mStreamer.getImgTexFilterMgt().setFilter(mStreamer.getGLRender(),
 |BEAUTY_SMOOTH|白皙|美白（中）<br>磨皮（强）<br>红润（低）|[smooth](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/smooth.png)| 3_sweety.png |
 
 >不同美颜，算法复杂度不同，性能消耗不同，以上算法复杂度依此增加 
+> KSYBeautifyProFilter中传入参数(1、2、3、4)区别仅仅在于磨皮，其中1比较柔和，但在较亮的场景下，画面会比较朦胧。3(natural)相对更加清晰，4最清晰。2和4相对1和3，计算更复杂。总体清晰度1<3<2<=4，处理速度(1=3)>(2=4)。
 
 
 **方式二：** 创建内置美颜实例，并将实例调用接口[setFilter(ImgTexFilter filter)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.filter.imgtex.ImgTexFilter))完成。  
