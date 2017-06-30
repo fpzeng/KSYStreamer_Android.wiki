@@ -128,6 +128,17 @@ mStreamer.getImgTexFilterMgt().setFilter(effectsFilter);
 |KSY_SPECIAL_EFFECT_SUSHINE | 阳光 |12_sunshine.png | 
 |KSY_SPECIAL_EFFECT_NATURE | 自然 |13_nature.png | 
 
+### ACV滤镜
+
+SDK从v4.1.2开始支持ACV滤镜，也就是通过输入photoshop的acv文件来实现其中的效果。
+
+使用方式：
+
+```java
+ImgBeautyToneCurveFilter acvFilter = new ImgBeautyToneCurveFilter(mStreamer.getGLRender());
+acvFilter.setFromCurveFileInputStream(CameraActivity.this.getResources().openRawResource(R.raw.tone_cuver_sample));
+mStreamer.getImgTexFilterMgt().setFilter(acvFilter);
+```
 
 ## 软编兼容模式下cpu美颜设置  
 该模式下只支持简单磨皮的美颜效果  
