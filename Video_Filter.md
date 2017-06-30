@@ -5,9 +5,28 @@
 # 自定义滤镜方式
 v4.x硬编和软编均支持自定义GPU滤镜，为开发者提供基类[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)自定义视频滤镜  
 滤镜会在预览和推流端都生效   
-具体步骤如下：  
-1. 继承[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)类创建自己的类，如[DemoFilter](https://github.com/ksvc/KSYStreamer_Android/blob/master/demo/src/com/ksyun/media/streamer/demo/DemoFilter.java)   
-2. 调用[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)中的`getImgTexFilterMgt.setFilter`接口将自己的filter设置给SDK  
+
+## 实现自己的GPU滤镜
+
+继承[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)类创建自己的类，如[DemoFilter](https://github.com/ksvc/KSYStreamer_Android/blob/master/demo/src/com/ksyun/media/streamer/demo/DemoFilter.java)
+
+### 移植方法：
+
+SDK内部为了实现同时对samplerExternalOES和sampler2D两种输入Texture格式的兼容，
+会根据输入Texture的类型自动在shader代码开始处添加
+```
+"#extension GL_OES_EGL_image_external : require\n" +
+"uniform samplerExternalOES sTexture;\n"
+```
+或
+```
+"uniform sampler2D sTexture;\n"
+```
+这就要求开发者在移植时，需要删除原有的输入Texture声明，然后shader代码内部所有用到该输入Texture的地方，将名称改为sTexture.
+
+## 使用自定义filter
+
+调用[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)中的`getImgTexFilterMgt.setFilter`接口将自己的filter设置给SDK  
 
 通过[ImgTexFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilter.html)的setFilter接口的多个重载，支持0～N个filter滤镜同时生效（该接口推流过程中设置也生效）  
 * [setFilter(ImgTexFilter filter)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/imgtex/ImgTexFilterMgt.html#setFilter(com.ksyun.media.streamer.filter.imgtex.ImgTexFilter))  单个filter生效，若filter为null则0个filter生效
