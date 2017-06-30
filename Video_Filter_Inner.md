@@ -33,7 +33,7 @@ mStreamer.getImgTexFilterMgt().setFilter(mStreamer.getGLRender(),
 |BEAUTY_SOFT_SHARPEN|简单|美白（中）<br>磨皮（低）<br>红润（低）|[sharpen](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_sharpen.png)| 无 |
 |BEAUTY_SOFT_EXT|轻度嫩肤|美白（中）<br>磨皮（中）<br>红润（中）|[soft_ext](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/soft_ext.png)| 无 |
 |BEAUTY_ILLUSION|柔肤|美白（中）<br>磨皮（中）<br>红润（低）|[illusion](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/illusion.png)| 无 |
-|BEAUTY_PRO|粉嫩|美白（中）<br>磨皮（强）<br>红润（中）|| 0_pink.png <br> 0_ruddy2.png |
+|BEAUTY_PRO|粉嫩|美白（中）<br>磨皮（强）<br>红润（中）|| 0_pink.png <br> 0_ruddy2.png <br> 13_nature.png|
 |BEAUTY_SMOOTH|白皙|美白（中）<br>磨皮（强）<br>红润（低）|[smooth](https://raw.githubusercontent.com/wiki/ksvc/KSYStreamer_Android/images/smooth.png)| 3_sweety.png |
 
 >不同美颜，算法复杂度不同，性能消耗不同，以上算法复杂度依此增加 
