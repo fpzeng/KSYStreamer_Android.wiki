@@ -40,4 +40,5 @@ cameraTouchHelper.setEnableTouchFocus(true);
 > 注：CameraTouchHelper中还提供了其它接口用于控制对焦和变焦的参数，接口详细说明参考[API接口速查](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)
 
 ## 2. 自定义camera 参数
+SDK提供的CameraTouchHelper，是一种实现示例。开发者需要更进一步的操纵camera，请自行操作Camera的相关参数即可。
 请参考 [wiki](camera_customize)
