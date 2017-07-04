@@ -27,6 +27,8 @@ CameraHintView：实现了ICameraHintView
 3. UI的xml中添加CameraHintView，并调用[CameraTouchHelper](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)的接口setCameraHintView，将实例设置给CameraHintView  
 4. 调用[CameraTouchHelper](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)接口setEnableZoom打开变焦功能（该接口在推流过程中实时生效）
 
+
+
 参考代码：  
 ```` java
 CameraTouchHelper cameraTouchHelper = new CameraTouchHelper();
@@ -39,3 +41,5 @@ cameraTouchHelper.setEnableTouchFocus(true);
 ````
 > 注：CameraTouchHelper中还提供了其它接口用于控制对焦和变焦的参数，接口详细说明参考[API接口速查](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/capture/camera/CameraTouchHelper.html)
 
+2. 自定义camera 参数
+请参考 [wiki](camera_customize)
