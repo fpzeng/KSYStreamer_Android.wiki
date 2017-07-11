@@ -182,7 +182,7 @@ RTMP推流实现类，将编码后的音视频数据封装后按照RTMP协议推
 同时支持添加自定义meta信息。
 
 http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/publisher/FilePublisher.html[FilePublisher]::
-封装并存储视频文件到本地的实现类，支持mp4, flv格式。同时支持在文件头中加入自定义meta信息。
+封装并存储视频文件到本地的实现类，支持mp4, flv,gif格式。同时支持在文件头中加入自定义meta信息。
 
 == KSYStreamer类的组织方式
 
