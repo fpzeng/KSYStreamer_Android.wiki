@@ -36,13 +36,13 @@ SDK中默认关闭降噪功能，打开降噪功能后环境噪音降低的同�
 降噪等级范围:AUDIO_NS_LEVEL_0 ～ AUDIO_NS_LEVEL_3，AUDIO_NS_LEVEL_3为最高降噪等级，默认等级为AUDIO_NS_LEVEL_1。降噪效果会随等级提高而提高，但噪音消除的同时音量也会略有降低。请结合具体要求进行设置。
 
 ### 3 降噪效果对比 （降噪等级 AUDIO_NS_LEVEL_1）
-降噪前
+#### 降噪前
 
 ![降噪前](https://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/Android/streamer/pre_ns.png)
 
 音频文件：https://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/Android/streamer/pre_ns.mp3
 
-降噪后
+#### 降噪后
 
 ![降噪后](https://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/Android/streamer/post_ns.png)
 
