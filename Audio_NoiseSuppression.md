@@ -40,10 +40,10 @@ SDK中默认关闭降噪功能，打开降噪功能后环境噪音降低的同�
 
 ![降噪前](https://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/Android/streamer/pre_ns.png)
 
-音频文件：https://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/Android/streamer/pre_ns.mp3
+音频文件：https://pan.baidu.com/s/1kUTS6sJ
 
 #### 降噪后
 
 ![降噪后](https://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/Android/streamer/post_ns.png)
 
-音频文件：https://ks3-cn-beijing.ksyun.com/ksy.vcloud.sdk/Android/streamer/post_ns.mp3
+音频文件：https://pan.baidu.com/s/1qYTY76W
