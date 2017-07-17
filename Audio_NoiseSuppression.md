@@ -1,16 +1,36 @@
-## 音频降噪
+## 音频降噪功能
 
-降噪功能，主要是针对主播端环境噪音较大或者设备内部电噪声较明显时，影响采集到声音的纯净度以及影响观众听觉体验的问题。
+### 版本要求
+Android推流SDK v4.3.0及以上
 
-### 1 开启或关闭降噪功能
-SDK中默认关闭降噪功能，如果需要此功能请调用下面接口打开，打开降噪功能后环境噪音及其他噪音会有很大程度的降低。
+### 功能说明
+从主播端带噪音频数据中最大限度提取纯净的原始语音，提高观看端的听觉体验。
+
+### 1 开启关闭降噪功能
+#### 接口定义
 ```java
-mStreamer.setEnableAudioNS(boolean);
+/**
+ * set if enable use the NoiseSuppression
+ *
+ * @param enable true to enable, false to disable.
+ */
+ public void setEnableAudioNS(boolean enable)
 ```
+
+#### 注意事项
+SDK中默认关闭降噪功能，打开降噪功能后环境噪音降低的同时，人声也会略有降低。
+
 ### 2 设置降噪等级
-打开降噪功能后可调用下面接口设置降噪的等级，具体降噪等级结合要求进行设置。降噪等级范围:AUDIO_NS_LEVEL_0 ～ AUDIO_NS_LEVEL_3，AUDIO_NS_LEVEL_3为最高降噪等级，降噪效果会随等级提高而提高，但噪音消除的同时音量也会略有降低，默认设置等级为AUDIO_NS_LEVEL_1。
 
+#### 接口定义
 ```java
-//示例代码
-mStreamer.setAudioNSLevel(StreamerConstants.AUDIO_NS_LEVEL_0);
+/**
+ * Set audio NoiseSuppression level, default AUDIO_NS_LEVEL_1.
+ *
+ * @param level ns level to be set (AUDIO_NS_LEVEL_0~AUDIO_NS_LEVEL_3 define in StreamerConstants)
+ */
+ public void setAudioNSLevel(int level)
 ```
+
+#### 注意事项
+降噪等级范围:AUDIO_NS_LEVEL_0 ～ AUDIO_NS_LEVEL_3，AUDIO_NS_LEVEL_3为最高降噪等级，默认等级为AUDIO_NS_LEVEL_1。降噪效果会随等级提高而提高，但噪音消除的同时音量也会略有降低。请结合具体要求进行设置。
