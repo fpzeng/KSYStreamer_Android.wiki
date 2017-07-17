@@ -29,6 +29,7 @@
 * [[音量调节|https://github.com/ksvc/KSYStreamer_Android/wiki/voice_volume]]
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
 * [[耳返(音频监听)|https://github.com/ksvc/KSYStreamer_Android/wiki/Ear_Mirror]]
+* [[音频降噪|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_NoiseSuppression]]
 
 ### 2.3 推流
 * [[离屏推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Offscreen_Streaming]]
