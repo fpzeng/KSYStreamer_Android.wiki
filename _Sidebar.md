@@ -39,7 +39,7 @@
 * [[网络自适应|https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params#%E8%A7%86%E9%A2%91%E7%A0%81%E7%8E%87%E5%8F%8A%E7%A0%81%E7%8E%87%E8%87%AA%E9%80%82%E5%BA%94]]
 * [[立体声推流|https://github.com/ksvc/KSYStreamer_Android/wiki/Streamer_Config_Params#%E9%9F%B3%E9%A2%91%E5%A3%B0%E9%81%93%E6%95%B0]]
 * [[背景图推流|https://github.com/ksvc/KSYStreamer_Android/wiki/bgp_streaming]]
-* [[画笔推流(View推流)|https://github.com/ksvc/KSYStreamer_Android/wiki/View_Streaming]]
+* [[画笔推流(自定义android.view.View推流)|https://github.com/ksvc/KSYStreamer_Android/wiki/View_Streaming]]
 
 ### 2.4 编码
 * [[场景编码|https://github.com/ksvc/KSYStreamer_Android/wiki/liveScene]]  
