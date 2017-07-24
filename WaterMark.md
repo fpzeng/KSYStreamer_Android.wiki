@@ -1,4 +1,4 @@
-SDK支持为视频添加水印效果，包含，图片水印和时间水印  
+SDK支持为视频添加水印效果，包含，静态图片水印、时间水印和动态水印  
 水印效果在预览和播放端都可生效  
 水印功能在推流过程中可动态修改  
 
@@ -7,8 +7,8 @@ SDK支持为视频添加水印效果，包含，图片水印和时间水印
 
 ## 1.1水印路径设置  
 有两种方式设置：  
-**方式一：**指定sdcard目录下的文件，需要指定前缀`file://`， 例如`mLogoPath = "file:///sdcard/test.png";`  
-**方式二：**指定assets目录下面的文件，需要指定前缀`assets://`，例如`mLogoPath = "assets://test.png";`
+**方式一：** 指定sdcard目录下的文件，需要指定前缀`file://`， 例如`mLogoPath = "file:///sdcard/test.png";`  
+**方式二：** 指定assets目录下面的文件，需要指定前缀`assets://`，例如`mLogoPath = "assets://test.png";`
   
 # 2. 图片水印设置方式
 通过[KSYStreamer](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html)的接口[showWaterMarkLogo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#showWaterMarkLogo(java.lang.String,%20float,%20float,%20float,%20float,%20float))和[hideWaterMarkLogo](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#hideWaterMarkLogo())来显示和隐藏水印
@@ -62,4 +62,49 @@ void hideWaterMarkTime();
 ```java
 mStreamer.showWaterMarkLogo(mLogoPath, 0.08f, 0.06f, 0.27f, 0.15f, 0.8f);
 mStreamer.showWaterMarkTime(0.02f, 0.015f, 0.4f, Color.RED, 1.0f);
+```
+
+# 4. 动态水印的支持
+
+SDK从v4.3.1开始在demo中加入了支持动态水印的示例代码，可以支持gif, webp格式的动态图片水印。
+
+在Demo中，第二次开启水印即可看到动态水印效果。
+
+> 注意：软编兼容模式下，不支持动态水印。
+
+Demo中的 AnimatedImageCapture 类使用fresco库的pipeline方法，将动图解码后转化为texture输出。
+使用时，将该采集模块的输出端连接到预览和编码mixer的空闲index上，然后开始解码即可。
+
+代码使用示例如下：
+
+* 初始化
+```java
+// 在Application的onCreate中初始化Fresco库
+Fresco.initialize(this);
+
+// 创建AnimatedImageCapture
+mAnimatedImageCapture = new AnimatedImageCapture(mStreamer.getGLRender());
+```
+
+* 开启动态水印，参数设置方法与图片水印相同
+```java
+// show animated watermark logo, support gif/webp, not valid in SOFTWARE_COMPAT mode
+private void showAnimatedWaterMark(String url, float x, float y, float w, float h, float a) {
+    // 连接到空闲的预览、编码mixer上
+    mAnimatedImageCapture.getSrcPin().connect(mStreamer.getImgTexPreviewMixer().getSinkPin(3));
+    mAnimatedImageCapture.getSrcPin().connect(mStreamer.getImgTexMixer().getSinkPin(3));
+    // 配置水印显示位置及大小
+    mStreamer.getImgTexPreviewMixer().setRenderRect(3, x, y, w, h, a);
+    mStreamer.getImgTexMixer().setRenderRect(3, x, y, w, h, a);
+    // 开始显示
+    mAnimatedImageCapture.start(this, url);
+}
+```
+
+* 关闭动态水印
+```java
+private void hideAnimatedWaterMark() {
+    mAnimatedImageCapture.stop();
+    mAnimatedImageCapture.getSrcPin().disconnect(false);
+}
 ```
