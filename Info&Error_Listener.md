@@ -42,7 +42,7 @@
 |KSY_STREAMER_AUDIO_RECORDER_ERROR_UNKNOWN|-2005|录音开启未知错误|N/A|
 |KSY_STREAMER_CAMERA_ERROR_EVICTED|-2007|Camera服务异常退出|N/A|
 
-金山云扩展RTMP推流错误码：
+金山云扩展的RTMP推流错误码：
 
 |        名称    	 |       数值      |       含义      |
 |------------------|:----------:|-------------------|
