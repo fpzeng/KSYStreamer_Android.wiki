@@ -45,6 +45,7 @@
 金山云扩展RTMP推流错误码：
 
 |        名称    	 |       数值      |       含义      |
+|------------------|:----------:|-------------------|
 |KSY_STREAMER_RTMP_ERROR_NonExistDomain|-3101|RTMP推流域名不存在|
 |KSY_STREAMER_RTMP_ERROR_NonExistApplication|-3102|RTMP应用名不存在|
 |KSY_STREAMER_RTMP_ERROR_AlreadyExistStreamName|-3103|RTMP流名已存在|
