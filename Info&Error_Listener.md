@@ -25,6 +25,7 @@
 
 |        名称    	 |       数值      |       含义      |     msg1      |
 |------------------|:----------:|-------------------|-------------------|
+|KSY_STREAMER_RTMP_ERROR_UNKNOWN|-3000|RTMP推流未知错误|N/A|
 |KSY_STREAMER_ERROR_DNS_PARSE_FAILED|-1009|url域名解析失败|N/A|
 |KSY_STREAMER_ERROR_CONNECT_FAILED|-1006|网络连接失败，无法建立连接|N/A|
 |KSY_STREAMER_ERROR_PUBLISH_FAILED|-1010|跟RTMP服务器完成握手后,向{streamname}推流失败)|N/A|
@@ -40,6 +41,28 @@
 |KSY_STREAMER_AUDIO_RECORDER_ERROR_START_FAILED|-2003|录音开启失败|N/A|
 |KSY_STREAMER_AUDIO_RECORDER_ERROR_UNKNOWN|-2005|录音开启未知错误|N/A|
 |KSY_STREAMER_CAMERA_ERROR_EVICTED|-2007|Camera服务异常退出|N/A|
+
+金山云扩展RTMP推流错误码：
+
+|        名称    	 |       数值      |       含义      |
+|KSY_STREAMER_RTMP_ERROR_NonExistDomain|-3101|RTMP推流域名不存在|
+|KSY_STREAMER_RTMP_ERROR_NonExistApplication|-3102|RTMP应用名不存在|
+|KSY_STREAMER_RTMP_ERROR_AlreadyExistStreamName|-3103|RTMP流名已存在|
+|KSY_STREAMER_RTMP_ERROR_ForbiddenByBlacklist|-3104|RTMP推流被黑名单拒绝|
+|KSY_STREAMER_RTMP_ERROR_InternalError|-3105|RTMP server内部错误|
+|KSY_STREAMER_RTMP_ERROR_URLExpired|-3106|RTMP URL地址已过期|
+|KSY_STREAMER_RTMP_ERROR_SignatureDoesNotMatch|-3107|RTMP URL 地址签名错误|
+|KSY_STREAMER_RTMP_ERROR_InvalidAccessKeyId|-3108|RTMP URL 中AccessKeyId非法|
+|KSY_STREAMER_RTMP_ERROR_BadParams|-3109|RTMP URL 中参数错误|
+|KSY_STREAMER_RTMP_ERROR_ForbiddenByRegion|-3110|RTMP URL 中的推流不在发布点内|
+|KSY_STREAMER_RTMP_ERROR_GetUserIdFailed|-3111|获取用户ID失败|
+|KSY_STREAMER_RTMP_ERROR_AkAndUserIsNotMatch|-3112|AK和用户ID不匹配|
+|KSY_STREAMER_RTMP_ERROR_GetServerInfoFailed|-3113|获取服务器信息失败|
+|KSY_STREAMER_RTMP_ERROR_IllegalOutsideUrl|-3114|非法的外部URL|
+|KSY_STREAMER_RTMP_ERROR_OutsideAuthFailed|-3115|外部鉴权失败|
+|KSY_STREAMER_RTMP_ERROR_SimpleAuthFailed|-3116|简单鉴权失败|
+|KSY_STREAMER_RTMP_ERROR_InvalidAuthType|-3117|鉴权类型非法|
+|KSY_STREAMER_RTMP_ERROR_IllegalUserId|-3118|用户ID非法|
 
 示例代码(CameraActiviy中mOnInfoListener和mOnErrorListener)
 
