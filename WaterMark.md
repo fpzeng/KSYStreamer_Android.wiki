@@ -1,9 +1,10 @@
-SDK支持为视频添加水印效果，包含，静态图片水印、时间水印和动态水印  
-水印效果在预览和播放端都可生效  
-水印功能在推流过程中可动态修改  
+SDK支持为视频添加水印效果，包含，静态图片水印、时间水印和动态水印。  
+水印效果在预览和播放端都可生效。  
+水印功能在推流过程中可动态修改。  
 
+# 1. 水印Bitmap和路径设置
 
-# 1. 水印路径设置
+SDK支持图片水印的路径配置，以及直接设置Bitmap对象的方式。
 
 ## 1.1水印路径设置  
 有两种方式设置：  
@@ -17,6 +18,27 @@ SDK支持为视频添加水印效果，包含，静态图片水印、时间水�
 
 接口说明：  
 ```` java
+/**
+ * Show watermark logo both on preview and stream.
+ *
+ * @param bitmap logo bitmap, should not be recycled by caller
+ * @param x      x position for left top of logo relative to the video, between 0~1.0.
+ * @param y      y position for left top of logo relative to the video, between 0~1.0.
+ * @param w      width of logo relative to the video, between 0~1.0, if set to 0,
+ *               width would be calculated by h and logo image radio.
+ * @param h      height of logo relative to the video, between 0~1.0, if set to 0,
+ *               height would be calculated by w and logo image radio.
+ * @param alpha  alpha value，between 0~1.0
+ */
+public void showWaterMarkLogo(Bitmap bitmap, float x, float y, float w, float h, float alpha) {
+    alpha = Math.max(0.0f, alpha);
+    alpha = Math.min(alpha, 1.0f);
+    mImgTexMixer.setRenderRect(mIdxWmLogo, x, y, w, h, alpha);
+    mImgTexPreviewMixer.setRenderRect(mIdxWmLogo, x, y, w, h, alpha);
+    mVideoEncoderMgt.getImgBufMixer().setRenderRect(1, x, y, w, h, alpha);
+    mWaterMarkCapture.showLogo(bitmap, w, h);
+}
+
 /**
  * 设置并显示logo水印
  *
