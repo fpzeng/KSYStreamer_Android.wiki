@@ -30,14 +30,7 @@ SDK支持图片水印的路径配置，以及直接设置Bitmap对象的方式�
  *               height would be calculated by w and logo image radio.
  * @param alpha  alpha value，between 0~1.0
  */
-public void showWaterMarkLogo(Bitmap bitmap, float x, float y, float w, float h, float alpha) {
-    alpha = Math.max(0.0f, alpha);
-    alpha = Math.min(alpha, 1.0f);
-    mImgTexMixer.setRenderRect(mIdxWmLogo, x, y, w, h, alpha);
-    mImgTexPreviewMixer.setRenderRect(mIdxWmLogo, x, y, w, h, alpha);
-    mVideoEncoderMgt.getImgBufMixer().setRenderRect(1, x, y, w, h, alpha);
-    mWaterMarkCapture.showLogo(bitmap, w, h);
-}
+public void showWaterMarkLogo(Bitmap bitmap, float x, float y, float w, float h, float alpha);
 
 /**
  * 设置并显示logo水印
