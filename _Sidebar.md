@@ -56,6 +56,9 @@
 ### 2.6 调试信息
 * [[推流调试信息获取|https://github.com/ksvc/KSYStreamer_Android/wiki/BasicInformation]]
 
+### 2.7 优化说明
+* [[apk瘦身指南|APKSizeControl]]
+
 ## 3. [[常见问题FAQ|https://github.com/ksvc/KSYStreamer_Android/wiki/FAQ]]
 * [[音画不同步异常问题|https://github.com/ksvc/KSYStreamer_Android/wiki/Error_QA]]
 
