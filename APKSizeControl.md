@@ -12,13 +12,13 @@
 
 ### 2. so动态加载
 动态加载的含义是：so文件不打包进apk，在安装应用打开app的时候通过后台下载so库到本地apk的安装路径，然后使用System.load()函数进行加载。  
-* 注意：这里的apk安装路径也即app的内部存储目录，该路径下的文件在文件系统中默认隐藏。将so文件下载到该路径之外的任何路径进行加载都将导致失败，这也容易理解，SD卡等外部存储路径是一种可拆卸的（mounted）不可执行（noexec）的储存媒介，不能直接用来作为可执行文件的运行目录，使用前应该把可执行文件复制到APP内部存储再运行。App内部存储目录获取方式如下示例所示。
+* 注意：这里的apk安装路径也即app的内部存储目录，该路径下的文件在文件系统中默认隐藏。将so文件下载到该路径之外的任何路径进行加载都将导致失败，这也容易理解，SD卡等外部存储路径是一种可拆卸的（mounted）不可执行（noexec）的储存媒介，不能直接用来作为可执行文件的运行目录，使用前应该把可执行文件复制到APP内部存储再运行。App内部存储目录可通过getFilesDir()来获得。
   
 具体步骤：  
 （1）判断CPU平台类型：一种方法是调用系统接口CPUFrameworkHelper类判断当前CPU是ARM架构或是其它架构；第二种方法是读取系统文件"/proc/cpuinfo"，它是三个参数类型的数组，第一个参数标识是不是ARM架构，第二个参数标识是V6还是V7架构，第三个参数标识是不是neon指令集。具体方法开发者可根据实际需要而定。  
 （2）根据当前的CPU类型从网络下载相应平台的so文件到APP内部存储（开发者需要将各平台的so库预先存储到自己的服务器上提供下载）。  
 ```
-  File dir = this.getDir("libs", Activity.MODE_PRIVATE);  
+  File dir = getFilesDir();  
   File destFile = new File(dir.getAbsolutePath() + File.separator + "libksylive.so");
 ```
 > 将下载的so存储在libs目录下  
