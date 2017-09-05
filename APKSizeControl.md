@@ -21,7 +21,7 @@
   File dir = getFilesDir();  
   File destFile = new File(dir.getAbsolutePath() + File.separator + "libksylive.so");
 ```
-> 将下载的so存储在libs目录下  
+> 也可以将下载的so存储在libs目录下  File dir = getDir("libs", Activity.MODE_PRIVATE);
  
 （3）使用System.load()方法加载APP内部存储目录下的so库  
 ```
