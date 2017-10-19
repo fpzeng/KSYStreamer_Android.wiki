@@ -1,6 +1,8 @@
-特效滤镜  
+## 风格滤镜  
 
-特效滤镜需要使用demo中assets目录下的资源文件，使用方法如下：
+>风格滤镜需要使用demo中assets目录下的资源文件，根据实现方式分为两类：
+### 1. ImgBeautySpecialEffectsFilter
+使用方法如下：
 
 ````java
 // 创建风格滤镜
@@ -29,6 +31,22 @@ mStreamer.getImgTexFilterMgt().setFilter(effectsFilter);
 |KSY_SPECIAL_EFFECT_RUDDY | 红润 |11_ruddy.png | 
 |KSY_SPECIAL_EFFECT_SUSHINE | 阳光 |12_sunshine.png | 
 |KSY_SPECIAL_EFFECT_NATURE | 自然 |13_nature.png | 
+
+### 2. ImgBeautyStylizeFilter
+使用方法如下：
+
+````java
+// 创建风格滤镜
+ImgBeautyStylizeFilter styleFilter = new ImgBeautyStylizeFilter(mStreamer.getGLRender(),
+                        mActivity.this, ImgBeautyStylizeFilter.KSY_FILTER_STYLE_1977);
+// 设置风格滤镜
+mStreamer.getImgTexFilterMgt().setFilter(styleFilter);
+````
+
+支持的特效滤镜及其所依赖的资源文件：
+
+|常量索引|名称及效果|资源依赖|
+|:----:|:------:|:-----:|
 |KSY_FILTER_BEAUTY_1977|红粉佳人|map_1977.png|
 |KSY_FILTER_BEAUTY_AMARO|优格|blackboard_1024.png, overlay_map.png, <br />amaro_map.png|
 |KSY_FILTER_BEAUTY_BRANNAN|流年|brannan_process.png, brannan_blowout.png,<br />bbrannan_contrast.png,rannan_luma.png,<br />brannan_screen.png|
