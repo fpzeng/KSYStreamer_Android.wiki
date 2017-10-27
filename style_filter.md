@@ -47,20 +47,20 @@ mStreamer.getImgTexFilterMgt().setFilter(styleFilter);
 
 |常量索引|名称及效果|资源依赖|
 |:----:|:------:|:-----:|
-|KSY_FILTER_BEAUTY_1977|红粉佳人|map_1977.png|
-|KSY_FILTER_BEAUTY_AMARO|优格|blackboard_1024.png, overlay_map.png, <br />amaro_map.png|
-|KSY_FILTER_BEAUTY_BRANNAN|流年|brannan_process.png, brannan_blowout.png,<br />bbrannan_contrast.png,rannan_luma.png,<br />brannan_screen.png|
-|KSY_FILTER_BEAUTY_EARLY_BIRD|柔光|early_bird_curves.png, earlybird_overlay_map.png, <br />vignette_map.png, earlybird_blowout.png, earlybird_map.png|
-|KSY_FILTER_BEAUTY_HEFE|经典|edge_burn.png, hefe_map.png, hefe_gradient_map.png, <br />hefe_soft_light.png, hefe_metal.png|
-|KSY_FILTER_BEAUTY_HUDSON|初夏|hudson_background.png, overlay_map.png, <br />hudson_map.png|
-|KSY_FILTER_BEAUTY_INK|黑白|inkwell_map.png|
-|KSY_FILTER_BEAUTY_LOMO|纽约|lomo_map.png,vignette_map.png|
-|KSY_FILTER_BEAUTY_LORD_KELVIN|上野|kelvin_map.png|
-|KSY_FILTER_BEAUTY_NASHVILLE|碧波|nashwi.png|
-|KSY_FILTER_BEAUTY_RISE|日系|blackboard_1024.png,overlay_map.png,<br />rise_map.png
-|KSY_FILTER_BEAUTY_SIERRA|清凉|sierra_vignette.png,overlay_map.png,<br />sierra_map.png
-|KSY_FILTER_BEAUTY_SUTRO|移轴|vignette_map.png,sutro_metal.png,<br />bsoft_light.png,sutro_edge_burn.png,<br />sutro_curves.png|
-|KSY_FILTER_BEAUTY_TOASTER|梦幻|toaster_metal.png,toaster_soft_light.png,<br />toaster_curves.png,toaster_overlay_map_warm.<br />png,toaster_color_shift.png|
-|KSY_FILTER_BEAUTY_VALENCIA|恬淡|valencia_map.png,valencia_gradient_map.png|
-|KSY_FILTER_BEAUTY_WALDEN|候鸟|walden_map.png,vignette_map.png|
-|KSY_FILTER_BEAUTY_XPROLL|淡雅|xpro_map.png,vignette_map.png|
+|KSY_FILTER_STYLE_1977|红粉佳人|map_1977.png|
+|KSY_FILTER_STYLE_AMARO|优格|blackboard_1024.png, overlay_map.png, <br />amaro_map.png|
+|KSY_FILTER_STYLE_BRANNAN|流年|brannan_process.png, brannan_blowout.png,<br />bbrannan_contrast.png,rannan_luma.png,<br />brannan_screen.png|
+|KSY_FILTER_STYLE_EARLY_BIRD|柔光|early_bird_curves.png, earlybird_overlay_map.png, <br />vignette_map.png, earlybird_blowout.png, earlybird_map.png|
+|KSY_FILTER_STYLE_HEFE|经典|edge_burn.png, hefe_map.png, hefe_gradient_map.png, <br />hefe_soft_light.png, hefe_metal.png|
+|KSY_FILTER_STYLE_HUDSON|初夏|hudson_background.png, overlay_map.png, <br />hudson_map.png|
+|KSY_FILTER_STYLE_INK|黑白|inkwell_map.png|
+|KSY_FILTER_STYLE_LOMO|纽约|lomo_map.png,vignette_map.png|
+|KSY_FILTER_STYLE_LORD_KELVIN|上野|kelvin_map.png|
+|KSY_FILTER_STYLE_NASHVILLE|碧波|nashwi.png|
+|KSY_FILTER_STYLE_RISE|日系|blackboard_1024.png,overlay_map.png,<br />rise_map.png
+|KSY_FILTER_STYLE_SIERRA|清凉|sierra_vignette.png,overlay_map.png,<br />sierra_map.png
+|KSY_FILTER_STYLE_SUTRO|移轴|vignette_map.png,sutro_metal.png,<br />bsoft_light.png,sutro_edge_burn.png,<br />sutro_curves.png|
+|KSY_FILTER_STYLE_TOASTER|梦幻|toaster_metal.png,toaster_soft_light.png,<br />toaster_curves.png,toaster_overlay_map_warm.<br />png,toaster_color_shift.png|
+|KSY_FILTER_STYLE_VALENCIA|恬淡|valencia_map.png,valencia_gradient_map.png|
+|KSY_FILTER_STYLE_WALDEN|候鸟|walden_map.png,vignette_map.png|
+|KSY_FILTER_STYLE_XPROLL|淡雅|xpro_map.png,vignette_map.png|
