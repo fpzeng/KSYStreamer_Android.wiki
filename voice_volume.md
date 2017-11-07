@@ -21,7 +21,7 @@ mStreamer.getAudioPlayerCapture().setMute(bool);
 ### 3 调节麦克风的音量  
 麦克风的音量默认是1.0，可以通过下面的接口进行调节：
 ```` java
-//取值范围:0.0f～1.0f，>1.0f后增大音量，但是会有噪音，经过测试最大最好不要超过4.0f，否则效果不佳
+//取值范围:0.0f～2.0f，>1.0f后增大音量，但是会有噪音，经过测试最大最好不要超过4.0f，否则效果不佳
 mStreamer.setVoiceVolume(1.5f);  
 ````
 
@@ -30,4 +30,13 @@ mStreamer.setVoiceVolume(1.5f);
 ```` java
 mStreamer.setMuteAudio(bool);  
 ````
+### 4 分别立体声混音左右声道音量 
+该设置对对应的track的音频生效  
+```` java
+/**idx : 对应的track，主track的idx为0
+   leftVol:  左声道音量比例（0.0~2.0） (<1.0 为缩小, > 1.0为放大)
+   rightVol: 右声道音量比例（0.0~2.0） (<1.0 为缩小, > 1.0为放大) **/
+public void setInputVolume(int idx, float leftVol, float rightVol) 
+````
+
 
