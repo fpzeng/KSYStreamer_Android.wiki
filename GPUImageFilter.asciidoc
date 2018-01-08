@@ -1,0 +1,19 @@
+= 使用GPUImageFilter
+:numbered:
+//:toc: left
+:icons: font
+:source-highlighter: pygments
+
+v4.5.0版本的Demo中示范了如何接入Android平台GPUImage工程所包含的各种滤镜.
+
+以下以GPUImageGlassSphereFilter为例说明如何使用GPUImageFilter:
+
+[source, java]
+----
+// 创建GPUImageFilter
+GPUImageGlassSphereFilter glassSphereFilter = new GPUImageGlassSphereFilter();
+// 以上面创建的GPUImageFilter为参数，创建ImgTexGPUImageFilter
+ImgTexGPUImageFilter filter = new ImgTexGPUImageFilter(mStreamer.getGLRender(), glassSphereFilter);
+// 将创建的ImgTexGPUImageFilter设置到SDK中去
+mStreamer.getImgTexFilterMgt().setFilter(filter);
+----
