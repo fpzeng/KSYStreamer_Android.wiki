@@ -4,7 +4,7 @@
 :icons: font
 :source-highlighter: pygments
 
-v4.5.0版本的Demo中示范了如何接入Android平台GPUImage工程所包含的各种滤镜.
+v5.0.0版本的Demo中示范了如何接入Android平台GPUImage工程所包含的各种滤镜.
 
 以下以GPUImageGlassSphereFilter为例说明如何使用GPUImageFilter:
 
