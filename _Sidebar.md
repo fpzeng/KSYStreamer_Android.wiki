@@ -26,6 +26,7 @@
 
 ### 2.2 音频
 * [[音频滤镜(混响、变声、变调)|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter]]
+** [[自定义音频变声变调|https://github.com/ksvc/KSYStreamer_Android/wiki/audio_effect_define]]
 * [[混音_背景音乐|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Mixer]]
 * [[音量调节|https://github.com/ksvc/KSYStreamer_Android/wiki/voice_volume]]
 * [[原始音频数据处理|https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Frame]]
