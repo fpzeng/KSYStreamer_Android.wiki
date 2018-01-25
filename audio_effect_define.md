@@ -1,12 +1,12 @@
-## 自定义音频变声变调
+## 自定义音效
 SDK提供对原始的音频数据进行处理，来产生不同的音频滤镜，包括内置滤镜和自定义滤镜，相关使用详细参考[音频滤镜](https://github.com/ksvc/KSYStreamer_Android/wiki/Audio_Filter)  
 其中内置滤镜中提供了[KSYAudioEffectFilter](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/filter/audio/KSYAudioEffectFilter.html)来提供变声和变调的动能。  
-SDK除了提供已经调试好的几种变声和变调类型外，在ver5.0.0及以上版本还提供了接口，方便用户自定义变声效果。  
+SDK除了提供已经调试好的几种变声和变调类型外，在ver5.0.0及以上版本还提供了接口，方便用户自定义音效。  
 
-> SDK集成的音频特效依赖参考的是SoX，SoX的详细介绍，移步官网http://sox.sourceforge.net/Main/HomePage  
+> SDK集成的音效依赖参考的是SoX，SoX的详细介绍，移步官网http://sox.sourceforge.net/Main/HomePage  
 
 ### 接口介绍  
-在创建KSYAudioEffectFilter实例时，设置音频效果效果类型为KSYAudioEffectFilter.Audio_EFFECT_TYPE_USER_DEFINE，即可通过KSYAudioEffectFilter来自定义音频特效  
+在创建KSYAudioEffectFilter实例时，设置音频效果效果类型为KSYAudioEffectFilter.Audio_EFFECT_TYPE_USER_DEFINE，即可通过KSYAudioEffectFilter来自定义音效    
 
 1、添加音频效果   
 使用KSYAudioEffectFilter的addEffect接口添加音频效果  
