@@ -28,6 +28,7 @@ SDK内部负责创建和销毁背景音乐相关资源，开发者只需要调�
 |mStreamer.getAudioPlayerCapture().setOnErrorListener|设置播放错误回调|
 |mStreamer.getAudioPlayerCapture().setVolume|设置BGM音量|
 |mStreamer.getAudioPlayerCapture().setMute|设置BGM静音模式|
+|mStreamer.getAudioPlayerCapture().setPlayableRanges(long startTime, long endTime)|设置BGM播放区间|
 |mStreamer.getAudioPlayerCapture().getMediaPlayer().pause|暂停播放|
 |mStreamer.getAudioPlayerCapture().getMediaPlayer().start|恢复播放|
 |mStreamer.getAudioPlayerCapture().getMediaPlayer().seekTo|seek定位|
