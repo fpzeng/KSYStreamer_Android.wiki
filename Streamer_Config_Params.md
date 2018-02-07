@@ -56,7 +56,7 @@ SDK从v4.1.0开始支持265推流，可通过 [setVideoCodecId(int)](http://ksvc
 ### 预览分辨率
 设置方法有以下两种：
 * 固定分辨率设置：[setPreviewResolution(int)](http://ksvc.github.io/KSYStreamer_Android/docs/reference/com/ksyun/media/streamer/kit/KSYStreamer.html#setPreviewResolution(int))  
-定义的分辨率指明了推流分辨率短边的长度，长边会根据推流设备屏幕比例计算(不包括navigation bar的高度)  
+定义的分辨率指明了推流分辨率短边的长度，长边会根据推流设置的预览View尺寸来计算。  
 此种方式支持以下四种type
 
 |        type   | 
