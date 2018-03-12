@@ -176,7 +176,7 @@ setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 
 调用    
 ```java
-mStreamer.getImgTexMixer().setPreviewMirror(0, true);
+mStreamer.getImgTexPreviewMixer().setMirror(0, true);
 ```
 
 ### 30. 如何设置系统音量(侧键音量)? 
